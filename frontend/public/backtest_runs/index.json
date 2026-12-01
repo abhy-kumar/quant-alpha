@@ -6,17 +6,17 @@
       "as_of_date": "2026-12-01",
       "model": "long",
       "horizon": "6m",
-      "created_at": "2026-12-01 07:37:16",
+      "created_at": "2026-12-01 11:15:18",
       "data_start": "2026-06-01",
       "data_end": "2026-12-01",
       "n_chart_pts": 126,
       "stats": {
-        "total_return": 12.49,
-        "cagr": 26.49,
-        "volatility": 15.8,
-        "sharpe": 1.17,
+        "total_return": 12.72,
+        "cagr": 26.99,
+        "volatility": 15.82,
+        "sharpe": 1.19,
         "max_drawdown": -5.66,
-        "info_ratio": 0.18,
+        "info_ratio": 0.23,
         "win_rate": 54.4
       }
     },
@@ -26,17 +26,17 @@
       "as_of_date": "2026-12-01",
       "model": "long",
       "horizon": "1y",
-      "created_at": "2026-12-01 07:36:53",
+      "created_at": "2026-12-01 11:15:01",
       "data_start": "2025-11-21",
       "data_end": "2026-12-01",
       "n_chart_pts": 252,
       "stats": {
-        "total_return": 40.72,
-        "cagr": 39.48,
+        "total_return": 40.69,
+        "cagr": 39.44,
         "volatility": 21.45,
         "sharpe": 1.4,
         "max_drawdown": -18.93,
-        "info_ratio": 2.09,
+        "info_ratio": 2.1,
         "win_rate": 57.4
       }
     },
@@ -46,17 +46,17 @@
       "as_of_date": "2026-12-01",
       "model": "short",
       "horizon": "6m",
-      "created_at": "2026-12-01 07:36:18",
+      "created_at": "2026-12-01 11:14:37",
       "data_start": "2026-06-01",
       "data_end": "2026-12-01",
       "n_chart_pts": 126,
       "stats": {
-        "total_return": -1.78,
-        "cagr": -3.51,
-        "volatility": 23.74,
-        "sharpe": -0.31,
+        "total_return": -1.27,
+        "cagr": -2.51,
+        "volatility": 23.8,
+        "sharpe": -0.26,
         "max_drawdown": -16.35,
-        "info_ratio": -0.93,
+        "info_ratio": -0.87,
         "win_rate": 52.0
       }
     },
@@ -66,17 +66,17 @@
       "as_of_date": "2026-12-01",
       "model": "short",
       "horizon": "1y",
-      "created_at": "2026-12-01 07:35:16",
+      "created_at": "2026-12-01 11:13:50",
       "data_start": "2025-11-21",
       "data_end": "2026-12-01",
       "n_chart_pts": 252,
       "stats": {
-        "total_return": -5.06,
-        "cagr": -4.93,
+        "total_return": -5.16,
+        "cagr": -5.02,
         "volatility": 42.78,
         "sharpe": -0.05,
         "max_drawdown": -39.41,
-        "info_ratio": 0.09,
+        "info_ratio": 0.1,
         "win_rate": 53.0
       }
     },
@@ -1201,5 +1201,5 @@
       }
     }
   ],
-  "exported_at": "2026-12-01 07:37:28"
+  "exported_at": "2026-12-01 11:15:27"
 }
