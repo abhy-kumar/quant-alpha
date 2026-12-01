@@ -1,187 +1,189 @@
 {
-  "last_updated": "2026-12-01 11:15:19",
+  "last_updated": "2026-12-01 22:33:27",
   "model_portfolios": {
     "max_sharpe": {
-      "SHREEJISPG.NS": 0.363,
-      "AUROPHARMA.NS": 0.2379,
-      "GLAND.NS": 0.1808,
-      "UNIONBANK.NS": 0.1138,
-      "EMCURE.NS": 0.0588,
-      "ALIVUS.NS": 0.0457
+      "SHREEJISPG.NS": 0.38343834383438347,
+      "GLAND.NS": 0.20342034203420342,
+      "UNIONBANK.NS": 0.13951395139513953,
+      "GESHIP.NS": 0.10581058105810581,
+      "ALIVUS.NS": 0.07720772077207722,
+      "TECHM.NS": 0.06500650065006501,
+      "TIPSMUSIC.NS": 0.025602560256025603
     },
     "min_volatility": {
-      "AJANTPHARM.NS": 0.20884176835367074,
-      "PNB.NS": 0.15003000600120023,
-      "HEROMOTOCO.NS": 0.14712942588517705,
-      "AUROPHARMA.NS": 0.14422884576915382,
-      "LALPATHLAB.NS": 0.10052010402080416,
-      "EMCURE.NS": 0.08721744348869774,
-      "ALIVUS.NS": 0.08391678335667134,
-      "GLAND.NS": 0.06851370274054812
+      "TECHM.NS": 0.21477852214778523,
+      "AJANTPHARM.NS": 0.20167983201679832,
+      "PNB.NS": 0.16448355164483552,
+      "LALPATHLAB.NS": 0.1136886311368863,
+      "ALIVUS.NS": 0.10388961103889612,
+      "TIPSMUSIC.NS": 0.06949305069493052,
+      "GLAND.NS": 0.0618938106189381,
+      "GESHIP.NS": 0.04869513048695131,
+      "SHREEJISPG.NS": 0.0213978602139786
     },
     "risk_parity": {
-      "AJANTPHARM.NS": 0.1252874712528747,
-      "AUROPHARMA.NS": 0.11208879112088792,
-      "HEROMOTOCO.NS": 0.10968903109689032,
-      "LALPATHLAB.NS": 0.10038996100389962,
-      "ALIVUS.NS": 0.09999000099990002,
-      "EMCURE.NS": 0.09879012098790121,
-      "PNB.NS": 0.09859014098590141,
-      "GLAND.NS": 0.09609039096090391,
-      "UNIONBANK.NS": 0.0832916708329167,
-      "SHREEJISPG.NS": 0.07579242075792421
+      "TECHM.NS": 0.14308569143085692,
+      "AJANTPHARM.NS": 0.12308769123087691,
+      "LALPATHLAB.NS": 0.102989701029897,
+      "ALIVUS.NS": 0.10108989101089891,
+      "PNB.NS": 0.0966903309669033,
+      "GLAND.NS": 0.09349065093490651,
+      "TIPSMUSIC.NS": 0.09069093090690931,
+      "GESHIP.NS": 0.08779122087791222,
+      "UNIONBANK.NS": 0.08549145085491451,
+      "SHREEJISPG.NS": 0.0755924407559244
     }
   },
   "factor_exposures": {
-    "Value": 54.2,
-    "Momentum": 78.9,
-    "Quality": 62.2,
-    "Low_Volatility": 81.2
+    "Value": 58.0,
+    "Momentum": 75.6,
+    "Quality": 66.9,
+    "Low_Volatility": 75.5
   },
   "efficient_frontier": [
     {
-      "volatility": 15.23,
-      "return": 33.81,
-      "sharpe": 1.79
+      "volatility": 14.64,
+      "return": 33.12,
+      "sharpe": 1.82
     },
     {
-      "volatility": 15.26,
-      "return": 36.56,
-      "sharpe": 1.97
+      "volatility": 14.68,
+      "return": 35.89,
+      "sharpe": 2.0
     },
     {
-      "volatility": 15.36,
-      "return": 39.3,
-      "sharpe": 2.14
+      "volatility": 14.8,
+      "return": 38.66,
+      "sharpe": 2.17
     },
     {
-      "volatility": 15.52,
-      "return": 42.05,
-      "sharpe": 2.29
+      "volatility": 15.01,
+      "return": 41.42,
+      "sharpe": 2.33
     },
     {
-      "volatility": 15.75,
-      "return": 44.79,
-      "sharpe": 2.43
+      "volatility": 15.29,
+      "return": 44.19,
+      "sharpe": 2.47
     },
     {
-      "volatility": 16.03,
-      "return": 47.53,
-      "sharpe": 2.56
+      "volatility": 15.64,
+      "return": 46.96,
+      "sharpe": 2.59
     },
     {
-      "volatility": 16.36,
-      "return": 50.28,
-      "sharpe": 2.68
+      "volatility": 16.06,
+      "return": 49.73,
+      "sharpe": 2.69
     },
     {
-      "volatility": 16.75,
-      "return": 53.02,
+      "volatility": 16.54,
+      "return": 52.5,
       "sharpe": 2.78
     },
     {
-      "volatility": 17.18,
-      "return": 55.77,
-      "sharpe": 2.87
-    },
-    {
-      "volatility": 17.67,
-      "return": 58.51,
-      "sharpe": 2.94
-    },
-    {
-      "volatility": 18.24,
-      "return": 61.26,
-      "sharpe": 3.0
-    },
-    {
-      "volatility": 18.87,
-      "return": 64.0,
-      "sharpe": 3.05
-    },
-    {
-      "volatility": 19.55,
-      "return": 66.75,
-      "sharpe": 3.08
-    },
-    {
-      "volatility": 20.29,
-      "return": 69.49,
-      "sharpe": 3.11
-    },
-    {
-      "volatility": 21.1,
-      "return": 72.24,
-      "sharpe": 3.12
-    },
-    {
-      "volatility": 22.0,
-      "return": 74.98,
-      "sharpe": 3.11
-    },
-    {
-      "volatility": 22.98,
-      "return": 77.72,
-      "sharpe": 3.1
-    },
-    {
-      "volatility": 24.03,
-      "return": 80.47,
-      "sharpe": 3.08
-    },
-    {
-      "volatility": 25.14,
-      "return": 83.21,
-      "sharpe": 3.05
-    },
-    {
-      "volatility": 26.33,
-      "return": 85.96,
-      "sharpe": 3.02
-    },
-    {
-      "volatility": 27.58,
-      "return": 88.7,
-      "sharpe": 2.98
-    },
-    {
-      "volatility": 28.89,
-      "return": 91.45,
-      "sharpe": 2.94
-    },
-    {
-      "volatility": 30.25,
-      "return": 94.19,
-      "sharpe": 2.9
-    },
-    {
-      "volatility": 31.66,
-      "return": 96.94,
+      "volatility": 17.08,
+      "return": 55.27,
       "sharpe": 2.86
     },
     {
-      "volatility": 33.12,
-      "return": 99.68,
+      "volatility": 17.68,
+      "return": 58.04,
+      "sharpe": 2.91
+    },
+    {
+      "volatility": 18.35,
+      "return": 60.8,
+      "sharpe": 2.96
+    },
+    {
+      "volatility": 19.07,
+      "return": 63.57,
+      "sharpe": 2.99
+    },
+    {
+      "volatility": 19.84,
+      "return": 66.34,
+      "sharpe": 3.02
+    },
+    {
+      "volatility": 20.66,
+      "return": 69.11,
+      "sharpe": 3.03
+    },
+    {
+      "volatility": 21.53,
+      "return": 71.88,
+      "sharpe": 3.04
+    },
+    {
+      "volatility": 22.46,
+      "return": 74.65,
+      "sharpe": 3.03
+    },
+    {
+      "volatility": 23.44,
+      "return": 77.41,
+      "sharpe": 3.03
+    },
+    {
+      "volatility": 24.45,
+      "return": 80.18,
+      "sharpe": 3.01
+    },
+    {
+      "volatility": 25.51,
+      "return": 82.95,
+      "sharpe": 3.0
+    },
+    {
+      "volatility": 26.63,
+      "return": 85.72,
+      "sharpe": 2.97
+    },
+    {
+      "volatility": 27.82,
+      "return": 88.49,
+      "sharpe": 2.95
+    },
+    {
+      "volatility": 29.07,
+      "return": 91.26,
+      "sharpe": 2.92
+    },
+    {
+      "volatility": 30.38,
+      "return": 94.03,
+      "sharpe": 2.88
+    },
+    {
+      "volatility": 31.74,
+      "return": 96.79,
+      "sharpe": 2.84
+    },
+    {
+      "volatility": 33.16,
+      "return": 99.56,
       "sharpe": 2.81
     },
     {
-      "volatility": 34.63,
-      "return": 102.43,
+      "volatility": 34.61,
+      "return": 102.33,
       "sharpe": 2.77
     },
     {
-      "volatility": 36.18,
-      "return": 105.17,
+      "volatility": 36.14,
+      "return": 105.1,
       "sharpe": 2.73
     },
     {
-      "volatility": 37.78,
-      "return": 107.92,
-      "sharpe": 2.68
+      "volatility": 37.75,
+      "return": 107.87,
+      "sharpe": 2.69
     },
     {
-      "volatility": 39.44,
-      "return": 110.66,
+      "volatility": 39.43,
+      "return": 110.64,
       "sharpe": 2.64
     },
     {
@@ -800,7 +802,7 @@
       },
       {
         "date": "2026-11-13",
-        "portfolio": 102.1235,
+        "portfolio": 102.1236,
         "benchmark": 106.4404
       },
       {
@@ -855,7 +857,7 @@
       },
       {
         "date": "2026-12-01",
-        "portfolio": 100.4914,
+        "portfolio": 100.4723,
         "benchmark": 109.6108
       }
     ],
@@ -1014,12 +1016,12 @@
       }
     ],
     "stats": {
-      "total_return": 0.49,
-      "cagr": 1.05,
+      "total_return": 0.47,
+      "cagr": 1.01,
       "volatility": 14.58,
       "sharpe": -0.3,
       "max_drawdown": -8.95,
-      "info_ratio": -1.07,
+      "info_ratio": -1.08,
       "win_rate": 56.0
     },
     "version": 4,
@@ -1524,7 +1526,7 @@
       },
       {
         "date": "2026-11-04",
-        "portfolio": 100.5586,
+        "portfolio": 100.5587,
         "benchmark": 101.4295
       },
       {
@@ -1609,7 +1611,7 @@
       },
       {
         "date": "2026-12-01",
-        "portfolio": 109.7122,
+        "portfolio": 109.6923,
         "benchmark": 109.6108
       }
     ],
@@ -1768,12 +1770,12 @@
       }
     ],
     "stats": {
-      "total_return": 9.71,
-      "cagr": 21.75,
+      "total_return": 9.69,
+      "cagr": 21.71,
       "volatility": 14.79,
-      "sharpe": 1.0,
+      "sharpe": 0.99,
       "max_drawdown": -8.38,
-      "info_ratio": 0.03,
+      "info_ratio": 0.02,
       "win_rate": 61.2
     },
     "version": 4,
@@ -2568,7 +2570,7 @@
       },
       {
         "date": "2026-07-15",
-        "portfolio": 100.2917,
+        "portfolio": 100.2916,
         "benchmark": 92.3675
       },
       {
@@ -3038,7 +3040,7 @@
       },
       {
         "date": "2026-12-01",
-        "portfolio": 94.8444,
+        "portfolio": 94.9161,
         "benchmark": 99.3291
       }
     ],
@@ -3422,8 +3424,8 @@
       }
     ],
     "stats": {
-      "total_return": -5.16,
-      "cagr": -5.02,
+      "total_return": -5.08,
+      "cagr": -4.96,
       "volatility": 42.78,
       "sharpe": -0.05,
       "max_drawdown": -39.41,
@@ -4066,7 +4068,7 @@
       },
       {
         "date": "2026-12-01",
-        "portfolio": 98.7321,
+        "portfolio": 99.3919,
         "benchmark": 110.7373
       }
     ],
@@ -4276,12 +4278,12 @@
       }
     ],
     "stats": {
-      "total_return": -1.27,
-      "cagr": -2.51,
-      "volatility": 23.8,
-      "sharpe": -0.26,
+      "total_return": -0.61,
+      "cagr": -1.21,
+      "volatility": 23.92,
+      "sharpe": -0.2,
       "max_drawdown": -16.35,
-      "info_ratio": -0.87,
+      "info_ratio": -0.8,
       "win_rate": 52.0
     },
     "version": 4,
@@ -4400,1157 +4402,1157 @@
       },
       {
         "date": "2025-12-22",
-        "portfolio": 106.7288,
+        "portfolio": 106.6861,
         "benchmark": 100.3999
       },
       {
         "date": "2025-12-23",
-        "portfolio": 107.6415,
+        "portfolio": 107.4824,
         "benchmark": 100.4181
       },
       {
         "date": "2025-12-24",
-        "portfolio": 107.9715,
+        "portfolio": 107.8299,
         "benchmark": 100.2837
       },
       {
         "date": "2025-12-26",
-        "portfolio": 108.4329,
+        "portfolio": 108.1348,
         "benchmark": 99.9008
       },
       {
         "date": "2025-12-29",
-        "portfolio": 107.5659,
+        "portfolio": 107.3009,
         "benchmark": 99.5165
       },
       {
         "date": "2025-12-30",
-        "portfolio": 106.8964,
+        "portfolio": 106.9117,
         "benchmark": 99.504
       },
       {
         "date": "2025-12-31",
-        "portfolio": 107.1082,
+        "portfolio": 107.1549,
         "benchmark": 100.2357
       },
       {
         "date": "2026-01-01",
-        "portfolio": 107.5043,
+        "portfolio": 107.7476,
         "benchmark": 100.3008
       },
       {
         "date": "2026-01-02",
-        "portfolio": 108.1644,
+        "portfolio": 108.1817,
         "benchmark": 100.9989
       },
       {
         "date": "2026-01-05",
-        "portfolio": 109.3428,
+        "portfolio": 109.3547,
         "benchmark": 100.6987
       },
       {
         "date": "2026-01-06",
-        "portfolio": 109.723,
+        "portfolio": 109.741,
         "benchmark": 100.4241
       },
       {
         "date": "2026-01-07",
-        "portfolio": 109.5629,
+        "portfolio": 109.6869,
         "benchmark": 100.2785
       },
       {
         "date": "2026-01-08",
-        "portfolio": 108.4504,
+        "portfolio": 108.5483,
         "benchmark": 99.2662
       },
       {
         "date": "2026-01-09",
-        "portfolio": 108.4452,
+        "portfolio": 108.3728,
         "benchmark": 98.5237
       },
       {
         "date": "2026-01-12",
-        "portfolio": 109.8175,
+        "portfolio": 109.3373,
         "benchmark": 98.9339
       },
       {
         "date": "2026-01-13",
-        "portfolio": 109.6559,
+        "portfolio": 109.2641,
         "benchmark": 98.7116
       },
       {
         "date": "2026-01-14",
-        "portfolio": 110.8042,
+        "portfolio": 110.3312,
         "benchmark": 98.4558
       },
       {
         "date": "2026-01-16",
-        "portfolio": 110.3359,
+        "portfolio": 109.9022,
         "benchmark": 98.5661
       },
       {
         "date": "2026-01-19",
-        "portfolio": 111.7963,
+        "portfolio": 111.1577,
         "benchmark": 98.1485
       },
       {
         "date": "2026-01-20",
-        "portfolio": 113.649,
+        "portfolio": 112.5493,
         "benchmark": 96.7944
       },
       {
         "date": "2026-01-21",
-        "portfolio": 115.9729,
+        "portfolio": 113.927,
         "benchmark": 96.5067
       },
       {
         "date": "2026-01-22",
-        "portfolio": 112.6387,
+        "portfolio": 111.4542,
         "benchmark": 97.0146
       },
       {
         "date": "2026-01-23",
-        "portfolio": 113.318,
+        "portfolio": 111.7701,
         "benchmark": 96.0891
       },
       {
         "date": "2026-01-27",
-        "portfolio": 114.5833,
+        "portfolio": 112.734,
         "benchmark": 96.5753
       },
       {
         "date": "2026-01-28",
-        "portfolio": 115.9413,
+        "portfolio": 114.1565,
         "benchmark": 97.2173
       },
       {
         "date": "2026-01-29",
-        "portfolio": 119.5495,
+        "portfolio": 116.5635,
         "benchmark": 97.5094
       },
       {
         "date": "2026-01-30",
-        "portfolio": 113.6125,
+        "portfolio": 111.8432,
         "benchmark": 97.1325
       },
       {
         "date": "2026-02-02",
-        "portfolio": 107.1382,
+        "portfolio": 106.6736,
         "benchmark": 96.2416
       },
       {
         "date": "2026-02-03",
-        "portfolio": 110.9829,
+        "portfolio": 110.2533,
         "benchmark": 98.6934
       },
       {
         "date": "2026-02-04",
-        "portfolio": 113.7129,
+        "portfolio": 112.5482,
         "benchmark": 98.8793
       },
       {
         "date": "2026-02-05",
-        "portfolio": 111.5808,
+        "portfolio": 110.751,
         "benchmark": 98.3683
       },
       {
         "date": "2026-02-06",
-        "portfolio": 111.8138,
+        "portfolio": 111.1622,
         "benchmark": 98.5636
       },
       {
         "date": "2026-02-09",
-        "portfolio": 113.5629,
+        "portfolio": 112.6531,
         "benchmark": 99.2295
       },
       {
         "date": "2026-02-10",
-        "portfolio": 114.0937,
+        "portfolio": 113.1338,
         "benchmark": 99.4898
       },
       {
         "date": "2026-02-11",
-        "portfolio": 115.5533,
+        "portfolio": 114.88,
         "benchmark": 99.5615
       },
       {
         "date": "2026-02-12",
-        "portfolio": 116.1142,
+        "portfolio": 115.4808,
         "benchmark": 98.999
       },
       {
         "date": "2026-02-13",
-        "portfolio": 113.5931,
+        "portfolio": 113.1598,
         "benchmark": 97.7097
       },
       {
         "date": "2026-02-16",
-        "portfolio": 113.7969,
+        "portfolio": 113.1031,
         "benchmark": 98.5216
       },
       {
         "date": "2026-02-17",
-        "portfolio": 113.4387,
+        "portfolio": 113.1901,
         "benchmark": 98.6852
       },
       {
         "date": "2026-02-18",
-        "portfolio": 113.3206,
+        "portfolio": 113.1388,
         "benchmark": 99.0456
       },
       {
         "date": "2026-02-19",
-        "portfolio": 112.0864,
+        "portfolio": 112.1052,
         "benchmark": 97.6454
       },
       {
         "date": "2026-02-20",
-        "portfolio": 112.91,
+        "portfolio": 112.7849,
         "benchmark": 98.0938
       },
       {
         "date": "2026-02-23",
-        "portfolio": 113.0691,
+        "portfolio": 112.9337,
         "benchmark": 98.6376
       },
       {
         "date": "2026-02-24",
-        "portfolio": 113.2888,
+        "portfolio": 113.07,
         "benchmark": 97.5315
       },
       {
         "date": "2026-02-25",
-        "portfolio": 114.7632,
+        "portfolio": 114.421,
         "benchmark": 97.7534
       },
       {
         "date": "2026-02-26",
-        "portfolio": 115.3579,
+        "portfolio": 114.9792,
         "benchmark": 97.8073
       },
       {
         "date": "2026-02-27",
-        "portfolio": 113.2723,
+        "portfolio": 112.8067,
         "benchmark": 96.5878
       },
       {
         "date": "2026-03-02",
-        "portfolio": 111.5151,
+        "portfolio": 111.1273,
         "benchmark": 95.3873
       },
       {
         "date": "2026-03-04",
-        "portfolio": 109.1846,
+        "portfolio": 108.7923,
         "benchmark": 93.9096
       },
       {
         "date": "2026-03-05",
-        "portfolio": 111.1486,
+        "portfolio": 110.7829,
         "benchmark": 95.0044
       },
       {
         "date": "2026-03-06",
-        "portfolio": 109.9467,
+        "portfolio": 109.6365,
         "benchmark": 93.7943
       },
       {
         "date": "2026-03-09",
-        "portfolio": 107.3809,
+        "portfolio": 106.6857,
         "benchmark": 92.174
       },
       {
         "date": "2026-03-10",
-        "portfolio": 109.62,
+        "portfolio": 108.9108,
         "benchmark": 93.0699
       },
       {
         "date": "2026-03-11",
-        "portfolio": 107.5868,
+        "portfolio": 106.6204,
         "benchmark": 91.5556
       },
       {
         "date": "2026-03-12",
-        "portfolio": 106.0679,
+        "portfolio": 104.9502,
         "benchmark": 90.6821
       },
       {
         "date": "2026-03-13",
-        "portfolio": 103.1865,
+        "portfolio": 102.1692,
         "benchmark": 88.8099
       },
       {
         "date": "2026-03-16",
-        "portfolio": 103.191,
+        "portfolio": 102.1735,
         "benchmark": 89.7985
       },
       {
         "date": "2026-03-17",
-        "portfolio": 104.4023,
+        "portfolio": 103.5693,
         "benchmark": 90.4596
       },
       {
         "date": "2026-03-18",
-        "portfolio": 105.8813,
+        "portfolio": 105.1375,
         "benchmark": 91.214
       },
       {
         "date": "2026-03-19",
-        "portfolio": 102.2774,
+        "portfolio": 101.7082,
         "benchmark": 88.2385
       },
       {
         "date": "2026-03-20",
-        "portfolio": 102.8172,
+        "portfolio": 102.2451,
         "benchmark": 88.6695
       },
       {
         "date": "2026-03-23",
-        "portfolio": 98.1366,
+        "portfolio": 97.5905,
         "benchmark": 86.3608
       },
       {
         "date": "2026-03-24",
-        "portfolio": 100.156,
+        "portfolio": 99.5987,
         "benchmark": 87.8942
       },
       {
         "date": "2026-03-25",
-        "portfolio": 102.8884,
+        "portfolio": 102.3159,
         "benchmark": 89.4058
       },
       {
         "date": "2026-03-27",
-        "portfolio": 100.3417,
+        "portfolio": 99.7834,
         "benchmark": 87.5382
       },
       {
         "date": "2026-03-30",
-        "portfolio": 96.9158,
+        "portfolio": 96.3765,
         "benchmark": 85.6655
       },
       {
         "date": "2026-04-01",
-        "portfolio": 99.7029,
+        "portfolio": 99.1481,
         "benchmark": 87.0004
       },
       {
         "date": "2026-04-02",
-        "portfolio": 99.392,
+        "portfolio": 98.839,
         "benchmark": 87.1297
       },
       {
         "date": "2026-04-06",
-        "portfolio": 101.5226,
+        "portfolio": 100.9577,
         "benchmark": 88.1085
       },
       {
         "date": "2026-04-07",
-        "portfolio": 101.8877,
+        "portfolio": 101.3208,
         "benchmark": 88.7046
       },
       {
         "date": "2026-04-08",
-        "portfolio": 107.8115,
+        "portfolio": 107.2116,
         "benchmark": 92.0562
       },
       {
         "date": "2026-04-09",
-        "portfolio": 107.6856,
+        "portfolio": 107.0864,
         "benchmark": 91.2036
       },
       {
         "date": "2026-04-10",
-        "portfolio": 109.897,
+        "portfolio": 109.2855,
         "benchmark": 92.2605
       },
       {
         "date": "2026-04-13",
-        "portfolio": 108.781,
+        "portfolio": 108.1757,
         "benchmark": 91.4628
       },
       {
         "date": "2026-04-15",
-        "portfolio": 110.2447,
+        "portfolio": 109.6312,
         "benchmark": 92.9537
       },
       {
         "date": "2026-04-16",
-        "portfolio": 109.8266,
+        "portfolio": 109.2155,
         "benchmark": 92.8211
       },
       {
         "date": "2026-04-17",
-        "portfolio": 111.0498,
+        "portfolio": 110.4318,
         "benchmark": 93.4226
       },
       {
         "date": "2026-04-20",
-        "portfolio": 112.0947,
+        "portfolio": 111.471,
         "benchmark": 93.466
       },
       {
         "date": "2026-04-21",
-        "portfolio": 112.9018,
+        "portfolio": 112.2735,
         "benchmark": 94.2783
       },
       {
         "date": "2026-04-22",
-        "portfolio": 112.7546,
+        "portfolio": 112.1272,
         "benchmark": 93.5168
       },
       {
         "date": "2026-04-23",
-        "portfolio": 112.6137,
+        "portfolio": 111.9871,
         "benchmark": 92.7302
       },
       {
         "date": "2026-04-24",
-        "portfolio": 112.497,
+        "portfolio": 111.871,
         "benchmark": 91.6749
       },
       {
         "date": "2026-04-27",
-        "portfolio": 114.1799,
+        "portfolio": 113.5446,
         "benchmark": 92.422
       },
       {
         "date": "2026-04-28",
-        "portfolio": 115.5252,
+        "portfolio": 114.8824,
         "benchmark": 92.0499
       },
       {
         "date": "2026-04-29",
-        "portfolio": 116.9367,
+        "portfolio": 116.286,
         "benchmark": 92.7479
       },
       {
         "date": "2026-04-30",
-        "portfolio": 117.922,
+        "portfolio": 117.2659,
         "benchmark": 92.057
       },
       {
         "date": "2026-05-04",
-        "portfolio": 118.0081,
+        "portfolio": 117.3514,
         "benchmark": 92.524
       },
       {
         "date": "2026-05-05",
-        "portfolio": 117.9947,
+        "portfolio": 117.3381,
         "benchmark": 92.1922
       },
       {
         "date": "2026-05-06",
-        "portfolio": 119.5596,
+        "portfolio": 118.8943,
         "benchmark": 93.3359
       },
       {
         "date": "2026-05-07",
-        "portfolio": 120.1092,
+        "portfolio": 119.4409,
         "benchmark": 93.3194
       },
       {
         "date": "2026-05-08",
-        "portfolio": 119.2805,
+        "portfolio": 118.6167,
         "benchmark": 92.7421
       },
       {
         "date": "2026-05-11",
-        "portfolio": 118.5548,
+        "portfolio": 117.8951,
         "benchmark": 91.36
       },
       {
         "date": "2026-05-12",
-        "portfolio": 115.8523,
+        "portfolio": 115.2076,
         "benchmark": 89.6863
       },
       {
         "date": "2026-05-13",
-        "portfolio": 115.2102,
+        "portfolio": 114.5691,
         "benchmark": 89.813
       },
       {
         "date": "2026-05-14",
-        "portfolio": 115.2653,
+        "portfolio": 114.6239,
         "benchmark": 90.8756
       },
       {
         "date": "2026-05-15",
-        "portfolio": 115.6207,
+        "portfolio": 114.9773,
         "benchmark": 90.6988
       },
       {
         "date": "2026-05-18",
-        "portfolio": 116.6253,
+        "portfolio": 115.9763,
         "benchmark": 90.7235
       },
       {
         "date": "2026-05-19",
-        "portfolio": 117.8446,
+        "portfolio": 117.1889,
         "benchmark": 90.601
       },
       {
         "date": "2026-05-20",
-        "portfolio": 118.4955,
+        "portfolio": 117.8361,
         "benchmark": 90.7583
       },
       {
         "date": "2026-05-21",
-        "portfolio": 119.8586,
+        "portfolio": 119.1917,
         "benchmark": 90.7418
       },
       {
         "date": "2026-05-22",
-        "portfolio": 119.9159,
+        "portfolio": 119.2487,
         "benchmark": 90.9896
       },
       {
         "date": "2026-05-25",
-        "portfolio": 119.9444,
+        "portfolio": 119.2769,
         "benchmark": 92.188
       },
       {
         "date": "2026-05-26",
-        "portfolio": 120.9091,
+        "portfolio": 120.2363,
         "benchmark": 91.7353
       },
       {
         "date": "2026-05-27",
-        "portfolio": 122.5014,
+        "portfolio": 121.8197,
         "benchmark": 91.7102
       },
       {
         "date": "2026-05-29",
-        "portfolio": 120.3287,
+        "portfolio": 119.6591,
         "benchmark": 90.3315
       },
       {
         "date": "2026-06-01",
-        "portfolio": 119.3031,
+        "portfolio": 118.6392,
         "benchmark": 89.698
       },
       {
         "date": "2026-06-02",
-        "portfolio": 119.6642,
+        "portfolio": 118.9983,
         "benchmark": 90.0852
       },
       {
         "date": "2026-06-03",
-        "portfolio": 120.2461,
+        "portfolio": 119.577,
         "benchmark": 89.7862
       },
       {
         "date": "2026-06-04",
-        "portfolio": 119.6892,
+        "portfolio": 119.0232,
         "benchmark": 89.8282
       },
       {
         "date": "2026-06-05",
-        "portfolio": 118.7995,
+        "portfolio": 118.1384,
         "benchmark": 89.637
       },
       {
         "date": "2026-06-08",
-        "portfolio": 118.6728,
+        "portfolio": 118.0124,
         "benchmark": 88.7021
       },
       {
         "date": "2026-06-09",
-        "portfolio": 120.0831,
+        "portfolio": 119.4149,
         "benchmark": 89.159
       },
       {
         "date": "2026-06-10",
-        "portfolio": 119.3786,
+        "portfolio": 118.7143,
         "benchmark": 89.0548
       },
       {
         "date": "2026-06-11",
-        "portfolio": 118.5907,
+        "portfolio": 117.9308,
         "benchmark": 88.8502
       },
       {
         "date": "2026-06-12",
-        "portfolio": 120.7999,
+        "portfolio": 120.1277,
         "benchmark": 90.6198
       },
       {
         "date": "2026-06-15",
-        "portfolio": 122.7434,
+        "portfolio": 122.0604,
         "benchmark": 91.5059
       },
       {
         "date": "2026-06-16",
-        "portfolio": 122.0142,
+        "portfolio": 121.3353,
         "benchmark": 92.0248
       },
       {
         "date": "2026-06-17",
-        "portfolio": 122.7675,
+        "portfolio": 122.0844,
         "benchmark": 92.3951
       },
       {
         "date": "2026-06-18",
-        "portfolio": 123.4483,
+        "portfolio": 122.7614,
         "benchmark": 92.7108
       },
       {
         "date": "2026-06-19",
-        "portfolio": 125.4376,
+        "portfolio": 124.7396,
         "benchmark": 92.1166
       },
       {
         "date": "2026-06-22",
-        "portfolio": 126.6436,
+        "portfolio": 125.9389,
         "benchmark": 92.4611
       },
       {
         "date": "2026-06-23",
-        "portfolio": 125.6853,
+        "portfolio": 124.9859,
         "benchmark": 91.3916
       },
       {
         "date": "2026-06-24",
-        "portfolio": 125.0522,
+        "portfolio": 124.3564,
         "benchmark": 92.1494
       },
       {
         "date": "2026-06-25",
-        "portfolio": 124.262,
+        "portfolio": 123.5705,
         "benchmark": 92.2812
       },
       {
         "date": "2026-06-29",
-        "portfolio": 126.1605,
+        "portfolio": 125.4584,
         "benchmark": 91.8602
       },
       {
         "date": "2026-06-30",
-        "portfolio": 126.3489,
+        "portfolio": 125.6459,
         "benchmark": 91.5514
       },
       {
         "date": "2026-07-01",
-        "portfolio": 126.7584,
+        "portfolio": 126.0531,
         "benchmark": 92.0888
       },
       {
         "date": "2026-07-02",
-        "portfolio": 127.9614,
+        "portfolio": 127.2493,
         "benchmark": 92.7404
       },
       {
         "date": "2026-07-03",
-        "portfolio": 128.3863,
+        "portfolio": 127.6719,
         "benchmark": 93.1054
       },
       {
         "date": "2026-07-06",
-        "portfolio": 128.5977,
+        "portfolio": 127.8821,
         "benchmark": 93.7172
       },
       {
         "date": "2026-07-07",
-        "portfolio": 127.3961,
+        "portfolio": 126.6872,
         "benchmark": 93.5958
       },
       {
         "date": "2026-07-08",
-        "portfolio": 127.0401,
+        "portfolio": 126.3331,
         "benchmark": 91.6139
       },
       {
         "date": "2026-07-09",
-        "portfolio": 128.5519,
+        "portfolio": 127.8366,
         "benchmark": 91.9237
       },
       {
         "date": "2026-07-10",
-        "portfolio": 129.3581,
+        "portfolio": 128.6382,
         "benchmark": 92.8601
       },
       {
         "date": "2026-07-13",
-        "portfolio": 129.7896,
+        "portfolio": 129.0674,
         "benchmark": 92.8758
       },
       {
         "date": "2026-07-14",
-        "portfolio": 129.824,
+        "portfolio": 129.1016,
         "benchmark": 92.266
       },
       {
         "date": "2026-07-15",
-        "portfolio": 129.6671,
+        "portfolio": 128.9456,
         "benchmark": 92.3675
       },
       {
         "date": "2026-07-16",
-        "portfolio": 129.5465,
+        "portfolio": 128.8257,
         "benchmark": 92.3454
       },
       {
         "date": "2026-07-17",
-        "portfolio": 128.3688,
+        "portfolio": 127.6545,
         "benchmark": 93.3488
       },
       {
         "date": "2026-07-20",
-        "portfolio": 128.4886,
+        "portfolio": 127.7736,
         "benchmark": 92.9813
       },
       {
         "date": "2026-07-21",
-        "portfolio": 129.172,
+        "portfolio": 128.4532,
         "benchmark": 92.7864
       },
       {
         "date": "2026-07-22",
-        "portfolio": 128.1633,
+        "portfolio": 127.4501,
         "benchmark": 92.052
       },
       {
         "date": "2026-07-23",
-        "portfolio": 127.9062,
+        "portfolio": 127.1945,
         "benchmark": 91.5661
       },
       {
         "date": "2026-07-24",
-        "portfolio": 126.597,
+        "portfolio": 125.8925,
         "benchmark": 91.1743
       },
       {
         "date": "2026-07-27",
-        "portfolio": 128.2919,
+        "portfolio": 127.5781,
         "benchmark": 92.0508
       },
       {
         "date": "2026-07-28",
-        "portfolio": 127.4623,
+        "portfolio": 126.753,
         "benchmark": 92.0102
       },
       {
         "date": "2026-07-29",
-        "portfolio": 128.3297,
+        "portfolio": 127.6156,
         "benchmark": 93.0262
       },
       {
         "date": "2026-07-30",
-        "portfolio": 128.2714,
+        "portfolio": 127.5576,
         "benchmark": 93.283
       },
       {
         "date": "2026-07-31",
-        "portfolio": 129.4466,
+        "portfolio": 128.7263,
         "benchmark": 93.5379
       },
       {
         "date": "2026-08-03",
-        "portfolio": 130.7337,
+        "portfolio": 130.0063,
         "benchmark": 95.0367
       },
       {
         "date": "2026-08-04",
-        "portfolio": 132.7719,
+        "portfolio": 132.0331,
         "benchmark": 94.4252
       },
       {
         "date": "2026-08-05",
-        "portfolio": 134.2926,
+        "portfolio": 133.5454,
         "benchmark": 94.4626
       },
       {
         "date": "2026-08-06",
-        "portfolio": 137.02,
+        "portfolio": 136.2575,
         "benchmark": 94.5061
       },
       {
         "date": "2026-08-07",
-        "portfolio": 136.6272,
+        "portfolio": 135.867,
         "benchmark": 94.2554
       },
       {
         "date": "2026-08-10",
-        "portfolio": 136.1,
+        "portfolio": 135.3427,
         "benchmark": 94.3059
       },
       {
         "date": "2026-08-11",
-        "portfolio": 136.6615,
+        "portfolio": 135.9011,
         "benchmark": 93.8759
       },
       {
         "date": "2026-08-12",
-        "portfolio": 137.3238,
+        "portfolio": 136.5597,
         "benchmark": 93.7387
       },
       {
         "date": "2026-08-13",
-        "portfolio": 136.1819,
+        "portfolio": 135.4241,
         "benchmark": 93.5849
       },
       {
         "date": "2026-08-14",
-        "portfolio": 134.9844,
+        "portfolio": 134.2333,
         "benchmark": 93.4704
       },
       {
         "date": "2026-08-17",
-        "portfolio": 135.1902,
+        "portfolio": 134.4379,
         "benchmark": 93.1698
       },
       {
         "date": "2026-08-18",
-        "portfolio": 135.8395,
+        "portfolio": 135.0836,
         "benchmark": 92.6606
       },
       {
         "date": "2026-08-19",
-        "portfolio": 134.9597,
+        "portfolio": 134.2088,
         "benchmark": 92.3667
       },
       {
         "date": "2026-08-20",
-        "portfolio": 134.2571,
+        "portfolio": 133.51,
         "benchmark": 92.9558
       },
       {
         "date": "2026-08-21",
-        "portfolio": 134.6742,
+        "portfolio": 133.9248,
         "benchmark": 93.0331
       },
       {
         "date": "2026-08-24",
-        "portfolio": 134.4303,
+        "portfolio": 133.6822,
         "benchmark": 92.9067
       },
       {
         "date": "2026-08-25",
-        "portfolio": 134.6275,
+        "portfolio": 133.8784,
         "benchmark": 93.3497
       },
       {
         "date": "2026-08-26",
-        "portfolio": 133.664,
+        "portfolio": 132.9202,
         "benchmark": 92.8633
       },
       {
         "date": "2026-08-27",
-        "portfolio": 134.8877,
+        "portfolio": 134.1371,
         "benchmark": 92.4149
       },
       {
         "date": "2026-08-28",
-        "portfolio": 134.7963,
+        "portfolio": 134.0462,
         "benchmark": 92.7402
       },
       {
         "date": "2026-08-31",
-        "portfolio": 133.1114,
+        "portfolio": 132.3707,
         "benchmark": 92.3748
       },
       {
         "date": "2026-09-01",
-        "portfolio": 131.9322,
+        "portfolio": 131.1981,
         "benchmark": 92.2804
       },
       {
         "date": "2026-09-02",
-        "portfolio": 132.3528,
+        "portfolio": 131.6163,
         "benchmark": 91.7382
       },
       {
         "date": "2026-09-03",
-        "portfolio": 131.7588,
+        "portfolio": 131.0256,
         "benchmark": 91.5809
       },
       {
         "date": "2026-09-04",
-        "portfolio": 131.3816,
+        "portfolio": 130.6506,
         "benchmark": 91.6739
       },
       {
         "date": "2026-09-07",
-        "portfolio": 133.6221,
+        "portfolio": 132.8785,
         "benchmark": 91.2192
       },
       {
         "date": "2026-09-08",
-        "portfolio": 135.3056,
+        "portfolio": 134.5527,
         "benchmark": 90.6666
       },
       {
         "date": "2026-09-09",
-        "portfolio": 134.0587,
+        "portfolio": 133.3127,
         "benchmark": 89.8855
       },
       {
         "date": "2026-09-10",
-        "portfolio": 134.4678,
+        "portfolio": 133.7196,
         "benchmark": 90.0632
       },
       {
         "date": "2026-09-11",
-        "portfolio": 134.8475,
+        "portfolio": 134.0972,
         "benchmark": 89.7574
       },
       {
         "date": "2026-09-15",
-        "portfolio": 131.5015,
+        "portfolio": 130.7698,
         "benchmark": 88.6852
       },
       {
         "date": "2026-09-16",
-        "portfolio": 130.4885,
+        "portfolio": 129.7624,
         "benchmark": 89.065
       },
       {
         "date": "2026-09-17",
-        "portfolio": 130.9814,
+        "portfolio": 130.2526,
         "benchmark": 89.2683
       },
       {
         "date": "2026-09-18",
-        "portfolio": 133.5131,
+        "portfolio": 132.7702,
         "benchmark": 89.5591
       },
       {
         "date": "2026-09-21",
-        "portfolio": 132.7005,
+        "portfolio": 131.9621,
         "benchmark": 89.8196
       },
       {
         "date": "2026-09-22",
-        "portfolio": 132.5788,
+        "portfolio": 131.8411,
         "benchmark": 89.4923
       },
       {
         "date": "2026-09-23",
-        "portfolio": 134.7856,
+        "portfolio": 134.0356,
         "benchmark": 89.9442
       },
       {
         "date": "2026-09-24",
-        "portfolio": 132.4891,
+        "portfolio": 131.7519,
         "benchmark": 88.4723
       },
       {
         "date": "2026-09-25",
-        "portfolio": 133.1368,
+        "portfolio": 132.396,
         "benchmark": 88.7692
       },
       {
         "date": "2026-09-28",
-        "portfolio": 131.9381,
+        "portfolio": 131.2039,
         "benchmark": 87.3873
       },
       {
         "date": "2026-09-29",
-        "portfolio": 131.8992,
+        "portfolio": 131.1653,
         "benchmark": 87.1416
       },
       {
         "date": "2026-09-30",
-        "portfolio": 131.7539,
+        "portfolio": 131.0207,
         "benchmark": 86.7743
       },
       {
         "date": "2026-10-01",
-        "portfolio": 129.6793,
+        "portfolio": 128.9577,
         "benchmark": 86.0128
       },
       {
         "date": "2026-10-05",
-        "portfolio": 129.7515,
+        "portfolio": 129.0295,
         "benchmark": 86.5261
       },
       {
         "date": "2026-10-06",
-        "portfolio": 134.0524,
+        "portfolio": 133.3065,
         "benchmark": 87.3714
       },
       {
         "date": "2026-10-07",
-        "portfolio": 133.7964,
+        "portfolio": 133.0519,
         "benchmark": 86.7075
       },
       {
         "date": "2026-10-08",
-        "portfolio": 131.1757,
+        "portfolio": 130.4457,
         "benchmark": 85.2834
       },
       {
         "date": "2026-10-09",
-        "portfolio": 131.4857,
+        "portfolio": 130.754,
         "benchmark": 86.3907
       },
       {
         "date": "2026-10-12",
-        "portfolio": 132.9473,
+        "portfolio": 132.2076,
         "benchmark": 85.788
       },
       {
         "date": "2026-10-13",
-        "portfolio": 133.1858,
+        "portfolio": 132.4447,
         "benchmark": 87.1636
       },
       {
         "date": "2026-10-14",
-        "portfolio": 132.237,
+        "portfolio": 131.5012,
         "benchmark": 86.7829
       },
       {
         "date": "2026-10-15",
-        "portfolio": 130.8604,
+        "portfolio": 130.1322,
         "benchmark": 88.2201
       },
       {
         "date": "2026-10-16",
-        "portfolio": 131.9627,
+        "portfolio": 131.2284,
         "benchmark": 88.7909
       },
       {
         "date": "2026-10-19",
-        "portfolio": 130.2926,
+        "portfolio": 129.5676,
         "benchmark": 87.8043
       },
       {
         "date": "2026-10-21",
-        "portfolio": 128.1314,
+        "portfolio": 127.4184,
         "benchmark": 87.5066
       },
       {
         "date": "2026-10-22",
-        "portfolio": 127.0327,
+        "portfolio": 126.3258,
         "benchmark": 87.0321
       },
       {
         "date": "2026-10-23",
-        "portfolio": 125.5381,
+        "portfolio": 124.8395,
         "benchmark": 86.6958
       },
       {
         "date": "2026-10-26",
-        "portfolio": 127.1993,
+        "portfolio": 126.4915,
         "benchmark": 87.2835
       },
       {
         "date": "2026-10-27",
-        "portfolio": 131.0779,
+        "portfolio": 130.3486,
         "benchmark": 87.2703
       },
       {
         "date": "2026-10-28",
-        "portfolio": 132.3298,
+        "portfolio": 131.5935,
         "benchmark": 87.075
       },
       {
         "date": "2026-10-29",
-        "portfolio": 131.1935,
+        "portfolio": 130.4635,
         "benchmark": 87.9876
       },
       {
         "date": "2026-10-30",
-        "portfolio": 130.48,
+        "portfolio": 129.754,
         "benchmark": 88.434
       },
       {
         "date": "2026-11-02",
-        "portfolio": 130.0327,
+        "portfolio": 129.3091,
         "benchmark": 89.9212
       },
       {
         "date": "2026-11-03",
-        "portfolio": 130.9979,
+        "portfolio": 130.2689,
         "benchmark": 91.3408
       },
       {
         "date": "2026-11-04",
-        "portfolio": 132.0891,
+        "portfolio": 131.354,
         "benchmark": 91.9152
       },
       {
         "date": "2026-11-05",
-        "portfolio": 134.9934,
+        "portfolio": 134.2422,
         "benchmark": 94.1248
       },
       {
         "date": "2026-11-06",
-        "portfolio": 133.753,
+        "portfolio": 133.0088,
         "benchmark": 96.0189
       },
       {
         "date": "2026-11-09",
-        "portfolio": 136.4522,
+        "portfolio": 135.6929,
         "benchmark": 96.0738
       },
       {
         "date": "2026-11-11",
-        "portfolio": 136.8724,
+        "portfolio": 136.1108,
         "benchmark": 96.8809
       },
       {
         "date": "2026-11-12",
-        "portfolio": 139.1468,
+        "portfolio": 138.3726,
         "benchmark": 97.0508
       },
       {
         "date": "2026-11-13",
-        "portfolio": 137.0177,
+        "portfolio": 136.2553,
         "benchmark": 96.456
       },
       {
         "date": "2026-11-16",
-        "portfolio": 136.0579,
+        "portfolio": 135.3008,
         "benchmark": 97.0192
       },
       {
         "date": "2026-11-17",
-        "portfolio": 136.6838,
+        "portfolio": 135.9233,
         "benchmark": 97.3886
       },
       {
         "date": "2026-11-18",
-        "portfolio": 135.8099,
+        "portfolio": 135.0542,
         "benchmark": 96.7769
       },
       {
         "date": "2026-11-19",
-        "portfolio": 136.4995,
+        "portfolio": 135.7399,
         "benchmark": 97.8754
       },
       {
         "date": "2026-11-20",
-        "portfolio": 136.9871,
+        "portfolio": 136.2249,
         "benchmark": 98.9736
       },
       {
         "date": "2026-11-23",
-        "portfolio": 138.0563,
+        "portfolio": 137.2881,
         "benchmark": 97.2438
       },
       {
         "date": "2026-11-25",
-        "portfolio": 138.7514,
+        "portfolio": 137.9793,
         "benchmark": 99.0452
       },
       {
         "date": "2026-11-26",
-        "portfolio": 138.7042,
+        "portfolio": 137.9324,
         "benchmark": 99.2955
       },
       {
         "date": "2026-11-27",
-        "portfolio": 139.0068,
+        "portfolio": 138.2333,
         "benchmark": 98.2317
       },
       {
         "date": "2026-11-30",
-        "portfolio": 141.3365,
+        "portfolio": 140.5501,
         "benchmark": 100.3161
       },
       {
         "date": "2026-12-01",
-        "portfolio": 140.686,
+        "portfolio": 140.3639,
         "benchmark": 99.3291
       }
     ],
@@ -5591,36 +5593,7 @@
           "MARUTI.NS",
           "SETFGOLD.NS",
           "GOLDBEES.NS",
-          "GOLDCASE.NS",
           "TATAGOLD.NS",
-          "HDFCGOLD.NS",
-          "LAURUSLABS.NS",
-          "EICHERMOT.NS",
-          "ABCAPITAL.NS",
-          "MUTHOOTFIN.NS"
-        ],
-        "weights": {
-          "MARUTI.NS": 0.1,
-          "SETFGOLD.NS": 0.1,
-          "GOLDBEES.NS": 0.1,
-          "GOLDCASE.NS": 0.1,
-          "TATAGOLD.NS": 0.1,
-          "HDFCGOLD.NS": 0.1,
-          "LAURUSLABS.NS": 0.1,
-          "EICHERMOT.NS": 0.1,
-          "ABCAPITAL.NS": 0.1,
-          "MUTHOOTFIN.NS": 0.1
-        },
-        "equity_ratio": 1.0
-      },
-      {
-        "from": "2026-01-20",
-        "to": "2026-02-18",
-        "tickers": [
-          "MARUTI.NS",
-          "SETFGOLD.NS",
-          "GOLDBEES.NS",
-          "GOLDCASE.NS",
           "HDFCGOLD.NS",
           "LAURUSLABS.NS",
           "EICHERMOT.NS",
@@ -5632,13 +5605,42 @@
           "MARUTI.NS": 0.1,
           "SETFGOLD.NS": 0.1,
           "GOLDBEES.NS": 0.1,
-          "GOLDCASE.NS": 0.1,
+          "TATAGOLD.NS": 0.1,
           "HDFCGOLD.NS": 0.1,
           "LAURUSLABS.NS": 0.1,
           "EICHERMOT.NS": 0.1,
           "ABCAPITAL.NS": 0.1,
           "MUTHOOTFIN.NS": 0.1,
           "SBC.NS": 0.1
+        },
+        "equity_ratio": 1.0
+      },
+      {
+        "from": "2026-01-20",
+        "to": "2026-02-18",
+        "tickers": [
+          "MARUTI.NS",
+          "SETFGOLD.NS",
+          "GOLDBEES.NS",
+          "HDFCGOLD.NS",
+          "LAURUSLABS.NS",
+          "EICHERMOT.NS",
+          "ABCAPITAL.NS",
+          "MUTHOOTFIN.NS",
+          "SBC.NS",
+          "TVSMOTOR.NS"
+        ],
+        "weights": {
+          "MARUTI.NS": 0.1,
+          "SETFGOLD.NS": 0.1,
+          "GOLDBEES.NS": 0.1,
+          "HDFCGOLD.NS": 0.1,
+          "LAURUSLABS.NS": 0.1,
+          "EICHERMOT.NS": 0.1,
+          "ABCAPITAL.NS": 0.1,
+          "MUTHOOTFIN.NS": 0.1,
+          "SBC.NS": 0.1,
+          "TVSMOTOR.NS": 0.1
         },
         "equity_ratio": 1.0
       },
@@ -5651,11 +5653,11 @@
           "EICHERMOT.NS",
           "ABCAPITAL.NS",
           "SBC.NS",
+          "TVSMOTOR.NS",
           "CANBK.NS",
           "AUBANK.NS",
-          "LTF.NS",
           "ANANDRATHI.NS",
-          "HEROMOTOCO.NS"
+          "LTF.NS"
         ],
         "weights": {
           "MARUTI.NS": 0.1,
@@ -5663,11 +5665,11 @@
           "EICHERMOT.NS": 0.1,
           "ABCAPITAL.NS": 0.1,
           "SBC.NS": 0.1,
+          "TVSMOTOR.NS": 0.1,
           "CANBK.NS": 0.1,
           "AUBANK.NS": 0.1,
-          "LTF.NS": 0.1,
           "ANANDRATHI.NS": 0.1,
-          "HEROMOTOCO.NS": 0.1
+          "LTF.NS": 0.1
         },
         "equity_ratio": 1.0
       },
@@ -5680,8 +5682,8 @@
           "SBC.NS",
           "CANBK.NS",
           "AUBANK.NS",
-          "LTF.NS",
           "ANANDRATHI.NS",
+          "LTF.NS",
           "MWL.NS",
           "SBIN.NS",
           "SHRIRAMFIN.NS"
@@ -5692,8 +5694,8 @@
           "SBC.NS": 0.1,
           "CANBK.NS": 0.1,
           "AUBANK.NS": 0.1,
-          "LTF.NS": 0.1,
           "ANANDRATHI.NS": 0.1,
+          "LTF.NS": 0.1,
           "MWL.NS": 0.1,
           "SBIN.NS": 0.1,
           "SHRIRAMFIN.NS": 0.1
@@ -5739,8 +5741,8 @@
           "ANANDRATHI.NS",
           "BHARATFORG.NS",
           "BELRISE.NS",
-          "FEDERALBNK.NS",
           "NATIONALUM.NS",
+          "FEDERALBNK.NS",
           "CUMMINSIND.NS",
           "MCX.NS"
         ],
@@ -5751,8 +5753,8 @@
           "ANANDRATHI.NS": 0.1,
           "BHARATFORG.NS": 0.1,
           "BELRISE.NS": 0.1,
-          "FEDERALBNK.NS": 0.1,
           "NATIONALUM.NS": 0.1,
+          "FEDERALBNK.NS": 0.1,
           "CUMMINSIND.NS": 0.1,
           "MCX.NS": 0.1
         },
@@ -5934,12 +5936,12 @@
       }
     ],
     "stats": {
-      "total_return": 40.69,
-      "cagr": 39.44,
-      "volatility": 21.45,
-      "sharpe": 1.4,
-      "max_drawdown": -18.93,
-      "info_ratio": 2.1,
+      "total_return": 40.36,
+      "cagr": 39.13,
+      "volatility": 20.55,
+      "sharpe": 1.44,
+      "max_drawdown": -17.32,
+      "info_ratio": 2.21,
       "win_rate": 57.4
     },
     "version": 4,
@@ -6258,327 +6260,327 @@
       },
       {
         "date": "2026-08-26",
-        "portfolio": 99.3888,
+        "portfolio": 99.2321,
         "benchmark": 103.5289
       },
       {
         "date": "2026-08-27",
-        "portfolio": 100.9455,
+        "portfolio": 100.7275,
         "benchmark": 103.029
       },
       {
         "date": "2026-08-28",
-        "portfolio": 100.7785,
+        "portfolio": 100.8019,
         "benchmark": 103.3916
       },
       {
         "date": "2026-08-31",
-        "portfolio": 99.2731,
+        "portfolio": 98.8183,
         "benchmark": 102.9843
       },
       {
         "date": "2026-09-01",
-        "portfolio": 98.5045,
+        "portfolio": 98.3633,
         "benchmark": 102.8791
       },
       {
         "date": "2026-09-02",
-        "portfolio": 99.2794,
+        "portfolio": 99.0105,
         "benchmark": 102.2746
       },
       {
         "date": "2026-09-03",
-        "portfolio": 98.9872,
+        "portfolio": 98.8293,
         "benchmark": 102.0992
       },
       {
         "date": "2026-09-04",
-        "portfolio": 99.2709,
+        "portfolio": 99.1405,
         "benchmark": 102.2029
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.0616,
+        "portfolio": 99.7743,
         "benchmark": 101.6959
       },
       {
         "date": "2026-09-08",
-        "portfolio": 101.4081,
+        "portfolio": 101.0919,
         "benchmark": 101.0799
       },
       {
         "date": "2026-09-09",
-        "portfolio": 101.7045,
+        "portfolio": 101.0571,
         "benchmark": 100.2091
       },
       {
         "date": "2026-09-10",
-        "portfolio": 101.7295,
+        "portfolio": 101.2631,
         "benchmark": 100.4071
       },
       {
         "date": "2026-09-11",
-        "portfolio": 101.9519,
+        "portfolio": 101.5513,
         "benchmark": 100.0663
       },
       {
         "date": "2026-09-15",
-        "portfolio": 100.139,
+        "portfolio": 99.3442,
         "benchmark": 98.871
       },
       {
         "date": "2026-09-16",
-        "portfolio": 99.2582,
+        "portfolio": 98.2768,
         "benchmark": 99.2943
       },
       {
         "date": "2026-09-17",
-        "portfolio": 100.3481,
+        "portfolio": 99.7258,
         "benchmark": 99.521
       },
       {
         "date": "2026-09-18",
-        "portfolio": 102.1642,
+        "portfolio": 101.8479,
         "benchmark": 99.8452
       },
       {
         "date": "2026-09-21",
-        "portfolio": 102.1811,
+        "portfolio": 101.5143,
         "benchmark": 100.1356
       },
       {
         "date": "2026-09-22",
-        "portfolio": 101.529,
+        "portfolio": 100.8849,
         "benchmark": 99.7708
       },
       {
         "date": "2026-09-23",
-        "portfolio": 102.011,
+        "portfolio": 101.5165,
         "benchmark": 100.2746
       },
       {
         "date": "2026-09-24",
-        "portfolio": 100.3034,
+        "portfolio": 99.8171,
         "benchmark": 98.6336
       },
       {
         "date": "2026-09-25",
-        "portfolio": 102.087,
+        "portfolio": 101.5921,
         "benchmark": 98.9646
       },
       {
         "date": "2026-09-28",
-        "portfolio": 101.1794,
+        "portfolio": 100.6888,
         "benchmark": 97.4239
       },
       {
         "date": "2026-09-29",
-        "portfolio": 101.8804,
+        "portfolio": 101.3865,
         "benchmark": 97.15
       },
       {
         "date": "2026-09-30",
-        "portfolio": 102.9222,
+        "portfolio": 102.4232,
         "benchmark": 96.7405
       },
       {
         "date": "2026-10-01",
-        "portfolio": 101.3991,
+        "portfolio": 100.9075,
         "benchmark": 95.8916
       },
       {
         "date": "2026-10-05",
-        "portfolio": 102.1896,
+        "portfolio": 101.6942,
         "benchmark": 96.4638
       },
       {
         "date": "2026-10-06",
-        "portfolio": 104.4048,
+        "portfolio": 103.8987,
         "benchmark": 97.4062
       },
       {
         "date": "2026-10-07",
-        "portfolio": 104.0879,
+        "portfolio": 103.5833,
         "benchmark": 96.6661
       },
       {
         "date": "2026-10-08",
-        "portfolio": 102.3719,
+        "portfolio": 101.8756,
         "benchmark": 95.0784
       },
       {
         "date": "2026-10-09",
-        "portfolio": 102.5479,
+        "portfolio": 102.0507,
         "benchmark": 96.3129
       },
       {
         "date": "2026-10-12",
-        "portfolio": 103.5889,
+        "portfolio": 103.0867,
         "benchmark": 95.641
       },
       {
         "date": "2026-10-13",
-        "portfolio": 103.824,
+        "portfolio": 103.3207,
         "benchmark": 97.1746
       },
       {
         "date": "2026-10-14",
-        "portfolio": 103.7726,
+        "portfolio": 103.2695,
         "benchmark": 96.7501
       },
       {
         "date": "2026-10-15",
-        "portfolio": 102.955,
+        "portfolio": 102.4558,
         "benchmark": 98.3524
       },
       {
         "date": "2026-10-16",
-        "portfolio": 103.4825,
+        "portfolio": 102.9808,
         "benchmark": 98.9888
       },
       {
         "date": "2026-10-19",
-        "portfolio": 102.7256,
+        "portfolio": 102.2275,
         "benchmark": 97.8888
       },
       {
         "date": "2026-10-21",
-        "portfolio": 100.699,
+        "portfolio": 100.2108,
         "benchmark": 97.5569
       },
       {
         "date": "2026-10-22",
-        "portfolio": 99.6565,
+        "portfolio": 99.1734,
         "benchmark": 97.0279
       },
       {
         "date": "2026-10-23",
-        "portfolio": 98.5,
+        "portfolio": 98.0225,
         "benchmark": 96.6531
       },
       {
         "date": "2026-10-26",
-        "portfolio": 100.8866,
+        "portfolio": 100.3974,
         "benchmark": 97.3083
       },
       {
         "date": "2026-10-27",
-        "portfolio": 103.6336,
+        "portfolio": 103.1311,
         "benchmark": 97.2935
       },
       {
         "date": "2026-10-28",
-        "portfolio": 104.3584,
+        "portfolio": 103.8525,
         "benchmark": 97.0758
       },
       {
         "date": "2026-10-29",
-        "portfolio": 104.99,
+        "portfolio": 104.481,
         "benchmark": 98.0932
       },
       {
         "date": "2026-10-30",
-        "portfolio": 104.9381,
+        "portfolio": 104.4293,
         "benchmark": 98.5908
       },
       {
         "date": "2026-11-02",
-        "portfolio": 105.6996,
+        "portfolio": 105.1871,
         "benchmark": 100.2489
       },
       {
         "date": "2026-11-03",
-        "portfolio": 105.3086,
+        "portfolio": 104.798,
         "benchmark": 101.8315
       },
       {
         "date": "2026-11-04",
-        "portfolio": 105.2311,
+        "portfolio": 104.7209,
         "benchmark": 102.4719
       },
       {
         "date": "2026-11-05",
-        "portfolio": 106.5691,
+        "portfolio": 106.0524,
         "benchmark": 104.9353
       },
       {
         "date": "2026-11-06",
-        "portfolio": 105.9376,
+        "portfolio": 105.424,
         "benchmark": 107.0469
       },
       {
         "date": "2026-11-09",
-        "portfolio": 107.4026,
+        "portfolio": 106.8819,
         "benchmark": 107.1081
       },
       {
         "date": "2026-11-11",
-        "portfolio": 108.0794,
+        "portfolio": 107.5554,
         "benchmark": 108.0079
       },
       {
         "date": "2026-11-12",
-        "portfolio": 109.8363,
+        "portfolio": 109.3038,
         "benchmark": 108.1973
       },
       {
         "date": "2026-11-13",
-        "portfolio": 109.0984,
+        "portfolio": 108.5695,
         "benchmark": 107.5342
       },
       {
         "date": "2026-11-16",
-        "portfolio": 107.0938,
+        "portfolio": 106.5746,
         "benchmark": 108.1621
       },
       {
         "date": "2026-11-17",
-        "portfolio": 107.8132,
+        "portfolio": 107.2905,
         "benchmark": 108.5739
       },
       {
         "date": "2026-11-18",
-        "portfolio": 106.9763,
+        "portfolio": 106.4577,
         "benchmark": 107.892
       },
       {
         "date": "2026-11-19",
-        "portfolio": 108.1645,
+        "portfolio": 107.6401,
         "benchmark": 109.1166
       },
       {
         "date": "2026-11-20",
-        "portfolio": 107.8999,
+        "portfolio": 107.3767,
         "benchmark": 110.341
       },
       {
         "date": "2026-11-23",
-        "portfolio": 107.9094,
+        "portfolio": 107.3862,
         "benchmark": 108.4125
       },
       {
         "date": "2026-11-25",
-        "portfolio": 108.9324,
+        "portfolio": 108.4043,
         "benchmark": 110.4208
       },
       {
         "date": "2026-11-26",
-        "portfolio": 109.5464,
+        "portfolio": 109.0152,
         "benchmark": 110.6998
       },
       {
         "date": "2026-11-27",
-        "portfolio": 110.2211,
+        "portfolio": 109.6867,
         "benchmark": 109.5139
       },
       {
         "date": "2026-11-30",
-        "portfolio": 111.9429,
+        "portfolio": 111.4002,
         "benchmark": 111.8377
       },
       {
         "date": "2026-12-01",
-        "portfolio": 112.718,
+        "portfolio": 112.3798,
         "benchmark": 110.7373
       }
     ],
@@ -6593,9 +6595,9 @@
           "HINDALCO.NS",
           "BHARATFORG.NS",
           "CCL.NS",
-          "GLENMARK.NS",
           "NATIONALUM.NS",
           "BELRISE.NS",
+          "GLENMARK.NS",
           "POWERINDIA.NS"
         ],
         "weights": {
@@ -6605,9 +6607,9 @@
           "HINDALCO.NS": 0.1,
           "BHARATFORG.NS": 0.1,
           "CCL.NS": 0.1,
-          "GLENMARK.NS": 0.1,
           "NATIONALUM.NS": 0.1,
           "BELRISE.NS": 0.1,
+          "GLENMARK.NS": 0.1,
           "POWERINDIA.NS": 0.1
         },
         "equity_ratio": 1.0
@@ -6683,7 +6685,7 @@
           "BHARATFORG.NS",
           "ADANIENSOL.NS",
           "GRANULES.NS",
-          "FEDERALBNK.NS"
+          "GRWRHITECH.NS"
         ],
         "weights": {
           "SBC.NS": 0.1,
@@ -6695,7 +6697,7 @@
           "BHARATFORG.NS": 0.1,
           "ADANIENSOL.NS": 0.1,
           "GRANULES.NS": 0.1,
-          "FEDERALBNK.NS": 0.1
+          "GRWRHITECH.NS": 0.1
         },
         "equity_ratio": 1.0
       },
@@ -6709,8 +6711,8 @@
           "ADANIPOWER.NS",
           "ANANDRATHI.NS",
           "GRANULES.NS",
-          "RADICO.NS",
           "GRWRHITECH.NS",
+          "RADICO.NS",
           "KTKBANK.NS",
           "SENORES.NS"
         ],
@@ -6721,8 +6723,8 @@
           "ADANIPOWER.NS": 0.1,
           "ANANDRATHI.NS": 0.1,
           "GRANULES.NS": 0.1,
-          "RADICO.NS": 0.1,
           "GRWRHITECH.NS": 0.1,
+          "RADICO.NS": 0.1,
           "KTKBANK.NS": 0.1,
           "SENORES.NS": 0.1
         },
@@ -6788,13 +6790,13 @@
       }
     ],
     "stats": {
-      "total_return": 12.72,
-      "cagr": 26.99,
-      "volatility": 15.82,
-      "sharpe": 1.19,
+      "total_return": 12.38,
+      "cagr": 26.23,
+      "volatility": 16.16,
+      "sharpe": 1.13,
       "max_drawdown": -5.66,
-      "info_ratio": 0.23,
-      "win_rate": 54.4
+      "info_ratio": 0.2,
+      "win_rate": 53.6
     },
     "version": 4,
     "methodology": "Prior-close price signals; close execution; shares held between rebalances; 20bps per leg; historical liquidity; close-triggered trailing stops",
@@ -6810,8 +6812,8 @@
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 15.772500038146973,
-    "breadth": 57.5
+    "vix": 16.15999984741211,
+    "breadth": 62.2
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
@@ -6839,7 +6841,7 @@
               "label": "Buy",
               "scan_dates": 9,
               "stocks_per_date": 101.8,
-              "mean_return": -0.0012,
+              "mean_return": -0.0011,
               "nifty": 0.0122,
               "positive_share": 0.5,
               "beat_nifty_share": 0.39
@@ -6874,7 +6876,7 @@
             {
               "label": "All rated stocks",
               "scan_dates": 9,
-              "stocks_per_date": 515.6,
+              "stocks_per_date": 515.7,
               "mean_return": -0.0039,
               "nifty": 0.0122,
               "positive_share": 0.46,
@@ -7089,7 +7091,7 @@
               "label": "Strong Buy",
               "scan_dates": 28,
               "stocks_per_date": 17.2,
-              "mean_return": -0.0044,
+              "mean_return": -0.0043,
               "nifty": -0.0357,
               "positive_share": 0.34,
               "beat_nifty_share": 0.47
@@ -7098,7 +7100,7 @@
               "label": "Buy",
               "scan_dates": 37,
               "stocks_per_date": 56.0,
-              "mean_return": -0.0156,
+              "mean_return": -0.0155,
               "nifty": -0.0247,
               "positive_share": 0.36,
               "beat_nifty_share": 0.47
@@ -7106,7 +7108,7 @@
             {
               "label": "Hold",
               "scan_dates": 37,
-              "stocks_per_date": 75.7,
+              "stocks_per_date": 75.8,
               "mean_return": -0.019,
               "nifty": -0.0247,
               "positive_share": 0.37,
@@ -7116,7 +7118,7 @@
               "label": "Caution",
               "scan_dates": 37,
               "stocks_per_date": 51.4,
-              "mean_return": -0.0265,
+              "mean_return": -0.0264,
               "nifty": -0.0247,
               "positive_share": 0.36,
               "beat_nifty_share": 0.47
@@ -7174,7 +7176,7 @@
         "ticker": "MAHABANK.NS",
         "sector": "Financial Services",
         "rating_now": "Strong Buy",
-        "score_now": 6.95,
+        "score_now": 6.96,
         "entry_date": "2026-10-05",
         "entry_price": 80.9,
         "price": 99.72,
@@ -7194,7 +7196,7 @@
         "ticker": "NAVINFLUOR.NS",
         "sector": "Commodities",
         "rating_now": "Strong Buy",
-        "score_now": 6.67,
+        "score_now": 6.53,
         "entry_date": "2026-11-12",
         "entry_price": 9969.0,
         "price": 10609.0,
@@ -7204,7 +7206,7 @@
         "ticker": "PNB.NS",
         "sector": "Financial Services",
         "rating_now": "Strong Buy",
-        "score_now": 7.23,
+        "score_now": 7.33,
         "entry_date": "2026-11-12",
         "entry_price": 141.79,
         "price": 150.14,
@@ -7224,7 +7226,7 @@
         "ticker": "UNIONBANK.NS",
         "sector": "Financial Services",
         "rating_now": "Strong Buy",
-        "score_now": 7.23,
+        "score_now": 7.31,
         "entry_date": "2026-11-12",
         "entry_price": 204.4,
         "price": 215.85,
@@ -7234,7 +7236,7 @@
         "ticker": "SHREEJISPG.NS",
         "sector": "Services",
         "rating_now": "Strong Buy",
-        "score_now": 7.22,
+        "score_now": 7.34,
         "entry_date": "2026-10-05",
         "entry_price": 779.85,
         "price": 924.45,
@@ -7252,9 +7254,9 @@
       },
       {
         "ticker": "KAJARIACER.NS",
-        "sector": "Consumer Discretionary",
-        "rating_now": "Strong Buy",
-        "score_now": 6.8,
+        "sector": null,
+        "rating_now": null,
+        "score_now": null,
         "entry_date": "2026-10-05",
         "entry_price": 1201.34,
         "price": 1224.3,
@@ -7264,7 +7266,7 @@
         "ticker": "HEROMOTOCO.NS",
         "sector": "Consumer Discretionary",
         "rating_now": "Strong Buy",
-        "score_now": 7.19,
+        "score_now": 6.6,
         "entry_date": "2026-11-12",
         "entry_price": 5342.0,
         "price": 5450.0,
@@ -7274,7 +7276,7 @@
         "ticker": "EMCURE.NS",
         "sector": "Healthcare",
         "rating_now": "Strong Buy",
-        "score_now": 7.08,
+        "score_now": 7.0,
         "entry_date": "2026-11-12",
         "entry_price": 2314.4,
         "price": 2352.3,
@@ -7284,7 +7286,7 @@
         "ticker": "ENGINERSIN.NS",
         "sector": "Industrials",
         "rating_now": "Strong Buy",
-        "score_now": 6.72,
+        "score_now": 6.88,
         "entry_date": "2026-10-05",
         "entry_price": 306.32,
         "price": 308.5,
@@ -7294,7 +7296,7 @@
         "ticker": "LALPATHLAB.NS",
         "sector": "Healthcare",
         "rating_now": "Strong Buy",
-        "score_now": 7.13,
+        "score_now": 7.1,
         "entry_date": "2026-10-05",
         "entry_price": 1966.41,
         "price": 1999.2,
@@ -7304,7 +7306,7 @@
         "ticker": "PETRONET.NS",
         "sector": "Energy",
         "rating_now": "Strong Buy",
-        "score_now": 6.53,
+        "score_now": 6.51,
         "entry_date": "2026-11-12",
         "entry_price": 335.0,
         "price": 332.4,
@@ -7314,7 +7316,7 @@
         "ticker": "ALIVUS.NS",
         "sector": "Healthcare",
         "rating_now": "Strong Buy",
-        "score_now": 7.74,
+        "score_now": 7.75,
         "entry_date": "2026-11-12",
         "entry_price": 1443.7,
         "price": 1426.6,
@@ -7323,8 +7325,8 @@
       {
         "ticker": "GRWRHITECH.NS",
         "sector": "Industrials",
-        "rating_now": "Strong Buy",
-        "score_now": 6.57,
+        "rating_now": "Buy",
+        "score_now": 6.42,
         "entry_date": "2026-10-05",
         "entry_price": 6725.5,
         "price": 7577.5,
@@ -7344,7 +7346,7 @@
         "ticker": "KARURVYSYA.NS",
         "sector": "Financial Services",
         "rating_now": "Strong Buy",
-        "score_now": 6.57,
+        "score_now": 6.66,
         "entry_date": "2026-11-12",
         "entry_price": 380.6,
         "price": 353.8,
@@ -7354,7 +7356,7 @@
         "ticker": "CHENNPETRO.NS",
         "sector": "Energy",
         "rating_now": "Buy",
-        "score_now": 6.17,
+        "score_now": 6.07,
         "entry_date": "2026-10-05",
         "entry_price": 1377.83,
         "price": 1288.4,
@@ -7363,8 +7365,8 @@
       {
         "ticker": "SSWL.NS",
         "sector": "Consumer Discretionary",
-        "rating_now": "Strong Buy",
-        "score_now": 6.72,
+        "rating_now": "Buy",
+        "score_now": 6.29,
         "entry_date": "2026-11-12",
         "entry_price": 572.8,
         "price": 448.6,
@@ -7372,17 +7374,19 @@
       }
     ],
     "next_basket": {
-      "ratings_from": "2026-12-01",
+      "ratings_from": "2026-12-02",
       "would_add": [
         "ACE.NS",
         "AJANTPHARM.NS",
         "ANANDRATHI.NS",
+        "FORCEMOT.NS",
         "GESHIP.NS",
         "GLAND.NS",
         "IGIL.NS",
         "INDHOTEL.NS",
-        "TIPSMUSIC.NS",
-        "WELCORP.NS"
+        "TANLA.NS",
+        "TECHM.NS",
+        "TIPSMUSIC.NS"
       ],
       "would_drop": [
         "AUROPHARMA.NS",
@@ -7390,32 +7394,34 @@
         "DPABHUSHAN.NS",
         "EMCURE.NS",
         "GRWRHITECH.NS",
+        "HEROMOTOCO.NS",
         "KAJARIACER.NS",
         "KARURVYSYA.NS",
+        "NAVINFLUOR.NS",
         "PETRONET.NS",
         "SSWL.NS"
       ],
       "tickers": [
         "ALIVUS.NS",
+        "SHREEJISPG.NS",
         "PNB.NS",
         "UNIONBANK.NS",
-        "SHREEJISPG.NS",
-        "HEROMOTOCO.NS",
-        "LALPATHLAB.NS",
+        "TECHM.NS",
         "GLAND.NS",
-        "AJANTPHARM.NS",
-        "MAHABANK.NS",
+        "LALPATHLAB.NS",
+        "GESHIP.NS",
         "TIPSMUSIC.NS",
-        "ANANDRATHI.NS",
-        "BOSCHLTD.NS",
+        "AJANTPHARM.NS",
         "INDHOTEL.NS",
         "IGIL.NS",
-        "SHYAMMETL.NS",
-        "ACE.NS",
+        "MAHABANK.NS",
+        "ANANDRATHI.NS",
+        "BOSCHLTD.NS",
         "ENGINERSIN.NS",
-        "GESHIP.NS",
-        "NAVINFLUOR.NS",
-        "WELCORP.NS"
+        "FORCEMOT.NS",
+        "SHYAMMETL.NS",
+        "TANLA.NS",
+        "ACE.NS"
       ]
     },
     "chart": [
@@ -7617,57 +7623,75 @@
     ]
   },
   "rating_changes": {
-    "date": "2026-12-01",
-    "compared_with": "2026-11-30",
+    "date": "2026-12-02",
+    "compared_with": "2026-12-01",
     "upgrades": [
       {
-        "ticker": "INDIANB.NS",
+        "ticker": "LICHSGFIN.NS",
         "sector": "Financial Services",
         "from": "Buy",
         "to": "Strong Buy",
         "steps": 1,
-        "score": 6.6,
-        "score_change": 0.11
+        "score": 6.55,
+        "score_change": 0.19
       },
       {
-        "ticker": "PETRONET.NS",
-        "sector": "Energy",
-        "from": "Buy",
-        "to": "Strong Buy",
+        "ticker": "DHAMPURSUG.NS",
+        "sector": "Fast Moving Consumer Goods",
+        "from": "Hold",
+        "to": "Buy",
         "steps": 1,
-        "score": 6.53,
-        "score_change": 0.08
+        "score": 6.03,
+        "score_change": 0.33
       },
       {
-        "ticker": "SONACOMS.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Buy",
-        "to": "Strong Buy",
-        "steps": 1,
-        "score": 6.53,
-        "score_change": 0.12
-      },
-      {
-        "ticker": "NATIONALUM.NS",
+        "ticker": "HINDZINC.NS",
         "sector": "Commodities",
         "from": "Hold",
         "to": "Buy",
         "steps": 1,
-        "score": 5.86,
-        "score_change": 0.1
+        "score": 5.9,
+        "score_change": 0.08
       },
       {
-        "ticker": "QPOWER.NS",
+        "ticker": "BEL.NS",
         "sector": "Industrials",
         "from": "Hold",
         "to": "Buy",
         "steps": 1,
-        "score": 5.84,
-        "score_change": 0.13
+        "score": 5.88,
+        "score_change": 0.16
       },
       {
-        "ticker": "KDDL.NS",
+        "ticker": "JUSTDIAL.NS",
         "sector": "Consumer Discretionary",
+        "from": "Hold",
+        "to": "Buy",
+        "steps": 1,
+        "score": 5.87,
+        "score_change": 0.2
+      },
+      {
+        "ticker": "HEGAM.NS",
+        "sector": "Industrials",
+        "from": "Hold",
+        "to": "Buy",
+        "steps": 1,
+        "score": 5.86,
+        "score_change": 0.33
+      },
+      {
+        "ticker": "LEMONTREE.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Hold",
+        "to": "Buy",
+        "steps": 1,
+        "score": 5.84,
+        "score_change": 0.23
+      },
+      {
+        "ticker": "PARAS.NS",
+        "sector": "Industrials",
         "from": "Hold",
         "to": "Buy",
         "steps": 1,
@@ -7675,230 +7699,347 @@
         "score_change": 0.07
       },
       {
-        "ticker": "NHPC.NS",
-        "sector": "Utilities",
+        "ticker": "DRREDDY.NS",
+        "sector": "Healthcare",
+        "from": "Hold",
+        "to": "Buy",
+        "steps": 1,
+        "score": 5.82,
+        "score_change": 0.06
+      },
+      {
+        "ticker": "MOTILALOFS.NS",
+        "sector": "Financial Services",
+        "from": "Hold",
+        "to": "Buy",
+        "steps": 1,
+        "score": 5.82,
+        "score_change": 0.07
+      },
+      {
+        "ticker": "JYOTICNC.NS",
+        "sector": "Industrials",
         "from": "Caution",
         "to": "Hold",
         "steps": 1,
-        "score": 4.99,
-        "score_change": 0.19
+        "score": 4.97,
+        "score_change": 0.18
       },
       {
-        "ticker": "TARIL.NS",
+        "ticker": "PTCIL.NS",
         "sector": "Industrials",
         "from": "Caution",
         "to": "Hold",
         "steps": 1,
         "score": 4.93,
-        "score_change": 0.1
+        "score_change": 0.14
       },
       {
-        "ticker": "ABCAPITAL.NS",
-        "sector": "Financial Services",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.89,
-        "score_change": 0.08
-      },
-      {
-        "ticker": "IREDA.NS",
-        "sector": "Financial Services",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.83,
-        "score_change": 0.08
-      },
-      {
-        "ticker": "PRICOLLTD.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.83,
-        "score_change": 0.06
-      },
-      {
-        "ticker": "VBL.NS",
-        "sector": "Fast Moving Consumer Goods",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.09,
-        "score_change": 0.11
-      },
-      {
-        "ticker": "DMART.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.07,
-        "score_change": 0.12
-      },
-      {
-        "ticker": "JUBLFOOD.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.06,
-        "score_change": 0.05
-      },
-      {
-        "ticker": "SUZLON.NS",
+        "ticker": "ZENTEC.NS",
         "sector": "Industrials",
-        "from": "Avoid",
-        "to": "Caution",
+        "from": "Caution",
+        "to": "Hold",
         "steps": 1,
-        "score": 4.06,
-        "score_change": 0.06
-      },
-      {
-        "ticker": "VMM.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.02,
-        "score_change": 0.07
-      }
-    ],
-    "downgrades": [
-      {
-        "ticker": "KPRMILL.NS",
-        "sector": "Textiles & Apparels",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.5,
-        "score_change": -0.06
-      },
-      {
-        "ticker": "LAURUSLABS.NS",
-        "sector": "Healthcare",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.5,
-        "score_change": -0.02
-      },
-      {
-        "ticker": "CEMPRO.NS",
-        "sector": "Industrials",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.26,
-        "score_change": -0.46
-      },
-      {
-        "ticker": "HINDZINC.NS",
-        "sector": "Commodities",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.82,
-        "score_change": -0.05
-      },
-      {
-        "ticker": "APOLLOHOSP.NS",
-        "sector": "Healthcare",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.8,
-        "score_change": -0.03
-      },
-      {
-        "ticker": "DRREDDY.NS",
-        "sector": "Healthcare",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.76,
-        "score_change": -0.1
+        "score": 4.9,
+        "score_change": 0.24
       },
       {
         "ticker": "DABUR.NS",
         "sector": "Fast Moving Consumer Goods",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.79,
-        "score_change": -0.08
-      },
-      {
-        "ticker": "PTCIL.NS",
-        "sector": "Industrials",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.79,
-        "score_change": -0.04
-      },
-      {
-        "ticker": "UJJIVANSFB.NS",
-        "sector": "Financial Services",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.79,
-        "score_change": -0.05
+        "from": "Caution",
+        "to": "Hold",
+        "steps": 1,
+        "score": 4.89,
+        "score_change": 0.1
       },
       {
         "ticker": "DHANBANK.NS",
         "sector": "Financial Services",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.73,
-        "score_change": -0.11
+        "from": "Caution",
+        "to": "Hold",
+        "steps": 1,
+        "score": 4.88,
+        "score_change": 0.15
       },
       {
-        "ticker": "RELIANCE.NS",
-        "sector": "Energy",
+        "ticker": "SCI.NS",
+        "sector": "Services",
         "from": "Caution",
-        "to": "Avoid",
-        "steps": -1,
-        "score": 4.01,
-        "score_change": -0.01
+        "to": "Hold",
+        "steps": 1,
+        "score": 4.88,
+        "score_change": 0.26
+      },
+      {
+        "ticker": "DATAPATTNS.NS",
+        "sector": "Industrials",
+        "from": "Caution",
+        "to": "Hold",
+        "steps": 1,
+        "score": 4.83,
+        "score_change": 0.17
+      },
+      {
+        "ticker": "UJJIVANSFB.NS",
+        "sector": "Financial Services",
+        "from": "Caution",
+        "to": "Hold",
+        "steps": 1,
+        "score": 4.81,
+        "score_change": 0.02
+      },
+      {
+        "ticker": "MTARTECH.NS",
+        "sector": "Industrials",
+        "from": "Avoid",
+        "to": "Caution",
+        "steps": 1,
+        "score": 4.35,
+        "score_change": 0.43
       },
       {
         "ticker": "ADANIENSOL.NS",
         "sector": "Utilities",
-        "from": "Caution",
-        "to": "Avoid",
-        "steps": -1,
-        "score": 4.0,
-        "score_change": -0.06
+        "from": "Avoid",
+        "to": "Caution",
+        "steps": 1,
+        "score": 4.2,
+        "score_change": 0.2
       },
       {
         "ticker": "PARAGMILK.NS",
         "sector": "Fast Moving Consumer Goods",
-        "from": "Caution",
-        "to": "Avoid",
+        "from": "Avoid",
+        "to": "Caution",
+        "steps": 1,
+        "score": 4.12,
+        "score_change": 0.14
+      },
+      {
+        "ticker": "TATAPOWER.NS",
+        "sector": "Utilities",
+        "from": "Avoid",
+        "to": "Caution",
+        "steps": 1,
+        "score": 4.11,
+        "score_change": 0.16
+      }
+    ],
+    "downgrades": [
+      {
+        "ticker": "INDIANB.NS",
+        "sector": "Financial Services",
+        "from": "Strong Buy",
+        "to": "Buy",
         "steps": -1,
-        "score": 3.98,
+        "score": 6.45,
+        "score_change": -0.15
+      },
+      {
+        "ticker": "GRWRHITECH.NS",
+        "sector": "Industrials",
+        "from": "Strong Buy",
+        "to": "Buy",
+        "steps": -1,
+        "score": 6.42,
+        "score_change": -0.15
+      },
+      {
+        "ticker": "SSWL.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Strong Buy",
+        "to": "Buy",
+        "steps": -1,
+        "score": 6.29,
+        "score_change": -0.43
+      },
+      {
+        "ticker": "MOTHERSON.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.77,
+        "score_change": -0.28
+      },
+      {
+        "ticker": "NATIONALUM.NS",
+        "sector": "Commodities",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.77,
+        "score_change": -0.09
+      },
+      {
+        "ticker": "LT.NS",
+        "sector": "Industrials",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.75,
+        "score_change": -0.12
+      },
+      {
+        "ticker": "ULTRACEMCO.NS",
+        "sector": "Commodities",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.72,
+        "score_change": -0.15
+      },
+      {
+        "ticker": "ALKEM.NS",
+        "sector": "Healthcare",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.7,
+        "score_change": -0.18
+      },
+      {
+        "ticker": "PERSISTENT.NS",
+        "sector": "Information Technology",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.69,
+        "score_change": -0.16
+      },
+      {
+        "ticker": "RADICO.NS",
+        "sector": "Fast Moving Consumer Goods",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.68,
+        "score_change": -0.38
+      },
+      {
+        "ticker": "MARUTI.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.67,
+        "score_change": -0.18
+      },
+      {
+        "ticker": "SHAILY.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Buy",
+        "to": "Hold",
+        "steps": -1,
+        "score": 5.67,
+        "score_change": -0.23
+      },
+      {
+        "ticker": "BPCL.NS",
+        "sector": "Energy",
+        "from": "Hold",
+        "to": "Caution",
+        "steps": -1,
+        "score": 4.76,
+        "score_change": -0.1
+      },
+      {
+        "ticker": "NESTLEIND.NS",
+        "sector": "Fast Moving Consumer Goods",
+        "from": "Hold",
+        "to": "Caution",
+        "steps": -1,
+        "score": 4.76,
+        "score_change": -0.09
+      },
+      {
+        "ticker": "KFINTECH.NS",
+        "sector": "Financial Services",
+        "from": "Hold",
+        "to": "Caution",
+        "steps": -1,
+        "score": 4.74,
         "score_change": -0.08
       },
       {
-        "ticker": "WAAREERTL.NS",
+        "ticker": "SAIL.NS",
+        "sector": "Commodities",
+        "from": "Hold",
+        "to": "Caution",
+        "steps": -1,
+        "score": 4.73,
+        "score_change": -0.1
+      },
+      {
+        "ticker": "IREDA.NS",
+        "sector": "Financial Services",
+        "from": "Hold",
+        "to": "Caution",
+        "steps": -1,
+        "score": 4.72,
+        "score_change": -0.11
+      },
+      {
+        "ticker": "PRICOLLTD.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Hold",
+        "to": "Caution",
+        "steps": -1,
+        "score": 4.71,
+        "score_change": -0.12
+      },
+      {
+        "ticker": "EXIDEIND.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Hold",
+        "to": "Caution",
+        "steps": -1,
+        "score": 4.68,
+        "score_change": -0.15
+      },
+      {
+        "ticker": "AFFLE.NS",
+        "sector": "Information Technology",
+        "from": "Caution",
+        "to": "Avoid",
+        "steps": -1,
+        "score": 3.96,
+        "score_change": -0.16
+      },
+      {
+        "ticker": "NETWEB.NS",
+        "sector": "Information Technology",
+        "from": "Caution",
+        "to": "Avoid",
+        "steps": -1,
+        "score": 3.91,
+        "score_change": -0.35
+      },
+      {
+        "ticker": "VMM.NS",
+        "sector": "Consumer Discretionary",
+        "from": "Caution",
+        "to": "Avoid",
+        "steps": -1,
+        "score": 3.89,
+        "score_change": -0.13
+      },
+      {
+        "ticker": "KIRLOSENG.NS",
         "sector": "Industrials",
         "from": "Caution",
         "to": "Avoid",
         "steps": -1,
-        "score": 3.88,
-        "score_change": -0.24
+        "score": 3.84,
+        "score_change": -0.18
       }
     ],
-    "upgrade_count": 16,
-    "downgrade_count": 14
+    "upgrade_count": 22,
+    "downgrade_count": 23
   },
   "fundamental_evidence": {
     "version": "ranking-v3.0",
-    "snapshot_dates": 19,
+    "snapshot_dates": 20,
     "matured_dates": 1,
     "dates_required": 252,
     "enough_history": false,
@@ -9365,143 +9506,144 @@
     }
   },
   "sector_allocation": {
-    "Healthcare": 60.0,
+    "Healthcare": 40.0,
+    "Services": 20.0,
     "Financial Services": 20.0,
-    "Services": 10.0,
+    "Information Technology": 10.0,
     "Consumer Discretionary": 10.0
   },
   "correlation_matrix": {
     "labels": [
       "AJANTPHARM",
       "ALIVUS",
-      "AUROPHARMA",
-      "EMCURE",
+      "GESHIP",
       "GLAND",
-      "HEROMOTOCO",
       "LALPATHLAB",
       "PNB",
       "SHREEJISPG",
+      "TECHM",
+      "TIPSMUSIC",
       "UNIONBANK"
     ],
     "matrix": [
       [
         1.0,
         0.22,
-        0.32,
-        -0.03,
+        0.01,
         0.3,
-        0.21,
         0.28,
         -0.13,
         0.22,
+        -0.1,
+        0.02,
         0.16
       ],
       [
         0.22,
         1.0,
-        0.43,
+        0.11,
         0.34,
-        0.34,
-        0.21,
         0.32,
         -0.11,
         0.27,
+        -0.23,
+        0.15,
         0.05
       ],
       [
-        0.32,
-        0.43,
+        0.01,
+        0.11,
         1.0,
-        0.3,
-        0.4,
+        0.1,
+        0.17,
         0.2,
-        0.15,
-        0.0,
-        0.2,
-        0.15
-      ],
-      [
-        -0.03,
-        0.34,
-        0.3,
-        1.0,
-        0.24,
-        0.15,
-        0.28,
-        0.07,
-        0.22,
-        -0.07
+        0.27,
+        -0.23,
+        0.35,
+        0.05
       ],
       [
         0.3,
         0.34,
-        0.4,
-        0.24,
+        0.1,
         1.0,
-        0.04,
         0.17,
         -0.0,
         0.27,
+        -0.2,
+        0.11,
         0.15
-      ],
-      [
-        0.21,
-        0.21,
-        0.2,
-        0.15,
-        0.04,
-        1.0,
-        0.05,
-        -0.04,
-        0.15,
-        -0.02
       ],
       [
         0.28,
         0.32,
-        0.15,
-        0.28,
         0.17,
-        0.05,
+        0.17,
         1.0,
         -0.06,
         0.12,
+        -0.17,
+        0.17,
         0.09
       ],
       [
         -0.13,
         -0.11,
-        0.0,
-        0.07,
+        0.2,
         -0.0,
-        -0.04,
         -0.06,
         1.0,
         -0.12,
+        -0.05,
+        0.16,
         0.7
       ],
       [
         0.22,
         0.27,
-        0.2,
-        0.22,
         0.27,
-        0.15,
+        0.27,
         0.12,
         -0.12,
         1.0,
+        -0.21,
+        0.18,
         -0.02
+      ],
+      [
+        -0.1,
+        -0.23,
+        -0.23,
+        -0.2,
+        -0.17,
+        -0.05,
+        -0.21,
+        1.0,
+        0.02,
+        -0.05
+      ],
+      [
+        0.02,
+        0.15,
+        0.35,
+        0.11,
+        0.17,
+        0.16,
+        0.18,
+        0.02,
+        1.0,
+        0.05
       ],
       [
         0.16,
         0.05,
+        0.05,
         0.15,
-        -0.07,
-        0.15,
-        -0.02,
         0.09,
         0.7,
         -0.02,
+        -0.05,
+        0.05,
         1.0
       ]
     ]
