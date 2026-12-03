@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03 13:00:01",
+  "last_updated": "2026-12-03 18:33:36",
   "model_portfolios": {
     "max_sharpe": {
       "FORCEMOT.NS": 0.3688,
@@ -10,178 +10,178 @@
       "AUROPHARMA.NS": 0.0575
     },
     "min_volatility": {
-      "LALPATHLAB.NS": 0.2347234723472347,
-      "PNB.NS": 0.17731773177317733,
-      "AJANTPHARM.NS": 0.1682168216821682,
-      "AUROPHARMA.NS": 0.13591359135913592,
-      "INDHOTEL.NS": 0.0881088108810881,
-      "GESHIP.NS": 0.08790879087908791,
-      "ALIVUS.NS": 0.0778077807780778,
-      "IGIL.NS": 0.030003000300030003
+      "LALPATHLAB.NS": 0.2249,
+      "PNB.NS": 0.1833,
+      "AJANTPHARM.NS": 0.1684,
+      "AUROPHARMA.NS": 0.1344,
+      "INDGN.NS": 0.1011,
+      "GESHIP.NS": 0.0851,
+      "ALIVUS.NS": 0.071,
+      "IGIL.NS": 0.0318
     },
     "risk_parity": {
-      "LALPATHLAB.NS": 0.1413,
-      "AJANTPHARM.NS": 0.1231,
-      "AUROPHARMA.NS": 0.1103,
-      "ALIVUS.NS": 0.1014,
-      "PNB.NS": 0.1001,
-      "GESHIP.NS": 0.0997,
-      "INDHOTEL.NS": 0.0974,
-      "MAHABANK.NS": 0.0806,
-      "IGIL.NS": 0.0788,
-      "FORCEMOT.NS": 0.0673
+      "LALPATHLAB.NS": 0.13758624137586242,
+      "AJANTPHARM.NS": 0.12238776122387761,
+      "AUROPHARMA.NS": 0.10928907109289071,
+      "INDGN.NS": 0.10468953104689531,
+      "PNB.NS": 0.10068993100689931,
+      "ALIVUS.NS": 0.09889011098890112,
+      "GESHIP.NS": 0.09849015098490152,
+      "MAHABANK.NS": 0.08089191080891911,
+      "IGIL.NS": 0.07869213078692132,
+      "FORCEMOT.NS": 0.06839316068393161
     }
   },
   "factor_exposures": {
-    "Value": 61.8,
-    "Momentum": 76.0,
-    "Quality": 69.6,
-    "Low_Volatility": 75.1
+    "Value": 63.4,
+    "Momentum": 75.1,
+    "Quality": 66.5,
+    "Low_Volatility": 73.0
   },
   "efficient_frontier": [
     {
-      "volatility": 17.33,
-      "return": 20.88,
-      "sharpe": 0.83
+      "volatility": 17.16,
+      "return": 21.34,
+      "sharpe": 0.86
     },
     {
-      "volatility": 17.38,
-      "return": 22.9,
-      "sharpe": 0.94
+      "volatility": 17.21,
+      "return": 23.34,
+      "sharpe": 0.98
     },
     {
-      "volatility": 17.49,
-      "return": 24.92,
-      "sharpe": 1.05
+      "volatility": 17.34,
+      "return": 25.35,
+      "sharpe": 1.09
     },
     {
-      "volatility": 17.67,
-      "return": 26.94,
-      "sharpe": 1.16
+      "volatility": 17.55,
+      "return": 27.35,
+      "sharpe": 1.19
     },
     {
-      "volatility": 17.92,
-      "return": 28.97,
-      "sharpe": 1.25
+      "volatility": 17.87,
+      "return": 29.36,
+      "sharpe": 1.28
     },
     {
       "volatility": 18.27,
-      "return": 30.99,
-      "sharpe": 1.34
+      "return": 31.37,
+      "sharpe": 1.36
     },
     {
-      "volatility": 18.72,
-      "return": 33.01,
-      "sharpe": 1.42
+      "volatility": 18.77,
+      "return": 33.37,
+      "sharpe": 1.43
     },
     {
-      "volatility": 19.26,
-      "return": 35.03,
-      "sharpe": 1.48
+      "volatility": 19.34,
+      "return": 35.38,
+      "sharpe": 1.49
     },
     {
-      "volatility": 19.88,
-      "return": 37.05,
-      "sharpe": 1.54
+      "volatility": 19.98,
+      "return": 37.39,
+      "sharpe": 1.55
     },
     {
-      "volatility": 20.58,
-      "return": 39.07,
-      "sharpe": 1.58
-    },
-    {
-      "volatility": 21.35,
-      "return": 41.1,
-      "sharpe": 1.62
-    },
-    {
-      "volatility": 22.2,
-      "return": 43.12,
-      "sharpe": 1.65
-    },
-    {
-      "volatility": 23.12,
-      "return": 45.14,
-      "sharpe": 1.67
-    },
-    {
-      "volatility": 24.13,
-      "return": 47.16,
-      "sharpe": 1.69
-    },
-    {
-      "volatility": 25.21,
-      "return": 49.18,
-      "sharpe": 1.69
-    },
-    {
-      "volatility": 26.37,
-      "return": 51.21,
-      "sharpe": 1.7
-    },
-    {
-      "volatility": 27.58,
-      "return": 53.23,
-      "sharpe": 1.69
-    },
-    {
-      "volatility": 28.85,
-      "return": 55.25,
-      "sharpe": 1.69
-    },
-    {
-      "volatility": 30.16,
-      "return": 57.27,
-      "sharpe": 1.68
-    },
-    {
-      "volatility": 31.52,
-      "return": 59.29,
-      "sharpe": 1.67
-    },
-    {
-      "volatility": 32.93,
-      "return": 61.32,
-      "sharpe": 1.66
-    },
-    {
-      "volatility": 34.43,
-      "return": 63.34,
-      "sharpe": 1.65
-    },
-    {
-      "volatility": 36.04,
-      "return": 65.36,
-      "sharpe": 1.63
-    },
-    {
-      "volatility": 37.75,
-      "return": 67.38,
-      "sharpe": 1.61
-    },
-    {
-      "volatility": 39.56,
-      "return": 69.4,
+      "volatility": 20.7,
+      "return": 39.39,
       "sharpe": 1.59
     },
     {
-      "volatility": 41.44,
-      "return": 71.42,
+      "volatility": 21.47,
+      "return": 41.4,
+      "sharpe": 1.63
+    },
+    {
+      "volatility": 22.32,
+      "return": 43.4,
+      "sharpe": 1.65
+    },
+    {
+      "volatility": 23.25,
+      "return": 45.41,
+      "sharpe": 1.67
+    },
+    {
+      "volatility": 24.26,
+      "return": 47.42,
+      "sharpe": 1.69
+    },
+    {
+      "volatility": 25.35,
+      "return": 49.42,
+      "sharpe": 1.69
+    },
+    {
+      "volatility": 26.5,
+      "return": 51.43,
+      "sharpe": 1.7
+    },
+    {
+      "volatility": 27.71,
+      "return": 53.43,
+      "sharpe": 1.69
+    },
+    {
+      "volatility": 28.97,
+      "return": 55.44,
+      "sharpe": 1.69
+    },
+    {
+      "volatility": 30.28,
+      "return": 57.45,
+      "sharpe": 1.68
+    },
+    {
+      "volatility": 31.63,
+      "return": 59.45,
+      "sharpe": 1.67
+    },
+    {
+      "volatility": 33.04,
+      "return": 61.46,
+      "sharpe": 1.66
+    },
+    {
+      "volatility": 34.53,
+      "return": 63.46,
+      "sharpe": 1.65
+    },
+    {
+      "volatility": 36.13,
+      "return": 65.47,
+      "sharpe": 1.63
+    },
+    {
+      "volatility": 37.84,
+      "return": 67.48,
+      "sharpe": 1.61
+    },
+    {
+      "volatility": 39.63,
+      "return": 69.48,
+      "sharpe": 1.59
+    },
+    {
+      "volatility": 41.5,
+      "return": 71.49,
       "sharpe": 1.57
     },
     {
-      "volatility": 43.39,
-      "return": 73.45,
+      "volatility": 43.44,
+      "return": 73.49,
       "sharpe": 1.54
     },
     {
-      "volatility": 45.4,
-      "return": 75.47,
+      "volatility": 45.43,
+      "return": 75.5,
       "sharpe": 1.52
     },
     {
-      "volatility": 47.46,
-      "return": 77.49,
+      "volatility": 47.48,
+      "return": 77.51,
       "sharpe": 1.5
     },
     {
@@ -1339,7 +1339,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
@@ -2003,7 +2003,7 @@
       },
       {
         "date": "2026-01-22",
-        "portfolio": 94.7696,
+        "portfolio": 94.7697,
         "benchmark": 97.7017
       },
       {
@@ -4825,12 +4825,12 @@
       },
       {
         "date": "2026-04-28",
-        "portfolio": 105.1722,
+        "portfolio": 105.1721,
         "benchmark": 92.7019
       },
       {
         "date": "2026-04-29",
-        "portfolio": 107.0086,
+        "portfolio": 107.0085,
         "benchmark": 93.4048
       },
       {
@@ -5245,7 +5245,7 @@
       },
       {
         "date": "2026-08-27",
-        "portfolio": 119.367,
+        "portfolio": 119.3669,
         "benchmark": 93.0695
       },
       {
@@ -5400,7 +5400,7 @@
       },
       {
         "date": "2026-10-13",
-        "portfolio": 121.5789,
+        "portfolio": 121.5788,
         "benchmark": 87.781
       },
       {
@@ -5450,7 +5450,7 @@
       },
       {
         "date": "2026-10-28",
-        "portfolio": 120.4717,
+        "portfolio": 120.4716,
         "benchmark": 87.6918
       },
       {
@@ -7393,7 +7393,9 @@
     ],
     "next_basket": {
       "ratings_from": "2026-12-03",
-      "would_add": [],
+      "would_add": [
+        "INDGN.NS"
+      ],
       "would_drop": [
         "ALIVUS.NS",
         "AUROPHARMA.NS",
@@ -7416,7 +7418,9 @@
         "SSWL.NS",
         "UNIONBANK.NS"
       ],
-      "tickers": []
+      "tickers": [
+        "INDGN.NS"
+      ]
     },
     "chart": [
       {
@@ -9103,10 +9107,10 @@
     }
   },
   "sector_allocation": {
-    "Healthcare": 40.0,
+    "Healthcare": 50.0,
     "Financial Services": 20.0,
-    "Consumer Discretionary": 20.0,
-    "Services": 20.0
+    "Services": 20.0,
+    "Consumer Discretionary": 10.0
   },
   "correlation_matrix": {
     "labels": [
@@ -9116,7 +9120,7 @@
       "FORCEMOT",
       "GESHIP",
       "IGIL",
-      "INDHOTEL",
+      "INDGN",
       "LALPATHLAB",
       "MAHABANK",
       "PNB"
@@ -9129,7 +9133,7 @@
         0.04,
         0.05,
         0.11,
-        0.13,
+        0.07,
         0.26,
         0.08,
         -0.13
@@ -9141,7 +9145,7 @@
         0.27,
         0.14,
         0.19,
-        0.26,
+        0.17,
         0.37,
         0.26,
         -0.09
@@ -9153,7 +9157,7 @@
         0.26,
         -0.1,
         0.37,
-        0.32,
+        0.15,
         0.14,
         0.4,
         0.0
@@ -9165,7 +9169,7 @@
         1.0,
         0.01,
         0.16,
-        0.24,
+        0.06,
         0.12,
         0.37,
         0.22
@@ -9177,7 +9181,7 @@
         0.01,
         1.0,
         0.03,
-        0.07,
+        0.23,
         0.18,
         0.05,
         0.19
@@ -9189,22 +9193,22 @@
         0.16,
         0.03,
         1.0,
-        0.31,
+        0.02,
         -0.1,
         0.18,
         0.05
       ],
       [
-        0.13,
-        0.26,
-        0.32,
-        0.24,
         0.07,
-        0.31,
-        1.0,
+        0.17,
+        0.15,
         0.06,
-        0.32,
-        0.2
+        0.23,
+        0.02,
+        1.0,
+        0.02,
+        0.11,
+        0.02
       ],
       [
         0.26,
@@ -9213,7 +9217,7 @@
         0.12,
         0.18,
         -0.1,
-        0.06,
+        0.02,
         1.0,
         -0.04,
         -0.06
@@ -9225,7 +9229,7 @@
         0.37,
         0.05,
         0.18,
-        0.32,
+        0.11,
         -0.04,
         1.0,
         0.52
@@ -9237,7 +9241,7 @@
         0.22,
         0.19,
         0.05,
-        0.2,
+        0.02,
         -0.06,
         0.52,
         1.0
