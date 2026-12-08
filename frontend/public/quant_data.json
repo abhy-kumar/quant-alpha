@@ -1,189 +1,189 @@
 {
-  "last_updated": "2026-12-08 07:59:14",
+  "last_updated": "2026-12-08 15:29:41",
   "model_portfolios": {
     "max_sharpe": {
-      "SHREEJISPG.NS": 0.42985701429857015,
-      "AUROPHARMA.NS": 0.35996400359964004,
-      "UNIONBANK.NS": 0.11988801119888012,
-      "ALIVUS.NS": 0.09029097090290972
+      "SHREEJISPG.NS": 0.4324,
+      "AUROPHARMA.NS": 0.3482,
+      "UNIONBANK.NS": 0.1251,
+      "ALIVUS.NS": 0.0943
     },
     "min_volatility": {
-      "AUROPHARMA.NS": 0.233,
-      "PNB.NS": 0.182,
-      "LALPATHLAB.NS": 0.1807,
-      "ALIVUS.NS": 0.1316,
-      "INDGN.NS": 0.1281,
-      "BOSCHLTD.NS": 0.1091,
+      "AUROPHARMA.NS": 0.232,
+      "PNB.NS": 0.1815,
+      "LALPATHLAB.NS": 0.1809,
+      "ALIVUS.NS": 0.1319,
+      "INDGN.NS": 0.1285,
+      "BOSCHLTD.NS": 0.1097,
       "SHREEJISPG.NS": 0.0355
     },
     "risk_parity": {
-      "AUROPHARMA.NS": 0.1401,
-      "LALPATHLAB.NS": 0.1263,
-      "ALIVUS.NS": 0.1153,
-      "INDGN.NS": 0.1062,
-      "PNB.NS": 0.1012,
-      "BOSCHLTD.NS": 0.1003,
-      "SHREEJISPG.NS": 0.0854,
-      "UNIONBANK.NS": 0.0847,
-      "TANLA.NS": 0.0711,
-      "FORCEMOT.NS": 0.0694
+      "AUROPHARMA.NS": 0.13998600139986003,
+      "LALPATHLAB.NS": 0.1262873712628737,
+      "ALIVUS.NS": 0.11528847115288471,
+      "INDGN.NS": 0.10628937106289371,
+      "PNB.NS": 0.10118988101189881,
+      "BOSCHLTD.NS": 0.10028997100289971,
+      "SHREEJISPG.NS": 0.08539146085391461,
+      "UNIONBANK.NS": 0.0846915308469153,
+      "TANLA.NS": 0.0710928907109289,
+      "FORCEMOT.NS": 0.06949305069493052
     }
   },
   "factor_exposures": {
     "Value": 54.9,
     "Momentum": 81.8,
     "Quality": 63.6,
-    "Low_Volatility": 74.7
+    "Low_Volatility": 74.9
   },
   "efficient_frontier": [
     {
-      "volatility": 16.59,
-      "return": 37.64,
-      "sharpe": 1.88
+      "volatility": 16.6,
+      "return": 37.34,
+      "sharpe": 1.86
     },
     {
-      "volatility": 16.62,
-      "return": 40.2,
-      "sharpe": 2.03
+      "volatility": 16.63,
+      "return": 39.9,
+      "sharpe": 2.01
     },
     {
-      "volatility": 16.72,
-      "return": 42.76,
-      "sharpe": 2.17
+      "volatility": 16.73,
+      "return": 42.47,
+      "sharpe": 2.15
     },
     {
-      "volatility": 16.89,
-      "return": 45.32,
-      "sharpe": 2.3
+      "volatility": 16.91,
+      "return": 45.03,
+      "sharpe": 2.28
     },
     {
-      "volatility": 17.13,
-      "return": 47.88,
-      "sharpe": 2.42
+      "volatility": 17.15,
+      "return": 47.6,
+      "sharpe": 2.4
     },
     {
-      "volatility": 17.43,
-      "return": 50.44,
-      "sharpe": 2.52
+      "volatility": 17.46,
+      "return": 50.16,
+      "sharpe": 2.5
     },
     {
-      "volatility": 17.79,
-      "return": 53.01,
-      "sharpe": 2.61
+      "volatility": 17.82,
+      "return": 52.73,
+      "sharpe": 2.59
     },
     {
-      "volatility": 18.21,
-      "return": 55.57,
-      "sharpe": 2.69
+      "volatility": 18.24,
+      "return": 55.3,
+      "sharpe": 2.68
     },
     {
-      "volatility": 18.67,
-      "return": 58.13,
-      "sharpe": 2.77
+      "volatility": 18.7,
+      "return": 57.86,
+      "sharpe": 2.75
     },
     {
-      "volatility": 19.18,
-      "return": 60.69,
-      "sharpe": 2.83
-    },
-    {
-      "volatility": 19.74,
-      "return": 63.25,
-      "sharpe": 2.88
-    },
-    {
-      "volatility": 20.34,
-      "return": 65.81,
-      "sharpe": 2.92
-    },
-    {
-      "volatility": 20.99,
-      "return": 68.37,
-      "sharpe": 2.95
-    },
-    {
-      "volatility": 21.7,
-      "return": 70.93,
-      "sharpe": 2.97
-    },
-    {
-      "volatility": 22.46,
-      "return": 73.49,
-      "sharpe": 2.98
-    },
-    {
-      "volatility": 23.29,
-      "return": 76.05,
-      "sharpe": 2.99
-    },
-    {
-      "volatility": 24.19,
-      "return": 78.62,
-      "sharpe": 2.98
-    },
-    {
-      "volatility": 25.16,
-      "return": 81.18,
-      "sharpe": 2.97
-    },
-    {
-      "volatility": 26.18,
-      "return": 83.74,
-      "sharpe": 2.95
-    },
-    {
-      "volatility": 27.25,
-      "return": 86.3,
-      "sharpe": 2.93
-    },
-    {
-      "volatility": 28.38,
-      "return": 88.86,
-      "sharpe": 2.9
-    },
-    {
-      "volatility": 29.56,
-      "return": 91.42,
-      "sharpe": 2.87
-    },
-    {
-      "volatility": 30.8,
-      "return": 93.98,
-      "sharpe": 2.84
-    },
-    {
-      "volatility": 32.08,
-      "return": 96.54,
+      "volatility": 19.21,
+      "return": 60.43,
       "sharpe": 2.81
     },
     {
-      "volatility": 33.43,
-      "return": 99.1,
-      "sharpe": 2.77
+      "volatility": 19.77,
+      "return": 62.99,
+      "sharpe": 2.86
     },
     {
-      "volatility": 34.83,
-      "return": 101.67,
-      "sharpe": 2.73
+      "volatility": 20.38,
+      "return": 65.56,
+      "sharpe": 2.9
     },
     {
-      "volatility": 36.28,
-      "return": 104.23,
-      "sharpe": 2.69
+      "volatility": 21.03,
+      "return": 68.12,
+      "sharpe": 2.93
     },
     {
-      "volatility": 37.77,
-      "return": 106.79,
-      "sharpe": 2.66
+      "volatility": 21.74,
+      "return": 70.69,
+      "sharpe": 2.95
     },
     {
-      "volatility": 39.3,
-      "return": 109.35,
-      "sharpe": 2.62
+      "volatility": 22.5,
+      "return": 73.25,
+      "sharpe": 2.97
+    },
+    {
+      "volatility": 23.34,
+      "return": 75.82,
+      "sharpe": 2.97
+    },
+    {
+      "volatility": 24.25,
+      "return": 78.38,
+      "sharpe": 2.96
+    },
+    {
+      "volatility": 25.23,
+      "return": 80.95,
+      "sharpe": 2.95
+    },
+    {
+      "volatility": 26.26,
+      "return": 83.51,
+      "sharpe": 2.93
+    },
+    {
+      "volatility": 27.34,
+      "return": 86.08,
+      "sharpe": 2.91
+    },
+    {
+      "volatility": 28.47,
+      "return": 88.64,
+      "sharpe": 2.89
+    },
+    {
+      "volatility": 29.66,
+      "return": 91.21,
+      "sharpe": 2.86
+    },
+    {
+      "volatility": 30.9,
+      "return": 93.78,
+      "sharpe": 2.82
+    },
+    {
+      "volatility": 32.18,
+      "return": 96.34,
+      "sharpe": 2.79
+    },
+    {
+      "volatility": 33.51,
+      "return": 98.91,
+      "sharpe": 2.76
+    },
+    {
+      "volatility": 34.9,
+      "return": 101.47,
+      "sharpe": 2.72
+    },
+    {
+      "volatility": 36.33,
+      "return": 104.04,
+      "sharpe": 2.68
+    },
+    {
+      "volatility": 37.81,
+      "return": 106.6,
+      "sharpe": 2.65
+    },
+    {
+      "volatility": 39.32,
+      "return": 109.17,
+      "sharpe": 2.61
     },
     {
       "volatility": 40.86,
-      "return": 111.91,
+      "return": 111.73,
       "sharpe": 2.58
     }
   ],
@@ -877,8 +877,8 @@
       },
       {
         "date": "2026-12-08",
-        "portfolio": 100.7094,
-        "benchmark": 110.0976
+        "portfolio": 100.6649,
+        "benchmark": 109.789
       }
     ],
     "holdings": [
@@ -1065,12 +1065,12 @@
       }
     ],
     "stats": {
-      "total_return": 0.71,
-      "cagr": 1.45,
+      "total_return": 0.66,
+      "cagr": 1.36,
       "volatility": 14.31,
-      "sharpe": -0.28,
+      "sharpe": -0.29,
       "max_drawdown": -8.95,
-      "info_ratio": -1.07,
+      "info_ratio": -1.05,
       "win_rate": 56.2
     },
     "version": 4,
@@ -1380,7 +1380,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
@@ -1685,8 +1685,8 @@
       },
       {
         "date": "2026-12-08",
-        "portfolio": 109.35,
-        "benchmark": 110.0976
+        "portfolio": 109.2985,
+        "benchmark": 109.789
       }
     ],
     "holdings": [
@@ -1873,12 +1873,12 @@
       }
     ],
     "stats": {
-      "total_return": 9.35,
-      "cagr": 20.01,
+      "total_return": 9.3,
+      "cagr": 19.89,
       "volatility": 14.6,
       "sharpe": 0.9,
       "max_drawdown": -8.38,
-      "info_ratio": -0.08,
+      "info_ratio": -0.05,
       "win_rate": 61.2
     },
     "version": 4,
@@ -3143,8 +3143,8 @@
       },
       {
         "date": "2026-12-08",
-        "portfolio": 84.6719,
-        "benchmark": 99.257
+        "portfolio": 84.1001,
+        "benchmark": 98.9787
       }
     ],
     "holdings": [
@@ -3527,12 +3527,12 @@
       }
     ],
     "stats": {
-      "total_return": -15.33,
-      "cagr": -14.96,
-      "volatility": 44.17,
-      "sharpe": -0.29,
+      "total_return": -15.9,
+      "cagr": -15.52,
+      "volatility": 44.16,
+      "sharpe": -0.31,
       "max_drawdown": -39.14,
-      "info_ratio": -0.16,
+      "info_ratio": -0.17,
       "win_rate": 53.4
     },
     "version": 4,
@@ -4171,8 +4171,8 @@
       },
       {
         "date": "2026-12-08",
-        "portfolio": 108.9277,
-        "benchmark": 112.4778
+        "portfolio": 108.7871,
+        "benchmark": 112.1626
       }
     ],
     "holdings": [
@@ -4381,12 +4381,12 @@
       }
     ],
     "stats": {
-      "total_return": 8.93,
-      "cagr": 18.61,
-      "volatility": 23.53,
-      "sharpe": 0.57,
+      "total_return": 8.79,
+      "cagr": 18.31,
+      "volatility": 23.52,
+      "sharpe": 0.56,
       "max_drawdown": -14.57,
-      "info_ratio": -0.18,
+      "info_ratio": -0.17,
       "win_rate": 56.0
     },
     "version": 4,
@@ -4615,7 +4615,7 @@
       },
       {
         "date": "2026-02-02",
-        "portfolio": 95.144,
+        "portfolio": 95.1441,
         "benchmark": 95.7465
       },
       {
@@ -5655,8 +5655,8 @@
       },
       {
         "date": "2026-12-08",
-        "portfolio": 117.7808,
-        "benchmark": 99.257
+        "portfolio": 118.2262,
+        "benchmark": 98.9787
       }
     ],
     "holdings": [
@@ -6039,12 +6039,12 @@
       }
     ],
     "stats": {
-      "total_return": 17.78,
-      "cagr": 17.28,
-      "volatility": 18.78,
-      "sharpe": 0.62,
+      "total_return": 18.23,
+      "cagr": 17.71,
+      "volatility": 18.79,
+      "sharpe": 0.64,
       "max_drawdown": -15.23,
-      "info_ratio": 1.3,
+      "info_ratio": 1.34,
       "win_rate": 54.6
     },
     "version": 4,
@@ -6683,8 +6683,8 @@
       },
       {
         "date": "2026-12-08",
-        "portfolio": 119.1854,
-        "benchmark": 112.4778
+        "portfolio": 119.4895,
+        "benchmark": 112.1626
       }
     ],
     "holdings": [
@@ -6893,12 +6893,12 @@
       }
     ],
     "stats": {
-      "total_return": 19.19,
-      "cagr": 41.95,
-      "volatility": 16.55,
-      "sharpe": 1.83,
+      "total_return": 19.49,
+      "cagr": 42.67,
+      "volatility": 16.57,
+      "sharpe": 1.86,
       "max_drawdown": -6.2,
-      "info_ratio": 0.68,
+      "info_ratio": 0.74,
       "win_rate": 53.6
     },
     "version": 4,
@@ -6909,14 +6909,14 @@
     "horizon": "6m"
   },
   "market_regime": {
-    "score": 3,
+    "score": 1,
     "scale": [
       -5,
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 14.489999771118164,
-    "breadth": 51.4
+    "vix": 14.432499885559082,
+    "breadth": 52.6
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
@@ -6936,7 +6936,7 @@
               "scan_dates": 14,
               "stocks_per_date": 38.4,
               "mean_return": -0.0011,
-              "nifty": 0.0067,
+              "nifty": 0.0065,
               "positive_share": 0.52,
               "beat_nifty_share": 0.47
             },
@@ -6945,7 +6945,7 @@
               "scan_dates": 14,
               "stocks_per_date": 97.9,
               "mean_return": 0.0042,
-              "nifty": 0.0067,
+              "nifty": 0.0065,
               "positive_share": 0.53,
               "beat_nifty_share": 0.47
             },
@@ -6953,8 +6953,8 @@
               "label": "Hold",
               "scan_dates": 14,
               "stocks_per_date": 135.8,
-              "mean_return": 0.0034,
-              "nifty": 0.0067,
+              "mean_return": 0.0033,
+              "nifty": 0.0065,
               "positive_share": 0.49,
               "beat_nifty_share": 0.44
             },
@@ -6963,7 +6963,7 @@
               "scan_dates": 14,
               "stocks_per_date": 120.1,
               "mean_return": 0.0019,
-              "nifty": 0.0067,
+              "nifty": 0.0065,
               "positive_share": 0.47,
               "beat_nifty_share": 0.42
             },
@@ -6971,17 +6971,17 @@
               "label": "Avoid",
               "scan_dates": 14,
               "stocks_per_date": 75.9,
-              "mean_return": -0.0035,
-              "nifty": 0.0067,
+              "mean_return": -0.0036,
+              "nifty": 0.0065,
               "positive_share": 0.44,
               "beat_nifty_share": 0.37
             },
             {
               "label": "All rated stocks",
               "scan_dates": 14,
-              "stocks_per_date": 510.8,
-              "mean_return": 0.0013,
-              "nifty": 0.0067,
+              "stocks_per_date": 510.9,
+              "mean_return": 0.0012,
+              "nifty": 0.0065,
               "positive_share": 0.49,
               "beat_nifty_share": 0.43
             }
@@ -7195,7 +7195,7 @@
               "scan_dates": 30,
               "stocks_per_date": 19.8,
               "mean_return": -0.0074,
-              "nifty": -0.0283,
+              "nifty": -0.0284,
               "positive_share": 0.34,
               "beat_nifty_share": 0.45
             },
@@ -7239,7 +7239,7 @@
               "label": "All rated stocks",
               "scan_dates": 42,
               "stocks_per_date": 277.9,
-              "mean_return": -0.0259,
+              "mean_return": -0.026,
               "nifty": -0.013,
               "positive_share": 0.36,
               "beat_nifty_share": 0.42
@@ -7254,8 +7254,8 @@
     "inception": "2026-10-05",
     "through": "2026-12-08",
     "sessions": 44,
-    "return": 0.0579,
-    "nifty_return": 0.1531,
+    "return": 0.0561,
+    "nifty_return": 0.1498,
     "max_drawdown": -0.0519,
     "reviews": [
       {
@@ -7282,8 +7282,8 @@
         "score_now": 6.61,
         "entry_date": "2026-11-12",
         "entry_price": 9969.0,
-        "price": 11188.0,
-        "return": 0.1223
+        "price": 11410.0,
+        "return": 0.1445
       },
       {
         "ticker": "BOSCHLTD.NS",
@@ -7292,8 +7292,8 @@
         "score_now": 7.1,
         "entry_date": "2026-10-05",
         "entry_price": 44960.0,
-        "price": 56530.0,
-        "return": 0.2573
+        "price": 56475.0,
+        "return": 0.2561
       },
       {
         "ticker": "MAHABANK.NS",
@@ -7302,8 +7302,8 @@
         "score_now": 6.67,
         "entry_date": "2026-10-05",
         "entry_price": 80.9,
-        "price": 101.28,
-        "return": 0.2519
+        "price": 100.12,
+        "return": 0.2376
       },
       {
         "ticker": "PNB.NS",
@@ -7312,8 +7312,8 @@
         "score_now": 7.06,
         "entry_date": "2026-11-12",
         "entry_price": 141.79,
-        "price": 150.71,
-        "return": 0.0629
+        "price": 150.1,
+        "return": 0.0586
       },
       {
         "ticker": "AUROPHARMA.NS",
@@ -7322,18 +7322,8 @@
         "score_now": 7.04,
         "entry_date": "2026-11-12",
         "entry_price": 1807.2,
-        "price": 1913.2,
-        "return": 0.0587
-      },
-      {
-        "ticker": "SHYAMMETL.NS",
-        "sector": "Industrials",
-        "rating_now": "Strong Buy",
-        "score_now": 6.9,
-        "entry_date": "2026-11-12",
-        "entry_price": 1313.9,
-        "price": 1378.0,
-        "return": 0.0488
+        "price": 1890.7,
+        "return": 0.0462
       },
       {
         "ticker": "SHREEJISPG.NS",
@@ -7342,8 +7332,18 @@
         "score_now": 7.29,
         "entry_date": "2026-10-05",
         "entry_price": 779.85,
-        "price": 927.95,
-        "return": 0.1899
+        "price": 925.9,
+        "return": 0.1873
+      },
+      {
+        "ticker": "SHYAMMETL.NS",
+        "sector": "Industrials",
+        "rating_now": "Strong Buy",
+        "score_now": 6.9,
+        "entry_date": "2026-11-12",
+        "entry_price": 1313.9,
+        "price": 1371.3,
+        "return": 0.0437
       },
       {
         "ticker": "HEROMOTOCO.NS",
@@ -7352,8 +7352,8 @@
         "score_now": 6.85,
         "entry_date": "2026-11-12",
         "entry_price": 5342.0,
-        "price": 5539.5,
-        "return": 0.037
+        "price": 5575.0,
+        "return": 0.0436
       },
       {
         "ticker": "UNIONBANK.NS",
@@ -7362,8 +7362,8 @@
         "score_now": 7.05,
         "entry_date": "2026-11-12",
         "entry_price": 204.4,
-        "price": 211.36,
-        "return": 0.0341
+        "price": 212.2,
+        "return": 0.0382
       },
       {
         "ticker": "PETRONET.NS",
@@ -7382,18 +7382,8 @@
         "score_now": 7.34,
         "entry_date": "2026-10-05",
         "entry_price": 1966.41,
-        "price": 2027.7,
-        "return": 0.0312
-      },
-      {
-        "ticker": "ENGINERSIN.NS",
-        "sector": "Industrials",
-        "rating_now": "Strong Buy",
-        "score_now": 7.02,
-        "entry_date": "2026-10-05",
-        "entry_price": 306.32,
-        "price": 306.0,
-        "return": -0.001
+        "price": 2014.7,
+        "return": 0.0246
       },
       {
         "ticker": "KAJARIACER.NS",
@@ -7402,8 +7392,18 @@
         "score_now": 6.66,
         "entry_date": "2026-10-05",
         "entry_price": 1201.34,
-        "price": 1182.5,
-        "return": -0.0157
+        "price": 1184.3,
+        "return": -0.0142
+      },
+      {
+        "ticker": "ENGINERSIN.NS",
+        "sector": "Industrials",
+        "rating_now": "Strong Buy",
+        "score_now": 7.02,
+        "entry_date": "2026-10-05",
+        "entry_price": 306.32,
+        "price": 302.85,
+        "return": -0.0113
       },
       {
         "ticker": "ALIVUS.NS",
@@ -7412,8 +7412,8 @@
         "score_now": 7.84,
         "entry_date": "2026-11-12",
         "entry_price": 1443.7,
-        "price": 1397.0,
-        "return": -0.0323
+        "price": 1399.1,
+        "return": -0.0309
       },
       {
         "ticker": "EMCURE.NS",
@@ -7422,8 +7422,8 @@
         "score_now": 7.0,
         "entry_date": "2026-11-12",
         "entry_price": 2314.4,
-        "price": 2230.7,
-        "return": -0.0362
+        "price": 2216.5,
+        "return": -0.0423
       },
       {
         "ticker": "DPABHUSHAN.NS",
@@ -7442,8 +7442,8 @@
         "score_now": 6.12,
         "entry_date": "2026-10-05",
         "entry_price": 6725.5,
-        "price": 7039.5,
-        "return": 0.0467
+        "price": 7010.0,
+        "return": 0.0423
       },
       {
         "ticker": "KARURVYSYA.NS",
@@ -7452,8 +7452,8 @@
         "score_now": 6.29,
         "entry_date": "2026-11-12",
         "entry_price": 380.6,
-        "price": 338.6,
-        "return": -0.1104
+        "price": 338.0,
+        "return": -0.1119
       },
       {
         "ticker": "CHENNPETRO.NS",
@@ -7462,8 +7462,8 @@
         "score_now": 6.06,
         "entry_date": "2026-10-05",
         "entry_price": 1377.83,
-        "price": 1237.2,
-        "return": -0.1021
+        "price": 1233.5,
+        "return": -0.1048
       },
       {
         "ticker": "SSWL.NS",
@@ -7472,8 +7472,8 @@
         "score_now": 6.21,
         "entry_date": "2026-11-12",
         "entry_price": 572.8,
-        "price": 425.25,
-        "return": -0.2576
+        "price": 424.15,
+        "return": -0.2595
       }
     ],
     "next_basket": {
@@ -7743,8 +7743,8 @@
       },
       {
         "date": "2026-12-08",
-        "portfolio": 105.79,
-        "nifty": 115.31
+        "portfolio": 105.61,
+        "nifty": 114.98
       }
     ]
   },
@@ -9514,7 +9514,7 @@
         0.38,
         0.24,
         0.18,
-        0.34,
+        0.35,
         -0.09,
         0.43,
         0.14,
@@ -9524,20 +9524,20 @@
         0.46,
         1.0,
         0.28,
-        0.22,
-        0.14,
+        0.18,
+        0.15,
         0.17,
-        0.03,
+        0.04,
         0.24,
-        -0.03,
+        -0.02,
         0.11
       ],
       [
         0.38,
         0.28,
         1.0,
-        0.37,
-        0.11,
+        0.36,
+        0.12,
         0.23,
         0.18,
         0.09,
@@ -9546,86 +9546,86 @@
       ],
       [
         0.24,
-        0.22,
-        0.37,
-        1.0,
-        -0.01,
-        0.14,
         0.18,
-        0.32,
+        0.36,
+        1.0,
+        0.0,
+        0.12,
         0.16,
-        0.11
+        0.3,
+        0.16,
+        0.12
       ],
       [
         0.18,
-        0.14,
-        0.11,
-        -0.01,
+        0.15,
+        0.12,
+        0.0,
         1.0,
-        0.02,
+        0.03,
         0.05,
         0.38,
-        0.37,
+        0.36,
         0.14
       ],
       [
-        0.34,
+        0.35,
         0.17,
         0.23,
-        0.14,
-        0.02,
-        1.0,
-        -0.06,
         0.12,
+        0.03,
+        1.0,
+        -0.05,
+        0.13,
         0.04,
         0.06
       ],
       [
         -0.09,
-        0.03,
+        0.04,
         0.18,
-        0.18,
+        0.16,
         0.05,
-        -0.06,
+        -0.05,
         1.0,
-        -0.11,
+        -0.1,
         0.23,
-        0.75
+        0.74
       ],
       [
         0.43,
         0.24,
         0.09,
-        0.32,
+        0.3,
         0.38,
-        0.12,
-        -0.11,
+        0.13,
+        -0.1,
         1.0,
         0.06,
         -0.02
       ],
       [
         0.14,
-        -0.03,
+        -0.02,
         0.25,
         0.16,
-        0.37,
+        0.36,
         0.04,
         0.23,
         0.06,
         1.0,
-        0.13
+        0.12
       ],
       [
         0.06,
         0.11,
         0.25,
-        0.11,
+        0.12,
         0.14,
         0.06,
-        0.75,
+        0.74,
         -0.02,
-        0.13,
+        0.12,
         1.0
       ]
     ]
