@@ -1,191 +1,190 @@
 {
-  "last_updated": "2026-12-09 17:55:32",
+  "last_updated": "2026-12-09 22:26:14",
   "model_portfolios": {
     "max_sharpe": {
-      "SHREEJISPG.NS": 0.3755,
-      "AUROPHARMA.NS": 0.3148,
-      "TECHM.NS": 0.1309,
-      "UNIONBANK.NS": 0.1036,
-      "ALIVUS.NS": 0.0752
+      "ENGINERSIN.NS": 0.6992,
+      "NATIONALUM.NS": 0.3008
     },
     "min_volatility": {
-      "TECHM.NS": 0.2423,
-      "AUROPHARMA.NS": 0.2121,
-      "PNB.NS": 0.1604,
-      "LALPATHLAB.NS": 0.1513,
-      "ALIVUS.NS": 0.1193,
-      "BOSCHLTD.NS": 0.0762,
-      "SHREEJISPG.NS": 0.0384
+      "LUPIN.NS": 0.5285528552855285,
+      "HEROMOTOCO.NS": 0.15541554155415543,
+      "APTUS.NS": 0.08440844084408441,
+      "PFC.NS": 0.05990599059905991,
+      "TENNIND.NS": 0.05280528052805281,
+      "RECLTD.NS": 0.03860386038603861,
+      "NATIONALUM.NS": 0.03730373037303731,
+      "HINDZINC.NS": 0.024902490249024904,
+      "HUDCO.NS": 0.018101810181018106
     },
     "risk_parity": {
-      "TECHM.NS": 0.1525,
-      "AUROPHARMA.NS": 0.1348,
-      "LALPATHLAB.NS": 0.1198,
-      "ALIVUS.NS": 0.1106,
-      "PNB.NS": 0.0957,
-      "BOSCHLTD.NS": 0.0934,
-      "SHREEJISPG.NS": 0.082,
-      "UNIONBANK.NS": 0.0816,
-      "FORCEMOT.NS": 0.0649,
-      "TANLA.NS": 0.0647
+      "LUPIN.NS": 0.192980701929807,
+      "HEROMOTOCO.NS": 0.11778822117788222,
+      "APTUS.NS": 0.0958904109589041,
+      "TENNIND.NS": 0.09499050094990501,
+      "RECLTD.NS": 0.09199080091990801,
+      "PFC.NS": 0.0918908109189081,
+      "NATIONALUM.NS": 0.0847915208479152,
+      "HUDCO.NS": 0.08209179082091791,
+      "HINDZINC.NS": 0.08009199080091992,
+      "ENGINERSIN.NS": 0.06749325067493252
     }
   },
   "factor_exposures": {
-    "Value": 58.5,
-    "Momentum": 81.7,
-    "Quality": 66.7,
-    "Low_Volatility": 73.6
+    "Value": 82.1,
+    "Momentum": 25.2,
+    "Quality": 76.2,
+    "Low_Volatility": 64.7
   },
   "efficient_frontier": [
     {
-      "volatility": 15.01,
-      "return": 37.56,
-      "sharpe": 2.07
+      "volatility": 16.52,
+      "return": 0.84,
+      "sharpe": -0.34
     },
     {
-      "volatility": 15.05,
-      "return": 40.11,
-      "sharpe": 2.23
+      "volatility": 16.55,
+      "return": 2.81,
+      "sharpe": -0.22
     },
     {
-      "volatility": 15.19,
-      "return": 42.66,
-      "sharpe": 2.38
+      "volatility": 16.62,
+      "return": 4.77,
+      "sharpe": -0.1
     },
     {
-      "volatility": 15.4,
-      "return": 45.21,
-      "sharpe": 2.51
+      "volatility": 16.73,
+      "return": 6.74,
+      "sharpe": 0.01
     },
     {
-      "volatility": 15.7,
-      "return": 47.76,
-      "sharpe": 2.63
+      "volatility": 16.89,
+      "return": 8.7,
+      "sharpe": 0.13
     },
     {
-      "volatility": 16.07,
-      "return": 50.31,
-      "sharpe": 2.73
+      "volatility": 17.09,
+      "return": 10.67,
+      "sharpe": 0.24
     },
     {
-      "volatility": 16.51,
-      "return": 52.87,
-      "sharpe": 2.81
+      "volatility": 17.37,
+      "return": 12.63,
+      "sharpe": 0.35
     },
     {
-      "volatility": 17.01,
-      "return": 55.42,
-      "sharpe": 2.88
+      "volatility": 17.74,
+      "return": 14.59,
+      "sharpe": 0.46
     },
     {
-      "volatility": 17.57,
-      "return": 57.97,
-      "sharpe": 2.93
+      "volatility": 18.21,
+      "return": 16.56,
+      "sharpe": 0.55
     },
     {
-      "volatility": 18.19,
-      "return": 60.52,
-      "sharpe": 2.97
+      "volatility": 18.79,
+      "return": 18.52,
+      "sharpe": 0.64
     },
     {
-      "volatility": 18.87,
-      "return": 63.07,
-      "sharpe": 3.0
+      "volatility": 19.46,
+      "return": 20.49,
+      "sharpe": 0.72
     },
     {
-      "volatility": 19.61,
-      "return": 65.62,
-      "sharpe": 3.01
+      "volatility": 20.23,
+      "return": 22.45,
+      "sharpe": 0.79
     },
     {
-      "volatility": 20.41,
-      "return": 68.18,
-      "sharpe": 3.02
+      "volatility": 21.07,
+      "return": 24.42,
+      "sharpe": 0.85
     },
     {
-      "volatility": 21.27,
-      "return": 70.73,
-      "sharpe": 3.02
+      "volatility": 21.99,
+      "return": 26.38,
+      "sharpe": 0.9
     },
     {
-      "volatility": 22.18,
-      "return": 73.28,
-      "sharpe": 3.01
+      "volatility": 22.98,
+      "return": 28.35,
+      "sharpe": 0.95
     },
     {
-      "volatility": 23.13,
-      "return": 75.83,
-      "sharpe": 3.0
+      "volatility": 24.07,
+      "return": 30.31,
+      "sharpe": 0.99
     },
     {
-      "volatility": 24.13,
-      "return": 78.38,
-      "sharpe": 2.98
+      "volatility": 25.24,
+      "return": 32.28,
+      "sharpe": 1.02
     },
     {
-      "volatility": 25.16,
-      "return": 80.93,
-      "sharpe": 2.96
+      "volatility": 26.48,
+      "return": 34.24,
+      "sharpe": 1.05
     },
     {
-      "volatility": 26.22,
-      "return": 83.48,
-      "sharpe": 2.94
+      "volatility": 27.77,
+      "return": 36.2,
+      "sharpe": 1.07
     },
     {
-      "volatility": 27.31,
-      "return": 86.04,
-      "sharpe": 2.91
+      "volatility": 29.12,
+      "return": 38.17,
+      "sharpe": 1.09
     },
     {
-      "volatility": 28.43,
-      "return": 88.59,
-      "sharpe": 2.89
+      "volatility": 30.51,
+      "return": 40.13,
+      "sharpe": 1.1
     },
     {
-      "volatility": 29.61,
-      "return": 91.14,
-      "sharpe": 2.86
+      "volatility": 31.94,
+      "return": 42.1,
+      "sharpe": 1.11
     },
     {
-      "volatility": 30.84,
-      "return": 93.69,
-      "sharpe": 2.83
+      "volatility": 33.4,
+      "return": 44.06,
+      "sharpe": 1.12
     },
     {
-      "volatility": 32.12,
-      "return": 96.24,
-      "sharpe": 2.79
+      "volatility": 34.89,
+      "return": 46.03,
+      "sharpe": 1.13
     },
     {
-      "volatility": 33.45,
-      "return": 98.79,
-      "sharpe": 2.76
+      "volatility": 36.41,
+      "return": 47.99,
+      "sharpe": 1.14
     },
     {
-      "volatility": 34.84,
-      "return": 101.35,
-      "sharpe": 2.72
+      "volatility": 38.08,
+      "return": 49.96,
+      "sharpe": 1.14
     },
     {
-      "volatility": 36.27,
-      "return": 103.9,
-      "sharpe": 2.69
+      "volatility": 40.07,
+      "return": 51.92,
+      "sharpe": 1.13
     },
     {
-      "volatility": 37.74,
-      "return": 106.45,
-      "sharpe": 2.65
+      "volatility": 42.35,
+      "return": 53.89,
+      "sharpe": 1.12
     },
     {
-      "volatility": 39.25,
-      "return": 109.0,
-      "sharpe": 2.61
+      "volatility": 44.87,
+      "return": 55.85,
+      "sharpe": 1.1
     },
     {
-      "volatility": 40.8,
-      "return": 111.55,
-      "sharpe": 2.57
+      "volatility": 47.6,
+      "return": 57.81,
+      "sharpe": 1.08
     }
   ],
   "data_version": 4,
@@ -5126,7 +5125,7 @@
       },
       {
         "date": "2026-07-03",
-        "portfolio": 114.1778,
+        "portfolio": 114.1777,
         "benchmark": 92.7227
       },
       {
@@ -6926,8 +6925,8 @@
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 14.432499885559082,
-    "breadth": 43.2
+    "vix": 14.430000305175781,
+    "breadth": null
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
@@ -7289,8 +7288,8 @@
       {
         "ticker": "NAVINFLUOR.NS",
         "sector": "Commodities",
-        "rating_now": "Strong Buy",
-        "score_now": 6.61,
+        "rating_now": "Insufficient data",
+        "score_now": 4.96,
         "entry_date": "2026-11-12",
         "entry_price": 9969.0,
         "price": 11508.0,
@@ -7299,8 +7298,8 @@
       {
         "ticker": "MAHABANK.NS",
         "sector": "Financial Services",
-        "rating_now": "Strong Buy",
-        "score_now": 6.85,
+        "rating_now": "Insufficient data",
+        "score_now": 5.93,
         "entry_date": "2026-10-05",
         "entry_price": 80.9,
         "price": 105.7,
@@ -7309,8 +7308,8 @@
       {
         "ticker": "BOSCHLTD.NS",
         "sector": "Consumer Discretionary",
-        "rating_now": "Strong Buy",
-        "score_now": 7.14,
+        "rating_now": "Insufficient data",
+        "score_now": 5.29,
         "entry_date": "2026-10-05",
         "entry_price": 44960.0,
         "price": 56900.0,
@@ -7319,8 +7318,8 @@
       {
         "ticker": "PNB.NS",
         "sector": "Financial Services",
-        "rating_now": "Strong Buy",
-        "score_now": 7.07,
+        "rating_now": "Insufficient data",
+        "score_now": 5.76,
         "entry_date": "2026-11-12",
         "entry_price": 141.79,
         "price": 153.52,
@@ -7329,8 +7328,8 @@
       {
         "ticker": "AUROPHARMA.NS",
         "sector": "Healthcare",
-        "rating_now": "Strong Buy",
-        "score_now": 7.08,
+        "rating_now": "Insufficient data",
+        "score_now": 5.38,
         "entry_date": "2026-11-12",
         "entry_price": 1807.2,
         "price": 1900.0,
@@ -7339,8 +7338,8 @@
       {
         "ticker": "SHREEJISPG.NS",
         "sector": "Services",
-        "rating_now": "Strong Buy",
-        "score_now": 7.26,
+        "rating_now": "Insufficient data",
+        "score_now": 4.93,
         "entry_date": "2026-10-05",
         "entry_price": 779.85,
         "price": 927.9,
@@ -7349,8 +7348,8 @@
       {
         "ticker": "PETRONET.NS",
         "sector": "Energy",
-        "rating_now": "Strong Buy",
-        "score_now": 6.69,
+        "rating_now": "Insufficient data",
+        "score_now": 5.38,
         "entry_date": "2026-11-12",
         "entry_price": 335.0,
         "price": 346.65,
@@ -7359,8 +7358,8 @@
       {
         "ticker": "ENGINERSIN.NS",
         "sector": "Industrials",
-        "rating_now": "Strong Buy",
-        "score_now": 6.97,
+        "rating_now": "Insufficient data",
+        "score_now": 6.38,
         "entry_date": "2026-10-05",
         "entry_price": 306.32,
         "price": 318.15,
@@ -7369,8 +7368,8 @@
       {
         "ticker": "SHYAMMETL.NS",
         "sector": "Industrials",
-        "rating_now": "Strong Buy",
-        "score_now": 6.98,
+        "rating_now": "Insufficient data",
+        "score_now": 5.17,
         "entry_date": "2026-11-12",
         "entry_price": 1313.9,
         "price": 1359.0,
@@ -7379,8 +7378,8 @@
       {
         "ticker": "UNIONBANK.NS",
         "sector": "Financial Services",
-        "rating_now": "Strong Buy",
-        "score_now": 7.06,
+        "rating_now": "Insufficient data",
+        "score_now": 5.89,
         "entry_date": "2026-11-12",
         "entry_price": 204.4,
         "price": 211.0,
@@ -7389,8 +7388,8 @@
       {
         "ticker": "LALPATHLAB.NS",
         "sector": "Healthcare",
-        "rating_now": "Strong Buy",
-        "score_now": 7.15,
+        "rating_now": "Insufficient data",
+        "score_now": 5.75,
         "entry_date": "2026-10-05",
         "entry_price": 1966.41,
         "price": 2045.9,
@@ -7399,8 +7398,8 @@
       {
         "ticker": "HEROMOTOCO.NS",
         "sector": "Consumer Discretionary",
-        "rating_now": "Strong Buy",
-        "score_now": 6.98,
+        "rating_now": "Insufficient data",
+        "score_now": 6.57,
         "entry_date": "2026-11-12",
         "entry_price": 5342.0,
         "price": 5435.0,
@@ -7419,8 +7418,8 @@
       {
         "ticker": "KAJARIACER.NS",
         "sector": "Consumer Discretionary",
-        "rating_now": "Strong Buy",
-        "score_now": 6.72,
+        "rating_now": "Insufficient data",
+        "score_now": 6.01,
         "entry_date": "2026-10-05",
         "entry_price": 1201.34,
         "price": 1166.7,
@@ -7429,8 +7428,8 @@
       {
         "ticker": "ALIVUS.NS",
         "sector": "Healthcare",
-        "rating_now": "Strong Buy",
-        "score_now": 7.77,
+        "rating_now": "Insufficient data",
+        "score_now": 6.28,
         "entry_date": "2026-11-12",
         "entry_price": 1443.7,
         "price": 1399.6,
@@ -7439,8 +7438,8 @@
       {
         "ticker": "EMCURE.NS",
         "sector": "Healthcare",
-        "rating_now": "Strong Buy",
-        "score_now": 6.95,
+        "rating_now": "Insufficient data",
+        "score_now": 5.54,
         "entry_date": "2026-11-12",
         "entry_price": 2314.4,
         "price": 2199.0,
@@ -7459,8 +7458,8 @@
       {
         "ticker": "KARURVYSYA.NS",
         "sector": "Financial Services",
-        "rating_now": "Buy",
-        "score_now": 6.21,
+        "rating_now": "Insufficient data",
+        "score_now": 5.8,
         "entry_date": "2026-11-12",
         "entry_price": 380.6,
         "price": 340.6,
@@ -7469,8 +7468,8 @@
       {
         "ticker": "CHENNPETRO.NS",
         "sector": "Energy",
-        "rating_now": "Buy",
-        "score_now": 5.9,
+        "rating_now": "Insufficient data",
+        "score_now": 6.05,
         "entry_date": "2026-10-05",
         "entry_price": 1377.83,
         "price": 1235.2,
@@ -7479,8 +7478,8 @@
       {
         "ticker": "SSWL.NS",
         "sector": "Consumer Discretionary",
-        "rating_now": "Buy",
-        "score_now": 6.19,
+        "rating_now": "Insufficient data",
+        "score_now": 5.67,
         "entry_date": "2026-11-12",
         "entry_price": 572.8,
         "price": 431.7,
@@ -7488,47 +7487,31 @@
       }
     ],
     "next_basket": {
-      "ratings_from": "2026-12-09",
-      "would_add": [
-        "ACE.NS",
-        "ANANDRATHI.NS",
-        "FORCEMOT.NS",
-        "IGIL.NS",
-        "INDHOTEL.NS",
-        "TANLA.NS",
-        "TECHM.NS"
-      ],
+      "ratings_from": "2026-12-10",
+      "would_add": [],
       "would_drop": [
+        "ALIVUS.NS",
+        "AUROPHARMA.NS",
+        "BOSCHLTD.NS",
         "CHENNPETRO.NS",
         "DPABHUSHAN.NS",
+        "EMCURE.NS",
+        "ENGINERSIN.NS",
         "GRWRHITECH.NS",
+        "HEROMOTOCO.NS",
         "KAJARIACER.NS",
         "KARURVYSYA.NS",
-        "NAVINFLUOR.NS",
-        "SSWL.NS"
-      ],
-      "tickers": [
-        "ALIVUS.NS",
-        "SHREEJISPG.NS",
-        "TECHM.NS",
-        "FORCEMOT.NS",
         "LALPATHLAB.NS",
-        "BOSCHLTD.NS",
-        "AUROPHARMA.NS",
-        "PNB.NS",
-        "UNIONBANK.NS",
-        "TANLA.NS",
-        "HEROMOTOCO.NS",
-        "SHYAMMETL.NS",
-        "ENGINERSIN.NS",
-        "INDHOTEL.NS",
-        "EMCURE.NS",
-        "ACE.NS",
-        "ANANDRATHI.NS",
-        "IGIL.NS",
         "MAHABANK.NS",
-        "PETRONET.NS"
-      ]
+        "NAVINFLUOR.NS",
+        "PETRONET.NS",
+        "PNB.NS",
+        "SHREEJISPG.NS",
+        "SHYAMMETL.NS",
+        "SSWL.NS",
+        "UNIONBANK.NS"
+      ],
+      "tickers": []
     },
     "chart": [
       {
@@ -7759,450 +7742,16 @@
     ]
   },
   "rating_changes": {
-    "date": "2026-12-09",
-    "compared_with": "2026-12-08",
-    "upgrades": [
-      {
-        "ticker": "TECHM.NS",
-        "sector": "Information Technology",
-        "from": "Buy",
-        "to": "Strong Buy",
-        "steps": 1,
-        "score": 7.19,
-        "score_change": 0.72
-      },
-      {
-        "ticker": "ROLEXRINGS.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Buy",
-        "to": "Strong Buy",
-        "steps": 1,
-        "score": 6.71,
-        "score_change": 0.34
-      },
-      {
-        "ticker": "TMCV.NS",
-        "sector": "Industrials",
-        "from": "Buy",
-        "to": "Strong Buy",
-        "steps": 1,
-        "score": 6.56,
-        "score_change": 0.07
-      },
-      {
-        "ticker": "DLF.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Buy",
-        "to": "Strong Buy",
-        "steps": 1,
-        "score": 6.54,
-        "score_change": 0.13
-      },
-      {
-        "ticker": "MCX.NS",
-        "sector": "Financial Services",
-        "from": "Buy",
-        "to": "Strong Buy",
-        "steps": 1,
-        "score": 6.54,
-        "score_change": 0.14
-      },
-      {
-        "ticker": "MOTILALOFS.NS",
-        "sector": "Financial Services",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.99,
-        "score_change": 0.23
-      },
-      {
-        "ticker": "BSE.NS",
-        "sector": "Financial Services",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.95,
-        "score_change": 0.18
-      },
-      {
-        "ticker": "MARUTI.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.93,
-        "score_change": 0.14
-      },
-      {
-        "ticker": "HYUNDAI.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.89,
-        "score_change": 0.12
-      },
-      {
-        "ticker": "MRF.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.89,
-        "score_change": 0.15
-      },
-      {
-        "ticker": "PDSL.NS",
-        "sector": "Textiles & Apparels",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.86,
-        "score_change": 0.29
-      },
-      {
-        "ticker": "LODHA.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.83,
-        "score_change": 0.11
-      },
-      {
-        "ticker": "CPPLUS.NS",
-        "sector": "Industrials",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.82,
-        "score_change": 0.27
-      },
-      {
-        "ticker": "FLUOROCHEM.NS",
-        "sector": "Commodities",
-        "from": "Hold",
-        "to": "Buy",
-        "steps": 1,
-        "score": 5.81,
-        "score_change": 0.03
-      },
-      {
-        "ticker": "AVALON.NS",
-        "sector": "Industrials",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 5.06,
-        "score_change": 0.34
-      },
-      {
-        "ticker": "DATAPATTNS.NS",
-        "sector": "Industrials",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.93,
-        "score_change": 0.15
-      },
-      {
-        "ticker": "360ONE.NS",
-        "sector": "Financial Services",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.91,
-        "score_change": 0.25
-      },
-      {
-        "ticker": "THOMASCOOK.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.9,
-        "score_change": 0.08
-      },
-      {
-        "ticker": "DIXON.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.89,
-        "score_change": 0.09
-      },
-      {
-        "ticker": "ABCAPITAL.NS",
-        "sector": "Financial Services",
-        "from": "Caution",
-        "to": "Hold",
-        "steps": 1,
-        "score": 4.87,
-        "score_change": 0.06
-      },
-      {
-        "ticker": "SBICARD.NS",
-        "sector": "Financial Services",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.13,
-        "score_change": 0.17
-      },
-      {
-        "ticker": "LTF.NS",
-        "sector": "Financial Services",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.1,
-        "score_change": 0.16
-      },
-      {
-        "ticker": "GODREJPROP.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.07,
-        "score_change": 0.22
-      },
-      {
-        "ticker": "JUBLFOOD.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.06,
-        "score_change": 0.11
-      },
-      {
-        "ticker": "SUZLON.NS",
-        "sector": "Industrials",
-        "from": "Avoid",
-        "to": "Caution",
-        "steps": 1,
-        "score": 4.04,
-        "score_change": 0.06
-      }
-    ],
-    "downgrades": [
-      {
-        "ticker": "APLLTD.NS",
-        "sector": "Healthcare",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.49,
-        "score_change": -0.11
-      },
-      {
-        "ticker": "HAL.NS",
-        "sector": "Industrials",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.49,
-        "score_change": -0.04
-      },
-      {
-        "ticker": "MARICO.NS",
-        "sector": "Fast Moving Consumer Goods",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.49,
-        "score_change": -0.03
-      },
-      {
-        "ticker": "ACUTAAS.NS",
-        "sector": "Healthcare",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.47,
-        "score_change": -0.15
-      },
-      {
-        "ticker": "ITC.NS",
-        "sector": "Fast Moving Consumer Goods",
-        "from": "Strong Buy",
-        "to": "Buy",
-        "steps": -1,
-        "score": 6.39,
-        "score_change": -0.12
-      },
-      {
-        "ticker": "MANKIND.NS",
-        "sector": "Healthcare",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.78,
-        "score_change": -0.06
-      },
-      {
-        "ticker": "DRREDDY.NS",
-        "sector": "Healthcare",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.75,
-        "score_change": -0.1
-      },
-      {
-        "ticker": "HINDUNILVR.NS",
-        "sector": "Fast Moving Consumer Goods",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.75,
-        "score_change": -0.06
-      },
-      {
-        "ticker": "SUNTV.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.73,
-        "score_change": -0.32
-      },
-      {
-        "ticker": "DHAMPURSUG.NS",
-        "sector": "Fast Moving Consumer Goods",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.72,
-        "score_change": -0.09
-      },
-      {
-        "ticker": "BELRISE.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.67,
-        "score_change": -0.15
-      },
-      {
-        "ticker": "NTPC.NS",
-        "sector": "Utilities",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.66,
-        "score_change": -0.19
-      },
-      {
-        "ticker": "VGUARD.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Buy",
-        "to": "Hold",
-        "steps": -1,
-        "score": 5.63,
-        "score_change": -0.19
-      },
-      {
-        "ticker": "SOLARINDS.NS",
-        "sector": "Commodities",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.83,
-        "score_change": -0.12
-      },
-      {
-        "ticker": "SCI.NS",
-        "sector": "Services",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.79,
-        "score_change": -0.08
-      },
-      {
-        "ticker": "J&KBANK.NS",
-        "sector": "Financial Services",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.77,
-        "score_change": -0.14
-      },
-      {
-        "ticker": "ZENTEC.NS",
-        "sector": "Industrials",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.77,
-        "score_change": -0.1
-      },
-      {
-        "ticker": "OIL.NS",
-        "sector": "Energy",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.76,
-        "score_change": -0.15
-      },
-      {
-        "ticker": "MRPL.NS",
-        "sector": "Energy",
-        "from": "Hold",
-        "to": "Caution",
-        "steps": -1,
-        "score": 4.7,
-        "score_change": -0.32
-      },
-      {
-        "ticker": "DMART.NS",
-        "sector": "Consumer Discretionary",
-        "from": "Caution",
-        "to": "Avoid",
-        "steps": -1,
-        "score": 4.04,
-        "score_change": -0.05
-      },
-      {
-        "ticker": "MTARTECH.NS",
-        "sector": "Industrials",
-        "from": "Caution",
-        "to": "Avoid",
-        "steps": -1,
-        "score": 4.03,
-        "score_change": -0.02
-      },
-      {
-        "ticker": "RELIANCE.NS",
-        "sector": "Energy",
-        "from": "Caution",
-        "to": "Avoid",
-        "steps": -1,
-        "score": 3.99,
-        "score_change": -0.14
-      },
-      {
-        "ticker": "SYNGENE.NS",
-        "sector": "Healthcare",
-        "from": "Caution",
-        "to": "Avoid",
-        "steps": -1,
-        "score": 3.95,
-        "score_change": -0.14
-      }
-    ],
-    "upgrade_count": 25,
-    "downgrade_count": 23
+    "date": "2026-12-10",
+    "compared_with": "2026-12-09",
+    "upgrades": [],
+    "downgrades": [],
+    "upgrade_count": 0,
+    "downgrade_count": 0
   },
   "fundamental_evidence": {
     "version": "ranking-v3.0",
-    "snapshot_dates": 26,
+    "snapshot_dates": 27,
     "matured_dates": 1,
     "dates_required": 252,
     "enough_history": false,
@@ -9669,144 +9218,144 @@
     }
   },
   "sector_allocation": {
-    "Healthcare": 30.0,
-    "Information Technology": 20.0,
+    "Financial Services": 40.0,
+    "Commodities": 20.0,
     "Consumer Discretionary": 20.0,
-    "Financial Services": 20.0,
-    "Services": 10.0
+    "Healthcare": 10.0,
+    "Industrials": 10.0
   },
   "correlation_matrix": {
     "labels": [
-      "ALIVUS",
-      "AUROPHARMA",
-      "BOSCHLTD",
-      "FORCEMOT",
-      "LALPATHLAB",
-      "PNB",
-      "SHREEJISPG",
-      "TANLA",
-      "TECHM",
-      "UNIONBANK"
+      "APTUS",
+      "ENGINERSIN",
+      "HEROMOTOCO",
+      "HINDZINC",
+      "HUDCO",
+      "LUPIN",
+      "NATIONALUM",
+      "PFC",
+      "RECLTD",
+      "TENNIND"
     ],
     "matrix": [
       [
         1.0,
-        0.46,
         0.37,
-        0.23,
-        0.33,
-        -0.08,
-        0.42,
-        0.15,
-        -0.22,
-        0.07
-      ],
-      [
-        0.46,
-        1.0,
-        0.28,
-        0.18,
-        0.17,
-        0.04,
-        0.25,
-        -0.02,
-        0.01,
-        0.11
-      ],
-      [
-        0.37,
-        0.28,
-        1.0,
-        0.35,
-        0.23,
-        0.2,
-        0.07,
-        0.26,
-        0.19,
-        0.26
-      ],
-      [
-        0.23,
-        0.18,
-        0.35,
-        1.0,
-        0.1,
-        0.16,
-        0.3,
-        0.16,
-        0.02,
-        0.12
-      ],
-      [
-        0.33,
-        0.17,
-        0.23,
-        0.1,
-        1.0,
-        -0.03,
-        0.11,
         0.05,
-        -0.12,
-        0.06
-      ],
-      [
-        -0.08,
-        0.04,
-        0.2,
-        0.16,
-        -0.03,
-        1.0,
-        -0.08,
-        0.23,
-        -0.0,
-        0.73
-      ],
-      [
-        0.42,
-        0.25,
-        0.07,
-        0.3,
-        0.11,
-        -0.08,
-        1.0,
-        0.07,
-        -0.17,
-        -0.01
-      ],
-      [
-        0.15,
-        -0.02,
-        0.26,
-        0.16,
-        0.05,
-        0.23,
-        0.07,
-        1.0,
-        0.11,
-        0.12
-      ],
-      [
-        -0.22,
-        0.01,
+        0.1,
         0.19,
-        0.02,
-        -0.12,
-        -0.0,
-        -0.17,
-        0.11,
-        1.0,
-        0.02
-      ],
-      [
-        0.07,
-        0.11,
-        0.26,
-        0.12,
         0.06,
-        0.73,
-        -0.01,
+        0.23,
+        0.13,
+        0.06,
+        0.25
+      ],
+      [
+        0.37,
+        1.0,
+        0.05,
+        0.5,
+        0.45,
+        0.15,
+        0.41,
+        0.26,
+        0.15,
+        0.34
+      ],
+      [
+        0.05,
+        0.05,
+        1.0,
         0.12,
-        0.02,
+        0.14,
+        0.17,
+        0.24,
+        0.37,
+        0.34,
+        0.2
+      ],
+      [
+        0.1,
+        0.5,
+        0.12,
+        1.0,
+        0.68,
+        0.07,
+        0.6,
+        0.37,
+        0.46,
+        0.18
+      ],
+      [
+        0.19,
+        0.45,
+        0.14,
+        0.68,
+        1.0,
+        0.14,
+        0.48,
+        0.62,
+        0.64,
+        0.2
+      ],
+      [
+        0.06,
+        0.15,
+        0.17,
+        0.07,
+        0.14,
+        1.0,
+        0.14,
+        0.29,
+        0.24,
+        0.17
+      ],
+      [
+        0.23,
+        0.41,
+        0.24,
+        0.6,
+        0.48,
+        0.14,
+        1.0,
+        0.3,
+        0.44,
+        0.25
+      ],
+      [
+        0.13,
+        0.26,
+        0.37,
+        0.37,
+        0.62,
+        0.29,
+        0.3,
+        1.0,
+        0.79,
+        0.28
+      ],
+      [
+        0.06,
+        0.15,
+        0.34,
+        0.46,
+        0.64,
+        0.24,
+        0.44,
+        0.79,
+        1.0,
+        0.17
+      ],
+      [
+        0.25,
+        0.34,
+        0.2,
+        0.18,
+        0.2,
+        0.17,
+        0.25,
+        0.28,
+        0.17,
         1.0
       ]
     ]
