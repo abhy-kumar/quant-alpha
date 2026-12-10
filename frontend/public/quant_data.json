@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09 22:26:14",
+  "last_updated": "2026-12-10 01:11:00",
   "model_portfolios": {
     "max_sharpe": {
       "ENGINERSIN.NS": 0.6992,
@@ -183,7 +183,7 @@
     },
     {
       "volatility": 47.6,
-      "return": 57.81,
+      "return": 57.82,
       "sharpe": 1.08
     }
   ],
@@ -1385,7 +1385,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
@@ -6926,7 +6926,7 @@
     ],
     "nifty_trend": "bullish",
     "vix": 14.430000305175781,
-    "breadth": null
+    "breadth": 43.2
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
