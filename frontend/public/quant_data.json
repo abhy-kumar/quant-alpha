@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-10 19:36:19",
+  "last_updated": "2026-12-11 00:05:23",
   "model_portfolios": {
     "max_sharpe": {
       "SHREEJISPG.NS": 0.3464,
@@ -31,9 +31,9 @@
     }
   },
   "factor_exposures": {
-    "Value": 53.0,
-    "Momentum": 84.4,
-    "Quality": 66.2,
+    "Value": 53.2,
+    "Momentum": 84.5,
+    "Quality": 66.1,
     "Low_Volatility": 70.3
   },
   "efficient_frontier": [
@@ -2574,7 +2574,7 @@
       },
       {
         "date": "2026-06-19",
-        "portfolio": 84.188,
+        "portfolio": 84.1881,
         "benchmark": 92.2438
       },
       {
@@ -2749,7 +2749,7 @@
       },
       {
         "date": "2026-08-10",
-        "portfolio": 91.5816,
+        "portfolio": 91.5817,
         "benchmark": 94.4361
       },
       {
@@ -2884,7 +2884,7 @@
       },
       {
         "date": "2026-09-17",
-        "portfolio": 95.4083,
+        "portfolio": 95.4084,
         "benchmark": 89.3916
       },
       {
@@ -3294,8 +3294,8 @@
           "ATHERENERG.NS",
           "SMSPHARMA.NS",
           "POWERINDIA.NS",
-          "HEGAM.NS",
           "HEG.NS",
+          "HEGAM.NS",
           "WHEELS.NS",
           "BELRISE.NS",
           "GESHIP.NS"
@@ -3306,8 +3306,8 @@
           "ATHERENERG.NS": 0.1,
           "SMSPHARMA.NS": 0.1,
           "POWERINDIA.NS": 0.1,
-          "HEGAM.NS": 0.1,
           "HEG.NS": 0.1,
+          "HEGAM.NS": 0.1,
           "WHEELS.NS": 0.1,
           "BELRISE.NS": 0.1,
           "GESHIP.NS": 0.1
