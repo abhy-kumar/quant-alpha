@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11 20:48:43",
+  "last_updated": "2026-12-12 00:32:03",
   "model_portfolios": {
     "max_sharpe": {
       "SHREEJISPG.NS": 0.4296999999999999,
@@ -30,10 +30,10 @@
     }
   },
   "factor_exposures": {
-    "Value": 60.6,
-    "Momentum": 82.0,
-    "Quality": 67.5,
-    "Low_Volatility": 67.9
+    "Value": 60.5,
+    "Momentum": 82.2,
+    "Quality": 67.6,
+    "Low_Volatility": 68.1
   },
   "efficient_frontier": [
     {
@@ -191,7 +191,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.065,
+      "ic_current": 0.074,
       "ic_3m_rolling": 0.037,
       "t_stat": null,
       "sample_dates": 31,
@@ -199,7 +199,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.263,
+      "ic_current": 0.262,
       "ic_3m_rolling": 0.109,
       "t_stat": null,
       "sample_dates": 31,
@@ -207,7 +207,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.013,
+      "ic_current": 0.015,
       "ic_3m_rolling": -0.026,
       "t_stat": null,
       "sample_dates": 31,
@@ -215,7 +215,7 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.077,
+      "ic_current": -0.073,
       "ic_3m_rolling": 0.029,
       "t_stat": null,
       "sample_dates": 31,
@@ -223,7 +223,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.35,
+      "ic_current": -0.34,
       "ic_3m_rolling": -0.031,
       "t_stat": null,
       "sample_dates": 31,
@@ -231,7 +231,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.1,
+      "ic_current": 0.104,
       "ic_3m_rolling": 0.046,
       "t_stat": null,
       "sample_dates": 31,
@@ -1395,7 +1395,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
@@ -7511,8 +7511,8 @@
       "would_add": [
         "ACE.NS",
         "ANANDRATHI.NS",
+        "BANCOINDIA.NS",
         "DIVISLAB.NS",
-        "EICHERMOT.NS",
         "FORCEMOT.NS",
         "IGIL.NS",
         "INDHOTEL.NS",
@@ -7549,7 +7549,7 @@
         "PETRONET.NS",
         "ANANDRATHI.NS",
         "NAVINFLUOR.NS",
-        "EICHERMOT.NS",
+        "BANCOINDIA.NS",
         "TMCV.NS"
       ]
     },
