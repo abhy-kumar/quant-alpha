@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15 13:18:21",
+  "last_updated": "2026-12-15 16:18:31",
   "model_portfolios": {
     "max_sharpe": {
       "DIVISLAB.NS": 0.36176382361763826,
@@ -32,10 +32,10 @@
     }
   },
   "factor_exposures": {
-    "Value": 48.1,
-    "Momentum": 83.5,
+    "Value": 47.8,
+    "Momentum": 83.6,
     "Quality": 67.6,
-    "Low_Volatility": 67.5
+    "Low_Volatility": 67.3
   },
   "efficient_frontier": [
     {
@@ -193,7 +193,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.042,
+      "ic_current": 0.044,
       "ic_3m_rolling": 0.039,
       "t_stat": null,
       "sample_dates": 33,
@@ -201,7 +201,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.239,
+      "ic_current": 0.233,
       "ic_3m_rolling": 0.115,
       "t_stat": null,
       "sample_dates": 33,
@@ -209,7 +209,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.127,
+      "ic_current": 0.13,
       "ic_3m_rolling": -0.016,
       "t_stat": null,
       "sample_dates": 33,
@@ -217,7 +217,7 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.025,
+      "ic_current": -0.022,
       "ic_3m_rolling": 0.027,
       "t_stat": null,
       "sample_dates": 33,
@@ -225,7 +225,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.289,
+      "ic_current": -0.293,
       "ic_3m_rolling": -0.048,
       "t_stat": null,
       "sample_dates": 33,
@@ -233,7 +233,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.132,
+      "ic_current": 0.131,
       "ic_3m_rolling": 0.051,
       "t_stat": null,
       "sample_dates": 33,
@@ -1407,7 +1407,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3221,
+        "portfolio": 100.3222,
         "benchmark": 100.6614
       },
       {
@@ -2475,7 +2475,7 @@
       },
       {
         "date": "2026-05-18",
-        "portfolio": 117.4413,
+        "portfolio": 117.4412,
         "benchmark": 90.3137
       },
       {
@@ -2605,7 +2605,7 @@
       },
       {
         "date": "2026-06-24",
-        "portfolio": 129.4556,
+        "portfolio": 129.4555,
         "benchmark": 91.7331
       },
       {
@@ -2785,7 +2785,7 @@
       },
       {
         "date": "2026-08-14",
-        "portfolio": 122.4143,
+        "portfolio": 122.4142,
         "benchmark": 93.0481
       },
       {
@@ -3020,7 +3020,7 @@
       },
       {
         "date": "2026-10-23",
-        "portfolio": 111.5616,
+        "portfolio": 111.5615,
         "benchmark": 86.3042
       },
       {
@@ -4887,7 +4887,7 @@
       },
       {
         "date": "2026-04-17",
-        "portfolio": 106.6531,
+        "portfolio": 106.6532,
         "benchmark": 93.0006
       },
       {
@@ -5127,7 +5127,7 @@
       },
       {
         "date": "2026-06-29",
-        "portfolio": 112.479,
+        "portfolio": 112.4791,
         "benchmark": 91.4452
       },
       {
@@ -5137,7 +5137,7 @@
       },
       {
         "date": "2026-07-01",
-        "portfolio": 114.7162,
+        "portfolio": 114.7163,
         "benchmark": 91.6728
       },
       {
@@ -7539,7 +7539,7 @@
       "would_add": [
         "EMCURE.NS",
         "PVRINOX.NS",
-        "VRLLOG.NS"
+        "SHYAMMETL.NS"
       ],
       "would_drop": [
         "AUROPHARMA.NS",
@@ -7566,7 +7566,7 @@
         "PVRINOX.NS",
         "ANANDRATHI.NS",
         "NAVINFLUOR.NS",
-        "VRLLOG.NS"
+        "SHYAMMETL.NS"
       ]
     },
     "chart": [
