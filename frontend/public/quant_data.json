@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14 20:47:49",
+  "last_updated": "2026-12-15 03:35:47",
   "model_portfolios": {
     "max_sharpe": {
       "DIVISLAB.NS": 0.3579,
@@ -33,8 +33,8 @@
   },
   "factor_exposures": {
     "Value": 48.3,
-    "Momentum": 83.3,
-    "Quality": 67.3,
+    "Momentum": 83.4,
+    "Quality": 67.4,
     "Low_Volatility": 67.2
   },
   "efficient_frontier": [
@@ -193,7 +193,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.092,
+      "ic_current": 0.093,
       "ic_3m_rolling": 0.039,
       "t_stat": null,
       "sample_dates": 32,
@@ -209,8 +209,8 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.083,
-      "ic_3m_rolling": -0.02,
+      "ic_current": 0.075,
+      "ic_3m_rolling": -0.021,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed nonpositive IC"
@@ -225,7 +225,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.327,
+      "ic_current": -0.32,
       "ic_3m_rolling": -0.04,
       "t_stat": null,
       "sample_dates": 32,
@@ -233,7 +233,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.12,
+      "ic_current": 0.122,
       "ic_3m_rolling": 0.048,
       "t_stat": null,
       "sample_dates": 32,
@@ -1402,7 +1402,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
@@ -2065,7 +2065,7 @@
       },
       {
         "date": "2026-01-13",
-        "portfolio": 118.1883,
+        "portfolio": 118.1882,
         "benchmark": 98.8421
       },
       {
@@ -6957,7 +6957,7 @@
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 14.850000381469727,
+    "vix": 14.970000267028809,
     "breadth": 35.0
   },
   "track_record": {
@@ -7021,7 +7021,7 @@
             {
               "label": "All rated stocks",
               "scan_dates": 18,
-              "stocks_per_date": 509.9,
+              "stocks_per_date": 510.0,
               "mean_return": 0.0017,
               "nifty": 0.0064,
               "positive_share": 0.49,
@@ -7041,7 +7041,7 @@
               "stocks_per_date": 36.0,
               "mean_return": 0.0108,
               "nifty": 0.0436,
-              "positive_share": 0.56,
+              "positive_share": 0.55,
               "beat_nifty_share": 0.38
             },
             {
@@ -7059,7 +7059,7 @@
               "stocks_per_date": 147.0,
               "mean_return": -0.0132,
               "nifty": 0.0436,
-              "positive_share": 0.47,
+              "positive_share": 0.46,
               "beat_nifty_share": 0.27
             },
             {
@@ -7083,8 +7083,8 @@
             {
               "label": "All rated stocks",
               "scan_dates": 2,
-              "stocks_per_date": 548.5,
-              "mean_return": -0.0092,
+              "stocks_per_date": 549.0,
+              "mean_return": -0.0089,
               "nifty": 0.0436,
               "positive_share": 0.46,
               "beat_nifty_share": 0.27
@@ -7253,7 +7253,7 @@
             {
               "label": "Hold",
               "scan_dates": 46,
-              "stocks_per_date": 87.1,
+              "stocks_per_date": 87.2,
               "mean_return": -0.0205,
               "nifty": -0.0038,
               "positive_share": 0.37,
@@ -7324,14 +7324,14 @@
     "cash_share": 0.0,
     "holdings": [
       {
-        "ticker": "ALIVUS.NS",
-        "sector": "Healthcare",
+        "ticker": "ANANDRATHI.NS",
+        "sector": "Financial Services",
         "rating_now": "Strong Buy",
-        "score_now": 7.93,
-        "entry_date": "2026-11-12",
-        "entry_price": 1443.7,
-        "price": 1430.5,
-        "return": -0.0091
+        "score_now": 6.83,
+        "entry_date": "2026-12-14",
+        "entry_price": 2440.0,
+        "price": 2440.0,
+        "return": 0.0
       },
       {
         "ticker": "FORCEMOT.NS",
@@ -7342,56 +7342,6 @@
         "entry_price": 25650.0,
         "price": 25650.0,
         "return": 0.0
-      },
-      {
-        "ticker": "UNIONBANK.NS",
-        "sector": "Financial Services",
-        "rating_now": "Strong Buy",
-        "score_now": 6.95,
-        "entry_date": "2026-11-12",
-        "entry_price": 204.4,
-        "price": 202.56,
-        "return": -0.009
-      },
-      {
-        "ticker": "LALPATHLAB.NS",
-        "sector": "Healthcare",
-        "rating_now": "Strong Buy",
-        "score_now": 7.19,
-        "entry_date": "2026-10-05",
-        "entry_price": 1966.41,
-        "price": 1999.6,
-        "return": 0.0169
-      },
-      {
-        "ticker": "ACE.NS",
-        "sector": "Industrials",
-        "rating_now": "Strong Buy",
-        "score_now": 7.0,
-        "entry_date": "2026-12-14",
-        "entry_price": 1336.4,
-        "price": 1336.4,
-        "return": 0.0
-      },
-      {
-        "ticker": "DIVISLAB.NS",
-        "sector": "Healthcare",
-        "rating_now": "Strong Buy",
-        "score_now": 7.06,
-        "entry_date": "2026-12-14",
-        "entry_price": 12895.0,
-        "price": 12895.0,
-        "return": 0.0
-      },
-      {
-        "ticker": "PETRONET.NS",
-        "sector": "Energy",
-        "rating_now": "Strong Buy",
-        "score_now": 6.95,
-        "entry_date": "2026-11-12",
-        "entry_price": 335.0,
-        "price": 347.95,
-        "return": 0.0387
       },
       {
         "ticker": "PNB.NS",
@@ -7414,6 +7364,16 @@
         "return": 0.1546
       },
       {
+        "ticker": "LALPATHLAB.NS",
+        "sector": "Healthcare",
+        "rating_now": "Strong Buy",
+        "score_now": 7.19,
+        "entry_date": "2026-10-05",
+        "entry_price": 1966.41,
+        "price": 1999.6,
+        "return": 0.0169
+      },
+      {
         "ticker": "ENGINERSIN.NS",
         "sector": "Industrials",
         "rating_now": "Strong Buy",
@@ -7432,16 +7392,6 @@
         "entry_price": 1807.2,
         "price": 1900.0,
         "return": 0.0514
-      },
-      {
-        "ticker": "TANLA.NS",
-        "sector": "Information Technology",
-        "rating_now": "Strong Buy",
-        "score_now": 6.9,
-        "entry_date": "2026-12-14",
-        "entry_price": 611.55,
-        "price": 611.55,
-        "return": 0.0
       },
       {
         "ticker": "BOSCHLTD.NS",
@@ -7484,24 +7434,14 @@
         "return": 0.0
       },
       {
-        "ticker": "ANANDRATHI.NS",
-        "sector": "Financial Services",
+        "ticker": "PETRONET.NS",
+        "sector": "Energy",
         "rating_now": "Strong Buy",
-        "score_now": 6.83,
-        "entry_date": "2026-12-14",
-        "entry_price": 2440.0,
-        "price": 2440.0,
-        "return": 0.0
-      },
-      {
-        "ticker": "NAVINFLUOR.NS",
-        "sector": "Commodities",
-        "rating_now": "Strong Buy",
-        "score_now": 6.83,
+        "score_now": 6.95,
         "entry_date": "2026-11-12",
-        "entry_price": 9969.0,
-        "price": 11726.0,
-        "return": 0.1762
+        "entry_price": 335.0,
+        "price": 347.95,
+        "return": 0.0387
       },
       {
         "ticker": "BANCOINDIA.NS",
@@ -7522,6 +7462,66 @@
         "entry_price": 413.0,
         "price": 413.0,
         "return": 0.0
+      },
+      {
+        "ticker": "ALIVUS.NS",
+        "sector": "Healthcare",
+        "rating_now": "Strong Buy",
+        "score_now": 7.93,
+        "entry_date": "2026-11-12",
+        "entry_price": 1443.7,
+        "price": 1430.5,
+        "return": -0.0091
+      },
+      {
+        "ticker": "UNIONBANK.NS",
+        "sector": "Financial Services",
+        "rating_now": "Strong Buy",
+        "score_now": 6.95,
+        "entry_date": "2026-11-12",
+        "entry_price": 204.4,
+        "price": 202.56,
+        "return": -0.009
+      },
+      {
+        "ticker": "TANLA.NS",
+        "sector": "Information Technology",
+        "rating_now": "Strong Buy",
+        "score_now": 6.9,
+        "entry_date": "2026-12-14",
+        "entry_price": 611.55,
+        "price": 611.55,
+        "return": 0.0
+      },
+      {
+        "ticker": "ACE.NS",
+        "sector": "Industrials",
+        "rating_now": "Strong Buy",
+        "score_now": 7.0,
+        "entry_date": "2026-12-14",
+        "entry_price": 1336.4,
+        "price": 1336.4,
+        "return": 0.0
+      },
+      {
+        "ticker": "DIVISLAB.NS",
+        "sector": "Healthcare",
+        "rating_now": "Strong Buy",
+        "score_now": 7.06,
+        "entry_date": "2026-12-14",
+        "entry_price": 12895.0,
+        "price": 12895.0,
+        "return": 0.0
+      },
+      {
+        "ticker": "NAVINFLUOR.NS",
+        "sector": "Commodities",
+        "rating_now": "Strong Buy",
+        "score_now": 6.83,
+        "entry_date": "2026-11-12",
+        "entry_price": 9969.0,
+        "price": 11726.0,
+        "return": 0.1762
       }
     ],
     "next_basket": {
@@ -7886,7 +7886,7 @@
         "id": "roa",
         "label": "Return on assets",
         "group": "Quality",
-        "ic": 0.082,
+        "ic": 0.081,
         "dates": 2,
         "t": null,
         "verdict": "Not enough history"
@@ -7895,7 +7895,7 @@
         "id": "roce",
         "label": "Return on capital employed",
         "group": "Quality",
-        "ic": 0.06,
+        "ic": 0.058,
         "dates": 2,
         "t": null,
         "verdict": "Not enough history"
@@ -7913,7 +7913,7 @@
         "id": "cash_quality",
         "label": "Cash quality",
         "group": "Quality",
-        "ic": 0.118,
+        "ic": 0.117,
         "dates": 2,
         "t": null,
         "verdict": "Not enough history"
@@ -7922,7 +7922,7 @@
         "id": "leverage",
         "label": "Low leverage",
         "group": "Quality",
-        "ic": 0.045,
+        "ic": 0.046,
         "dates": 2,
         "t": null,
         "verdict": "Not enough history"
@@ -7931,7 +7931,7 @@
         "id": "earnings_yield",
         "label": "Earnings yield",
         "group": "Value",
-        "ic": -0.102,
+        "ic": -0.1,
         "dates": 2,
         "t": null,
         "verdict": "Not enough history"
@@ -7940,7 +7940,7 @@
         "id": "book_yield",
         "label": "Book yield",
         "group": "Value",
-        "ic": -0.157,
+        "ic": -0.154,
         "dates": 2,
         "t": null,
         "verdict": "Not enough history"
