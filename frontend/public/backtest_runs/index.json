@@ -6,18 +6,18 @@
       "as_of_date": "2026-12-16",
       "model": "long",
       "horizon": "6m",
-      "created_at": "2026-12-16 04:59:37",
+      "created_at": "2026-12-16 07:52:32",
       "data_start": "2026-06-16",
       "data_end": "2026-12-16",
       "n_chart_pts": 126,
       "stats": {
-        "total_return": 25.64,
-        "cagr": 57.71,
-        "volatility": 15.37,
-        "sharpe": 2.65,
+        "total_return": 24.72,
+        "cagr": 55.41,
+        "volatility": 15.39,
+        "sharpe": 2.55,
         "max_drawdown": -7.27,
-        "info_ratio": 1.83,
-        "win_rate": 60.8
+        "info_ratio": 1.77,
+        "win_rate": 60.0
       }
     },
     {
@@ -26,18 +26,18 @@
       "as_of_date": "2026-12-16",
       "model": "long",
       "horizon": "1y",
-      "created_at": "2026-12-16 04:59:19",
+      "created_at": "2026-12-16 07:52:18",
       "data_start": "2025-12-08",
       "data_end": "2026-12-16",
       "n_chart_pts": 252,
       "stats": {
-        "total_return": 38.94,
-        "cagr": 38.0,
+        "total_return": 37.96,
+        "cagr": 37.04,
         "volatility": 19.86,
-        "sharpe": 1.43,
+        "sharpe": 1.4,
         "max_drawdown": -15.1,
-        "info_ratio": 2.24,
-        "win_rate": 57.0
+        "info_ratio": 2.21,
+        "win_rate": 56.6
       }
     },
     {
@@ -46,17 +46,17 @@
       "as_of_date": "2026-12-16",
       "model": "short",
       "horizon": "6m",
-      "created_at": "2026-12-16 04:58:53",
+      "created_at": "2026-12-16 07:51:58",
       "data_start": "2026-06-16",
       "data_end": "2026-12-16",
       "n_chart_pts": 126,
       "stats": {
-        "total_return": 11.65,
-        "cagr": 24.61,
-        "volatility": 25.55,
-        "sharpe": 0.74,
+        "total_return": 11.36,
+        "cagr": 23.97,
+        "volatility": 25.58,
+        "sharpe": 0.72,
         "max_drawdown": -18.58,
-        "info_ratio": 0.37,
+        "info_ratio": 0.36,
         "win_rate": 53.6
       }
     },
@@ -66,17 +66,17 @@
       "as_of_date": "2026-12-16",
       "model": "short",
       "horizon": "1y",
-      "created_at": "2026-12-16 04:58:02",
+      "created_at": "2026-12-16 07:51:20",
       "data_start": "2025-12-08",
       "data_end": "2026-12-16",
       "n_chart_pts": 252,
       "stats": {
-        "total_return": 48.85,
-        "cagr": 47.62,
-        "volatility": 28.08,
-        "sharpe": 1.33,
+        "total_return": 48.07,
+        "cagr": 46.87,
+        "volatility": 28.09,
+        "sharpe": 1.31,
         "max_drawdown": -16.27,
-        "info_ratio": 1.71,
+        "info_ratio": 1.7,
         "win_rate": 56.6
       }
     },
@@ -2241,5 +2241,5 @@
       }
     }
   ],
-  "exported_at": "2026-12-16 04:59:48"
+  "exported_at": "2026-12-16 07:52:41"
 }
