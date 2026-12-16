@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16 20:08:59",
+  "last_updated": "2026-12-16 23:22:01",
   "model_portfolios": {
     "max_sharpe": {
       "ENGINERSIN.NS": 0.44784478447844783,
@@ -191,50 +191,50 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.044,
-      "ic_3m_rolling": 0.039,
+      "ic_current": 0.053,
+      "ic_3m_rolling": 0.04,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.222,
-      "ic_3m_rolling": 0.114,
+      "ic_current": 0.214,
+      "ic_3m_rolling": 0.117,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.129,
-      "ic_3m_rolling": -0.016,
+      "ic_current": 0.058,
+      "ic_3m_rolling": -0.014,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed nonpositive IC"
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.006,
-      "ic_3m_rolling": 0.028,
+      "ic_current": -0.055,
+      "ic_3m_rolling": 0.025,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.287,
-      "ic_3m_rolling": -0.048,
+      "ic_current": -0.376,
+      "ic_3m_rolling": -0.057,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed nonpositive IC"
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.127,
-      "ic_3m_rolling": 0.05,
+      "ic_current": 0.06,
+      "ic_3m_rolling": 0.051,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     }
   ],
@@ -1295,7 +1295,7 @@
       },
       {
         "date": "2026-08-05",
-        "portfolio": 102.1355,
+        "portfolio": 102.1356,
         "benchmark": 104.2406
       },
       {
@@ -2658,7 +2658,7 @@
       },
       {
         "date": "2026-07-09",
-        "portfolio": 139.2654,
+        "portfolio": 139.2655,
         "benchmark": 92.3047
       },
       {
@@ -2738,7 +2738,7 @@
       },
       {
         "date": "2026-07-31",
-        "portfolio": 133.0961,
+        "portfolio": 133.0962,
         "benchmark": 93.9256
       },
       {
@@ -2783,7 +2783,7 @@
       },
       {
         "date": "2026-08-13",
-        "portfolio": 141.469,
+        "portfolio": 141.4691,
         "benchmark": 93.9728
       },
       {
@@ -2808,7 +2808,7 @@
       },
       {
         "date": "2026-08-20",
-        "portfolio": 142.2075,
+        "portfolio": 142.2076,
         "benchmark": 93.341
       },
       {
@@ -2823,7 +2823,7 @@
       },
       {
         "date": "2026-08-25",
-        "portfolio": 141.5,
+        "portfolio": 141.5001,
         "benchmark": 93.7367
       },
       {
@@ -3088,7 +3088,7 @@
       },
       {
         "date": "2026-11-12",
-        "portfolio": 142.4484,
+        "portfolio": 142.4485,
         "benchmark": 97.4531
       },
       {
@@ -3133,7 +3133,7 @@
       },
       {
         "date": "2026-11-26",
-        "portfolio": 141.4001,
+        "portfolio": 141.4002,
         "benchmark": 99.7071
       },
       {
@@ -6969,14 +6969,14 @@
     "horizon": "6m"
   },
   "market_regime": {
-    "score": 2,
+    "score": 1,
     "scale": [
       -5,
       5
     ],
     "nifty_trend": "bullish",
     "vix": 14.25,
-    "breadth": null
+    "breadth": 28.5
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
