@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16 00:18:28",
+  "last_updated": "2026-12-16 03:01:01",
   "model_portfolios": {
     "max_sharpe": {
       "DIVISLAB.NS": 0.3494,
@@ -33,7 +33,7 @@
     }
   },
   "factor_exposures": {
-    "Value": 45.3,
+    "Value": 45.2,
     "Momentum": 84.8,
     "Quality": 66.8,
     "Low_Volatility": 71.6
@@ -202,7 +202,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.235,
+      "ic_current": 0.233,
       "ic_3m_rolling": 0.115,
       "t_stat": null,
       "sample_dates": 33,
@@ -210,7 +210,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.129,
+      "ic_current": 0.13,
       "ic_3m_rolling": -0.016,
       "t_stat": null,
       "sample_dates": 33,
@@ -218,7 +218,7 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.023,
+      "ic_current": -0.022,
       "ic_3m_rolling": 0.027,
       "t_stat": null,
       "sample_dates": 33,
@@ -226,7 +226,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.295,
+      "ic_current": -0.293,
       "ic_3m_rolling": -0.048,
       "t_stat": null,
       "sample_dates": 33,
@@ -1408,7 +1408,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
