@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-12-16 23:22:01",
+  "last_updated": "2026-12-17 02:53:03",
   "model_portfolios": {
     "max_sharpe": {
-      "ENGINERSIN.NS": 0.44784478447844783,
-      "TANLA.NS": 0.31433143314331435,
-      "CMPDI.NS": 0.23782378237823784
+      "ENGINERSIN.NS": 0.4478,
+      "TANLA.NS": 0.3143,
+      "CMPDI.NS": 0.2379
     },
     "min_volatility": {
       "LUPIN.NS": 0.44225577442255776,
@@ -191,7 +191,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.053,
+      "ic_current": 0.051,
       "ic_3m_rolling": 0.04,
       "t_stat": null,
       "sample_dates": 34,
@@ -199,7 +199,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.214,
+      "ic_current": 0.208,
       "ic_3m_rolling": 0.117,
       "t_stat": null,
       "sample_dates": 34,
@@ -207,7 +207,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.058,
+      "ic_current": 0.056,
       "ic_3m_rolling": -0.014,
       "t_stat": null,
       "sample_dates": 34,
@@ -215,7 +215,7 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.055,
+      "ic_current": -0.05,
       "ic_3m_rolling": 0.025,
       "t_stat": null,
       "sample_dates": 34,
@@ -223,7 +223,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.376,
+      "ic_current": -0.362,
       "ic_3m_rolling": -0.057,
       "t_stat": null,
       "sample_dates": 34,
@@ -1295,7 +1295,7 @@
       },
       {
         "date": "2026-08-05",
-        "portfolio": 102.1356,
+        "portfolio": 102.1355,
         "benchmark": 104.2406
       },
       {
@@ -2658,7 +2658,7 @@
       },
       {
         "date": "2026-07-09",
-        "portfolio": 139.2655,
+        "portfolio": 139.2654,
         "benchmark": 92.3047
       },
       {
@@ -2738,7 +2738,7 @@
       },
       {
         "date": "2026-07-31",
-        "portfolio": 133.0962,
+        "portfolio": 133.0961,
         "benchmark": 93.9256
       },
       {
@@ -2783,7 +2783,7 @@
       },
       {
         "date": "2026-08-13",
-        "portfolio": 141.4691,
+        "portfolio": 141.469,
         "benchmark": 93.9728
       },
       {
@@ -2808,7 +2808,7 @@
       },
       {
         "date": "2026-08-20",
-        "portfolio": 142.2076,
+        "portfolio": 142.2075,
         "benchmark": 93.341
       },
       {
@@ -2823,7 +2823,7 @@
       },
       {
         "date": "2026-08-25",
-        "portfolio": 141.5001,
+        "portfolio": 141.5,
         "benchmark": 93.7367
       },
       {
@@ -3088,7 +3088,7 @@
       },
       {
         "date": "2026-11-12",
-        "portfolio": 142.4485,
+        "portfolio": 142.4484,
         "benchmark": 97.4531
       },
       {
@@ -3133,7 +3133,7 @@
       },
       {
         "date": "2026-11-26",
-        "portfolio": 141.4002,
+        "portfolio": 141.4001,
         "benchmark": 99.7071
       },
       {
@@ -6975,7 +6975,7 @@
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 14.25,
+    "vix": 14.579999923706055,
     "breadth": 28.5
   },
   "track_record": {
@@ -7101,8 +7101,8 @@
             {
               "label": "All rated stocks",
               "scan_dates": 4,
-              "stocks_per_date": 529.0,
-              "mean_return": -0.0052,
+              "stocks_per_date": 529.2,
+              "mean_return": -0.0051,
               "nifty": 0.033,
               "positive_share": 0.46,
               "beat_nifty_share": 0.32
@@ -7850,7 +7850,7 @@
         "id": "roa",
         "label": "Return on assets",
         "group": "Quality",
-        "ic": 0.096,
+        "ic": 0.095,
         "dates": 5,
         "t": null,
         "verdict": "Not enough history"
@@ -7859,7 +7859,7 @@
         "id": "roce",
         "label": "Return on capital employed",
         "group": "Quality",
-        "ic": 0.064,
+        "ic": 0.062,
         "dates": 5,
         "t": null,
         "verdict": "Not enough history"
@@ -7877,7 +7877,7 @@
         "id": "cash_quality",
         "label": "Cash quality",
         "group": "Quality",
-        "ic": 0.058,
+        "ic": 0.057,
         "dates": 5,
         "t": null,
         "verdict": "Not enough history"
@@ -7886,7 +7886,7 @@
         "id": "leverage",
         "label": "Low leverage",
         "group": "Quality",
-        "ic": 0.07,
+        "ic": 0.071,
         "dates": 5,
         "t": null,
         "verdict": "Not enough history"
@@ -7895,7 +7895,7 @@
         "id": "earnings_yield",
         "label": "Earnings yield",
         "group": "Value",
-        "ic": -0.197,
+        "ic": -0.195,
         "dates": 5,
         "t": null,
         "verdict": "Not enough history"
@@ -7904,7 +7904,7 @@
         "id": "book_yield",
         "label": "Book yield",
         "group": "Value",
-        "ic": -0.246,
+        "ic": -0.244,
         "dates": 5,
         "t": null,
         "verdict": "Not enough history"
