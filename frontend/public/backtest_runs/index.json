@@ -1,6 +1,86 @@
 {
   "runs": [
     {
+      "slug": "long-6m-2026-12-18",
+      "version": 4,
+      "as_of_date": "2026-12-18",
+      "model": "long",
+      "horizon": "6m",
+      "created_at": "2026-12-18 10:36:34",
+      "data_start": "2026-06-18",
+      "data_end": "2026-12-18",
+      "n_chart_pts": 126,
+      "stats": {
+        "total_return": 12.95,
+        "cagr": 27.52,
+        "volatility": 15.78,
+        "sharpe": 1.22,
+        "max_drawdown": -11.65,
+        "info_ratio": 0.68,
+        "win_rate": 51.2
+      }
+    },
+    {
+      "slug": "long-1y-2026-12-18",
+      "version": 4,
+      "as_of_date": "2026-12-18",
+      "model": "long",
+      "horizon": "1y",
+      "created_at": "2026-12-18 10:36:15",
+      "data_start": "2025-12-10",
+      "data_end": "2026-12-18",
+      "n_chart_pts": 252,
+      "stats": {
+        "total_return": 30.79,
+        "cagr": 30.06,
+        "volatility": 20.04,
+        "sharpe": 1.12,
+        "max_drawdown": -14.35,
+        "info_ratio": 1.72,
+        "win_rate": 56.6
+      }
+    },
+    {
+      "slug": "short-6m-2026-12-18",
+      "version": 4,
+      "as_of_date": "2026-12-18",
+      "model": "short",
+      "horizon": "6m",
+      "created_at": "2026-12-18 10:35:48",
+      "data_start": "2026-06-18",
+      "data_end": "2026-12-18",
+      "n_chart_pts": 126,
+      "stats": {
+        "total_return": 1.46,
+        "cagr": 2.94,
+        "volatility": 25.15,
+        "sharpe": -0.02,
+        "max_drawdown": -17.71,
+        "info_ratio": -0.27,
+        "win_rate": 57.6
+      }
+    },
+    {
+      "slug": "short-1y-2026-12-18",
+      "version": 4,
+      "as_of_date": "2026-12-18",
+      "model": "short",
+      "horizon": "1y",
+      "created_at": "2026-12-18 10:34:55",
+      "data_start": "2025-12-10",
+      "data_end": "2026-12-18",
+      "n_chart_pts": 252,
+      "stats": {
+        "total_return": 68.18,
+        "cagr": 66.38,
+        "volatility": 28.76,
+        "sharpe": 1.74,
+        "max_drawdown": -16.73,
+        "info_ratio": 2.13,
+        "win_rate": 59.0
+      }
+    },
+    {
       "slug": "long-6m-2026-12-17",
       "version": 4,
       "as_of_date": "2026-12-17",
@@ -2321,5 +2401,5 @@
       }
     }
   ],
-  "exported_at": "2026-12-18 01:50:18"
+  "exported_at": "2026-12-18 10:36:46"
 }
