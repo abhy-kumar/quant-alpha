@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-18 10:36:36",
+  "last_updated": "2026-12-18 13:54:01",
   "model_portfolios": {
     "max_sharpe": {
       "SHREEJISPG.NS": 0.3504,
@@ -33,9 +33,9 @@
     }
   },
   "factor_exposures": {
-    "Value": 45.7,
-    "Momentum": 82.9,
-    "Quality": 66.8,
+    "Value": 45.4,
+    "Momentum": 83.1,
+    "Quality": 67.0,
     "Low_Volatility": 71.7
   },
   "efficient_frontier": [
@@ -194,7 +194,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.079,
+      "ic_current": 0.08,
       "ic_3m_rolling": 0.044,
       "t_stat": null,
       "sample_dates": 35,
@@ -202,7 +202,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.255,
+      "ic_current": 0.252,
       "ic_3m_rolling": 0.122,
       "t_stat": null,
       "sample_dates": 35,
@@ -210,7 +210,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.013,
+      "ic_current": 0.016,
       "ic_3m_rolling": -0.009,
       "t_stat": null,
       "sample_dates": 35,
@@ -226,7 +226,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.392,
+      "ic_current": -0.395,
       "ic_3m_rolling": -0.08,
       "t_stat": null,
       "sample_dates": 35,
@@ -234,7 +234,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.106,
+      "ic_current": 0.107,
       "ic_3m_rolling": 0.053,
       "t_stat": null,
       "sample_dates": 35,
@@ -1423,7 +1423,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
@@ -2201,7 +2201,7 @@
       },
       {
         "date": "2026-02-17",
-        "portfolio": 110.9709,
+        "portfolio": 110.971,
         "benchmark": 99.8734
       },
       {
@@ -2306,7 +2306,7 @@
       },
       {
         "date": "2026-03-19",
-        "portfolio": 101.4002,
+        "portfolio": 101.4003,
         "benchmark": 89.301
       },
       {
@@ -2326,7 +2326,7 @@
       },
       {
         "date": "2026-03-25",
-        "portfolio": 107.3187,
+        "portfolio": 107.3188,
         "benchmark": 90.4824
       },
       {
@@ -2441,7 +2441,7 @@
       },
       {
         "date": "2026-05-04",
-        "portfolio": 124.6785,
+        "portfolio": 124.6786,
         "benchmark": 93.6381
       },
       {
@@ -5368,7 +5368,7 @@
       },
       {
         "date": "2026-08-31",
-        "portfolio": 120.5358,
+        "portfolio": 120.5359,
         "benchmark": 93.4871
       },
       {
@@ -5898,8 +5898,8 @@
           "GRMOVER.NS",
           "CCL.NS",
           "TATAGOLD.NS",
-          "ANANDRATHI.NS",
           "GOLDETF.NS",
+          "ANANDRATHI.NS",
           "GOLDBEES.NS",
           "GOLDCASE.NS"
         ],
@@ -5910,8 +5910,8 @@
           "GRMOVER.NS": 0.1,
           "CCL.NS": 0.1,
           "TATAGOLD.NS": 0.1,
-          "ANANDRATHI.NS": 0.1,
           "GOLDETF.NS": 0.1,
+          "ANANDRATHI.NS": 0.1,
           "GOLDBEES.NS": 0.1,
           "GOLDCASE.NS": 0.1
         },
@@ -5923,8 +5923,8 @@
         "tickers": [
           "SBC.NS",
           "CCL.NS",
-          "ANANDRATHI.NS",
           "GOLDETF.NS",
+          "ANANDRATHI.NS",
           "MON100.NS",
           "POWERINDIA.NS",
           "MCX.NS",
@@ -5935,8 +5935,8 @@
         "weights": {
           "SBC.NS": 0.1,
           "CCL.NS": 0.1,
-          "ANANDRATHI.NS": 0.1,
           "GOLDETF.NS": 0.1,
+          "ANANDRATHI.NS": 0.1,
           "MON100.NS": 0.1,
           "POWERINDIA.NS": 0.1,
           "MCX.NS": 0.1,
@@ -5950,8 +5950,8 @@
         "from": "2026-07-09",
         "to": "2026-08-06",
         "tickers": [
-          "ANANDRATHI.NS",
           "GOLDETF.NS",
+          "ANANDRATHI.NS",
           "MON100.NS",
           "MCX.NS",
           "BHARATFORG.NS",
@@ -5962,8 +5962,8 @@
           "NAVINFLUOR.NS"
         ],
         "weights": {
-          "ANANDRATHI.NS": 0.1,
           "GOLDETF.NS": 0.1,
+          "ANANDRATHI.NS": 0.1,
           "MON100.NS": 0.1,
           "MCX.NS": 0.1,
           "BHARATFORG.NS": 0.1,
@@ -6045,8 +6045,8 @@
           "BLSE.NS",
           "KTKBANK.NS",
           "BHEL.NS",
-          "SONACOMS.NS",
-          "AUROPHARMA.NS"
+          "AUROPHARMA.NS",
+          "SONACOMS.NS"
         ],
         "weights": {
           "ANANDRATHI.NS": 0.1,
@@ -6057,8 +6057,8 @@
           "BLSE.NS": 0.1,
           "KTKBANK.NS": 0.1,
           "BHEL.NS": 0.1,
-          "SONACOMS.NS": 0.1,
-          "AUROPHARMA.NS": 0.1
+          "AUROPHARMA.NS": 0.1,
+          "SONACOMS.NS": 0.1
         },
         "equity_ratio": 1.0
       },
@@ -6999,7 +6999,7 @@
     ],
     "nifty_trend": "bullish",
     "vix": 13.392499923706055,
-    "breadth": 48.3
+    "breadth": 49.1
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
@@ -7062,7 +7062,7 @@
             {
               "label": "All rated stocks",
               "scan_dates": 22,
-              "stocks_per_date": 508.1,
+              "stocks_per_date": 508.2,
               "mean_return": -0.0001,
               "nifty": 0.0042,
               "positive_share": 0.47,
@@ -7124,7 +7124,7 @@
             {
               "label": "All rated stocks",
               "scan_dates": 6,
-              "stocks_per_date": 519.8,
+              "stocks_per_date": 520.0,
               "mean_return": -0.0009,
               "nifty": 0.0271,
               "positive_share": 0.47,
