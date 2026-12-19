@@ -16,6 +16,13 @@ on:
     - cron: "37 3 * * 6"
   workflow_dispatch:
     inputs:
+      job:
+        description: Which job to run manually
+        type: choice
+        options:
+          - scan
+          - weekend_update
+        default: scan
       send_notifications:
         description: Send the optional Telegram broadcast after publishing
         type: boolean
@@ -34,8 +41,8 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Only run the full scan on weekdays (Mon-Fri UTC)
-    if: github.event_name == 'workflow_dispatch' || (github.event.schedule != '37 3 * * 6')
+    # Only run the full scan on weekdays (Mon-Fri UTC) or when manually selected
+    if: (github.event_name == 'workflow_dispatch' && (inputs.job == 'scan' || inputs.job == '')) || (github.event_name == 'schedule' && github.event.schedule != '37 3 * * 6')
 
     steps:
       - name: Checkout repository
@@ -115,8 +122,8 @@ jobs:
   weekend_update:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    # Run on Saturday cron only; manual dispatch runs the daily scan.
-    if: github.event.schedule == '37 3 * * 6'
+    # Run on Saturday cron or when manually selected via workflow_dispatch
+    if: (github.event_name == 'workflow_dispatch' && inputs.job == 'weekend_update') || github.event.schedule == '37 3 * * 6'
 
     steps:
       - name: Checkout repository
