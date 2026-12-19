@@ -4,7 +4,8 @@ import { debtEquityRatio, getBadgeClass } from '../../utils/formatters'
 import { explainRating } from '../../utils/explain'
 import type { DashboardData } from '../../types'
 import { HoldingsCard } from './HoldingsCard'
-import { scoreBar, SegmentedControl, GlassCard, GlassCardHeader, GlassCardContent } from '../common/shared'
+import { scoreBar } from '../common/sharedHelpers'
+import { SegmentedControl, GlassCard, GlassCardHeader, GlassCardContent } from '../common/shared'
 
 const SIGNAL_TOTAL = 9
 

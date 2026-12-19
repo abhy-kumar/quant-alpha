@@ -3,7 +3,8 @@ import { horizonHistory, horizonConviction, horizonScoreNullable, HORIZON_WEIGHT
 import { explainRating } from '../../utils/explain'
 import { useState, useRef, useEffect, useMemo, useId, memo } from 'react'
 import type { DashboardData, ChartCandle, ScoreHistoryItem } from '../../types'
-import { num, colorCode, scoreColor, scoreBar, SegmentedControl, InfoTooltip, GlassCard, GlassCardHeader, GlassCardContent } from '../common/shared'
+import { num, colorCode, scoreColor, scoreBar } from '../common/sharedHelpers'
+import { SegmentedControl, InfoTooltip, GlassCard, GlassCardHeader, GlassCardContent } from '../common/shared'
 import {
   ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Cell, ReferenceLine
 } from 'recharts'
@@ -150,7 +151,11 @@ function StockSearch({ data, selectedTicker, onSelect }: { data: DashboardData[]
   )
 }
 
-const ChartTooltip = ({ active, payload, label }: any) => {
+const ChartTooltip = ({ active, payload, label }: {
+  active?: boolean
+  payload?: Array<{ name?: string; value?: number | string; color?: string }>
+  label?: string | number
+}) => {
   if (!active || !payload?.length) return null
   return (
     <div className="tooltip-content" style={{
@@ -158,7 +163,7 @@ const ChartTooltip = ({ active, payload, label }: any) => {
       fontSize: 12, minWidth: 120,
     }}>
       <p style={{ color: 'var(--text-3)', marginBottom: 4, fontWeight: 500 }}>{label}</p>
-      {payload.map((p: any) => (
+      {payload.map((p) => (
         <div key={p.name} style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}>
           <span style={{ color: p.color || 'var(--text-2)' }}>{p.name}</span>
           <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, color: 'var(--text)' }}>
@@ -217,8 +222,8 @@ function ChartingTabInner({
   const [isFactsheetOpen, setIsFactsheetOpen] = useState(false)
 
   const tvChartData = useMemo(() => {
-    return chartData.map((d: any) => ({
-      time: d.time || d.date,
+    return chartData.map((d) => ({
+      time: String(d.time ?? d.date),
       open: typeof d.open === 'number' ? d.open : null,
       high: typeof d.high === 'number' ? d.high : null,
       low: typeof d.low === 'number' ? d.low : null,

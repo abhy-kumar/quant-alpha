@@ -97,7 +97,7 @@ export function SeoHead({ activeTab, selectedTicker, selectedAsset }: SeoHeadPro
       document.head.appendChild(scriptTag)
     }
 
-    const schemas: any[] = [
+    const schemas: Record<string, unknown>[] = [
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',

@@ -4,8 +4,8 @@ import { explainRating } from '../../utils/explain'
 import { ModalShell } from '../common/ModalShell'
 import React, { useState, useMemo, useDeferredValue, useEffect, memo } from 'react'
 import type { DashboardData, ScoreHistoryItem } from '../../types'
-import { num, colorCode, scoreColor, getSignalLabel, getBadgeClass, SortHeader, MiniSparkline, InfoTooltip } from '../common/shared'
-import { SegmentedControl } from '../common/shared'
+import { num, colorCode, scoreColor, getSignalLabel, getBadgeClass } from '../common/sharedHelpers'
+import { SortHeader, MiniSparkline, InfoTooltip, SegmentedControl } from '../common/shared'
 import { Info, Funnel, X, Star, Scales, DownloadSimple, CaretLeft, CaretRight, CaretDoubleLeft, CaretDoubleRight } from '@phosphor-icons/react'
 import { ComparisonModal } from './ComparisonModal'
 import { InvestmentThesisModal } from '../common/InvestmentThesisModal'
@@ -43,8 +43,8 @@ interface RowProps {
   isWatched: boolean
   isLoggedIn: boolean
   horizonMode: Horizon
-  scoreCol: string
-  convCol: string
+  scoreCol: ReturnType<typeof scoreField>
+  convCol: ReturnType<typeof convictionField>
   scoreHistory: Record<string, ScoreHistoryItem[]>
   onToggleExpand: (ticker: string) => void
   onSelect: (ticker: string) => void
@@ -104,7 +104,7 @@ const ScreenerRow = memo(function ScreenerRow({
         <td className={`py-2 px-2 text-right font-medium font-mono ${colorCode(row['1d_Chg_%'])}`}>
           {row['1d_Chg_%'] != null ? `${row['1d_Chg_%'] > 0 ? '+' : ''}${row['1d_Chg_%'].toFixed(2)}%` : '-'}
         </td>
-        {isLoggedIn && <td className={`py-2 px-2 text-right font-medium font-mono ${scoreColor((row as any)[scoreCol])}`}>{num((row as any)[scoreCol])}</td>}
+        {isLoggedIn && <td className={`py-2 px-2 text-right font-medium font-mono ${scoreColor(row[scoreCol])}`}>{num(row[scoreCol])}</td>}
         <td className="py-2 px-2 text-center">
           <MiniSparkline values={horizonHistory(scoreHistory[row.Ticker] || [], row.Ranking_Version, horizonMode).slice(-10).map(s => s.composite)} ticker={row.Ticker} />
         </td>
@@ -120,8 +120,8 @@ const ScreenerRow = memo(function ScreenerRow({
         <td className="py-2 px-2 text-right font-mono hidden xl:table-cell" style={{ color: 'var(--text-2)' }}>{num(row['P/E'])}</td>
         {isLoggedIn && (
         <td className="py-2 px-2 font-medium whitespace-nowrap">
-          <span className={`badge ${getBadgeClass((row as any)[convCol])}`}>
-            {(row as any)[convCol] || '-'}
+          <span className={`badge ${getBadgeClass(row[convCol])}`}>
+            {row[convCol] || '-'}
           </span>
         </td>
         )}
@@ -916,8 +916,8 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
                     {row.Ticker.replace('.NS', '')}
                   </button>
                   {isLoggedIn && (
-                  <span className={`badge ${getBadgeClass((row as any)[convCol])}`}>
-                    {(row as any)[convCol] || '-'}
+                  <span className={`badge ${getBadgeClass(row[convCol])}`}>
+                    {row[convCol] || '-'}
                   </span>
                   )}
                 </div>

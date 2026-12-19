@@ -14,6 +14,7 @@ import type {
   IChartApi,
   IPriceLine,
   ISeriesApi,
+  LogicalRange,
   Time,
   CandlestickData,
   HistogramData,
@@ -312,7 +313,7 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({
     }
 
     // Safe Time Scale Synchronizers
-    const handleMainTimeChange = (range: any) => {
+    const handleMainTimeChange = (range: LogicalRange | null) => {
       if (!isSubscribed || !range) return
       try {
         if (rsiChartRef.current) rsiChartRef.current.timeScale().setVisibleLogicalRange(range)

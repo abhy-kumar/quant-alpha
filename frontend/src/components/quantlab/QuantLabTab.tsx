@@ -302,14 +302,19 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect, marketData }: Props) 
   }, [activeBacktest])
 
   // Custom tooltip that also shows holdings for the hovered date
-  const renderBacktestTooltip = ({ active, payload, label }: any) => {
-    if (!active || !payload?.length) return null
-    const holding = holdings.find(h => label >= h.from && label < h.to)
+  const renderBacktestTooltip = ({ active, payload, label }: {
+    active?: boolean
+    payload?: readonly { dataKey?: string | number | ((obj: unknown) => unknown); name?: string | number; value?: number | string | readonly (number | string)[]; color?: string }[]
+    label?: string | number
+  }) => {
+    if (!active || !payload?.length || label == null) return null
+    const dateLabel = String(label)
+    const holding = holdings.find(h => dateLabel >= h.from && dateLabel < h.to)
     return (
       <div style={{ ...getRechartsTooltipStyle(isDark), minWidth: 180 }}>
-        <p className="text-[12px] font-medium mb-1" style={{ color: 'var(--text-3)' }}>{label}</p>
-        {payload.map((p: any) => (
-          <p key={p.dataKey} className="text-xs" style={{ color: p.color }}>
+        <p className="text-[12px] font-medium mb-1" style={{ color: 'var(--text-3)' }}>{dateLabel}</p>
+        {payload.map((p, idx) => (
+          <p key={typeof p.dataKey === 'string' || typeof p.dataKey === 'number' ? p.dataKey : String(p.name ?? idx)} className="text-xs" style={{ color: p.color }}>
             {p.name}: <strong>{typeof p.value === 'number' ? p.value.toFixed(2) : p.value}</strong>
           </p>
         ))}
@@ -367,7 +372,7 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect, marketData }: Props) 
         </div>
         <SegmentedControl
           value={activeLabView}
-          onChange={(v: any) => setActiveLabView(v)}
+          onChange={(v) => setActiveLabView(v as 'standard' | 'sandbox')}
           options={[
             { key: 'standard', label: 'Models & factors' },
             { key: 'sandbox', label: 'Strategy builder' },
@@ -612,8 +617,8 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect, marketData }: Props) 
                         <tr key={row.label} style={{ borderBottom: '1px solid var(--border)' }}>
                           <td className="py-2.5 pr-5 font-medium" style={{ color: row.accent }}>{row.label}</td>
                           {/* 1Y */}
-                          {['cagr', 'sharpe', 'max_drawdown'].map((metric) => {
-                            const val = row.s1y ? (row.s1y as any)[metric] : null
+                          {(['cagr', 'sharpe', 'max_drawdown'] as const).map((metric) => {
+                            const val = row.s1y ? row.s1y[metric] : null
                             const isCAGR = metric === 'cagr'
                             const isMDD  = metric === 'max_drawdown'
                             const color  = val == null ? 'var(--text-3)' : isCAGR ? (val >= 0 ? 'var(--green)' : 'var(--red)') : isMDD ? 'var(--red)' : val >= 1 ? 'var(--green)' : 'var(--text)'
@@ -624,8 +629,8 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect, marketData }: Props) 
                             )
                           })}
                           {/* 6M */}
-                          {['cagr', 'sharpe', 'max_drawdown'].map((metric) => {
-                            const val = row.s6m ? (row.s6m as any)[metric] : null
+                          {(['cagr', 'sharpe', 'max_drawdown'] as const).map((metric) => {
+                            const val = row.s6m ? row.s6m[metric] : null
                             const isCAGR = metric === 'cagr'
                             const isMDD  = metric === 'max_drawdown'
                             const color  = val == null ? 'var(--text-3)' : isCAGR ? (val >= 0 ? 'var(--green)' : 'var(--red)') : isMDD ? 'var(--red)' : val >= 1 ? 'var(--green)' : 'var(--text)'
@@ -770,7 +775,7 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect, marketData }: Props) 
                         return <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
                       })}
                     </Pie>
-                    <Tooltip contentStyle={getRechartsTooltipStyle(isDark)} formatter={(value: any) => `${Number(value).toFixed(1)}%`} />
+                    <Tooltip contentStyle={getRechartsTooltipStyle(isDark)} formatter={(value) => `${Number(value).toFixed(1)}%`} />
                   </PieChart>
                 </ResponsiveContainer>
               </GlassCardContent>
