@@ -118,11 +118,14 @@ def test_health_is_ok_for_a_complete_scan_and_names_each_problem():
 
 def test_inputs_that_do_not_apply_to_banks_are_measured_on_other_stocks():
     rows = [stock(i) for i in range(50)]
-    rows += [stock(100 + i, Sector='Financial Services', Ranking_Inputs={**stock(i)['Ranking_Inputs'], 'fcf_yield': None, 'roce': None})
-             for i in range(50)]
+    for i, sec in enumerate(('Financial Services', 'Banks', 'Finance', 'Financial Technology (Fintech)', 'Insurance')):
+        rows += [stock(100 + i * 10 + j, Sector=sec, Ranking_Inputs={**stock(j)['Ranking_Inputs'], 'fcf_yield': None, 'roce': None, 'leverage': None})
+                 for j in range(10)]
     report = data_health.build(rows, {'readings': 5, 'missing': []})
     by_id = {item['id']: item for item in report['inputs']}
     assert by_id['fcf_yield']['coverage'] == 100 and by_id['fcf_yield']['of'] == 50
+    assert by_id['roce']['coverage'] == 100 and by_id['roce']['of'] == 50
+    assert by_id['leverage']['coverage'] == 100 and by_id['leverage']['of'] == 50
     assert report['status'] == 'ok'
 
 
@@ -162,3 +165,15 @@ def test_correlation_matrix_includes_full_tickers():
     corr = compute_correlation_matrix(prices)
     assert corr['labels'] == ['ACE', 'TCS']
     assert corr['tickers'] == ['ACE.NS', 'TCS.NS']
+
+
+def test_live_build_falls_back_to_latest_single_version_without_mixing(tmp_path):
+    database, dates = market(tmp_path)
+    publish(database, dates[0], {'UP.NS': ('Strong Buy', 8), 'FLAT.NS': ('Buy', 6)})
+    publish(database, dates[1], {'UP.NS': ('Buy', 7), 'FLAT.NS': ('Hold', 5)})
+    result = paper.build(database)
+    assert result['portfolio'] is not None
+    assert result['portfolio']['version'] == 'v-test'
+    assert result['rating_changes']['date'] == dates[1]
+    # Explicit version requests never fall back to another model version.
+    assert paper.build(database, version='ranking-missing') == {'portfolio': None, 'rating_changes': None}

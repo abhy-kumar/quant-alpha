@@ -336,6 +336,15 @@ def _archive_scan(result_df: pd.DataFrame, scan_time: datetime) -> None:
                     elif pd.api.types.is_integer_dtype(sql_df[col]):
                         dtype = "INTEGER"
                     cursor.execute(f'ALTER TABLE historical_scans ADD COLUMN "{col}" {dtype}')
+            # Keep one row per (Ticker, calendar day), letting later intraday scans replace stale ones.
+            scan_day = scan_time.strftime("%Y-%m-%d")
+            tickers = [str(t) for t in sql_df["Ticker"].dropna().unique()]
+            if tickers:
+                placeholders = ",".join("?" for _ in tickers)
+                cursor.execute(
+                    f'DELETE FROM historical_scans WHERE substr(Scan_Date, 1, 10) = ? AND Ticker IN ({placeholders})',
+                    [scan_day, *tickers],
+                )
         else:
             sql_df.head(0).to_sql('historical_scans', conn, index=False)
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_scan_date ON historical_scans(Scan_Date)")
@@ -471,6 +480,7 @@ def run_scanner(progress_callback=None, use_stored_prices=False) -> pd.DataFrame
 
         first_scan_date = _get_first_scan_date()
 
+        from engine.ranking import MODEL_VERSION
         output_data = {
             "status": "ok",
             "last_updated": scan_time.strftime("%Y-%m-%d %I:%M %p IST"),
@@ -486,12 +496,12 @@ def run_scanner(progress_callback=None, use_stored_prices=False) -> pd.DataFrame
             "fii_net": fii_dii.get("fii_net"),
             "dii_net": fii_dii.get("dii_net"),
             "pcr": pcr_data.get("pcr"),
-            "scan_version": "ranking-v3.0",
+            "scan_version": MODEL_VERSION,
             "factors": ["quality", "value", "momentum", "trend", "stability"],
             "sector_summary": sector_summary,
             "outcome_accuracy": {},
             "legacy_outcome_accuracy": outcome_accuracy,
-            "validation_status": "Forward validation pending for ranking-v3.0",
+            "validation_status": f"Forward validation pending for {MODEL_VERSION}",
             "data": result_df.to_dict(orient="records")
         }
 

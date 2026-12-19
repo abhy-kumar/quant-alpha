@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+from engine.ranking import is_financial_sector
 from engine.ranking_validation import panel_from_prices,build_features,block_interval
 parser=argparse.ArgumentParser(description='Exploratory evaluation of recovered Git snapshots')
 parser.add_argument('--snapshots',required=True)
@@ -30,7 +31,7 @@ for available,group in snapshots.groupby('Available_At'):
     sample['target']=target.reindex(sample.index)
     sample['quality']=5.
     for sector,sector_rows in sample.groupby('Sector'):
-        peers=sector_rows if len(sector_rows)>=8 else sample[sample.Sector.eq('Financial Services')==bool(sector=='Financial Services')]
+        peers=sector_rows if len(sector_rows)>=8 else sample[sample.Sector.map(is_financial_sector)==is_financial_sector(sector)]
         for field,weight in [('ROE_%',.6),('ROCE_%',.4)]:
             values=pd.to_numeric(peers[field],errors='coerce').dropna()
             if len(values)<8:continue

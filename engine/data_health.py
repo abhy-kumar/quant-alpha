@@ -8,6 +8,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from engine.ranking import is_financial_sector
+
 RANKING_INPUTS = {
     'roe': 'Return on equity', 'roa': 'Return on assets', 'roce': 'Return on capital', 'margin': 'Profit margin',
     'cash_quality': 'Cash quality', 'leverage': 'Leverage', 'earnings_yield': 'Earnings yield',
@@ -55,7 +57,8 @@ def build(rows: list[dict], regime: dict | None = None, requested: int | None = 
     stocks = frame[frame.get('Sector') != 'ETF'] if len(frame) else frame
     total = len(stocks)
     issues = []
-    financial = stocks.get('Sector', pd.Series(dtype=object)) == 'Financial Services' if total else pd.Series(dtype=bool)
+    financial = (stocks['Sector'].map(is_financial_sector).astype(bool)
+                 if total and 'Sector' in stocks else pd.Series(False, index=stocks.index, dtype=bool))
     inputs = pd.DataFrame(list(stocks['Ranking_Inputs'].map(lambda value: value or {})), index=stocks.index) if total and 'Ranking_Inputs' in stocks else pd.DataFrame()
     earlier = {item['id']: item['coverage'] for item in (previous or {}).get('inputs', [])}
     coverage = []

@@ -5,13 +5,12 @@ import type { ChartCandle } from '../types'
 export function useChartData(selectedTicker: string) {
   const [chartPeriod, setChartPeriod] = useState('1y')
   const [chartInterval, setChartInterval] = useState('1d')
-  const [chartData, setChartData] = useState<ChartCandle[]>([])
-  const [chartLoading, setChartLoading] = useState(false)
+  const [fetched, setFetched] = useState<{ key: string; data: ChartCandle[] }>({ key: '', data: [] })
+  const requestKey = selectedTicker ? `${selectedTicker}|${chartPeriod}|${chartInterval}` : ''
 
   useEffect(() => {
-    if (!selectedTicker) return
+    if (!selectedTicker || !requestKey) return
     let isCancelled = false
-    setChartLoading(true)
 
     axios
       .get(
@@ -21,20 +20,20 @@ export function useChartData(selectedTicker: string) {
       )
       .then(res => {
         if (!isCancelled) {
-          setChartData(res.data.status === 'ok' ? res.data.data : [])
+          setFetched({ key: requestKey, data: res.data.status === 'ok' ? res.data.data : [] })
         }
       })
       .catch(() => {
-        if (!isCancelled) setChartData([])
-      })
-      .finally(() => {
-        if (!isCancelled) setChartLoading(false)
+        if (!isCancelled) setFetched({ key: requestKey, data: [] })
       })
 
     return () => {
       isCancelled = true
     }
-  }, [selectedTicker, chartPeriod, chartInterval])
+  }, [selectedTicker, chartPeriod, chartInterval, requestKey])
+
+  const chartLoading = Boolean(requestKey) && fetched.key !== requestKey
+  const chartData = requestKey && fetched.key === requestKey ? fetched.data : []
 
   return {
     chartPeriod,

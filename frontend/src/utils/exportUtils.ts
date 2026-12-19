@@ -22,10 +22,10 @@ export function downloadFile(filename: string, content: string, mimeType: string
 /**
  * Converts an array of flat JavaScript objects to CSV string.
  */
-export function exportToCSV<T extends Record<string, any>>(filename: string, data: T[], columns?: { key: keyof T; label: string }[]) {
+export function exportToCSV<T extends object>(filename: string, data: T[], columns?: { key: keyof T; label: string }[]) {
   if (!data || data.length === 0) return
 
-  const cols = columns || Object.keys(data[0]).map(k => ({ key: k, label: k }))
+  const cols = columns || (Object.keys(data[0]) as (keyof T)[]).map(k => ({ key: k, label: String(k) }))
   const headerRow = cols.map(c => `"${String(c.label).replace(/"/g, '""')}"`).join(',')
 
   const bodyRows = data.map(row => {

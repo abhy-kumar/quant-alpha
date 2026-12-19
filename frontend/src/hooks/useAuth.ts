@@ -45,8 +45,8 @@ export function useAuth() {
       } else {
         setLoginError(res.data?.error || 'Invalid credentials')
       }
-    } catch (err: any) {
-      const errorMsg = err.response?.data?.error || 'Invalid credentials'
+    } catch (err: unknown) {
+      const errorMsg = (axios.isAxiosError(err) ? err.response?.data?.error : undefined) || 'Invalid credentials'
       setLoginError(errorMsg)
     } finally {
       setLoginLoading(false)

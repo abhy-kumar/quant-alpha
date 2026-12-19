@@ -28,7 +28,7 @@ export const scoreBar = (label: string, value: number, min: number = 0, max: num
   )
 }
 
-export const getSignalLabel = (v: any) => {
+export const getSignalLabel = (v: unknown) => {
   if (v === 1) return <span className="text-[var(--green)] font-medium text-xs">Bullish</span>
   if (v === -1) return <span className="text-[var(--red)] font-medium text-xs">Bearish</span>
   return <span className="text-[var(--text-3)] text-xs">Neutral</span>

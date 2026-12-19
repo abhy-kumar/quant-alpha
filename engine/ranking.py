@@ -8,13 +8,25 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-MODEL_VERSION = "ranking-v3.0"
+MODEL_VERSION = "ranking-v3.1"
+FINANCIAL_SECTORS = frozenset({
+    "Financial Services",
+    "Banks",
+    "Finance",
+    "Financial Technology (Fintech)",
+    "Insurance",
+})
 WEIGHTS = {
     "short": dict(quality=.15, value=.10, momentum=.35, trend=.25, stability=.15),
     "long": dict(quality=.35, value=.30, momentum=.15, trend=.05, stability=.15),
     "balanced": dict(quality=.25, value=.20, momentum=.25, trend=.15, stability=.15),
 }
 MIN_PEERS = 8
+
+
+def is_financial_sector(sector) -> bool:
+    """Return True for banks, NBFCs, insurers, and financial-lending sectors."""
+    return isinstance(sector, str) and sector.strip() in FINANCIAL_SECTORS
 
 
 def number(value):
@@ -59,7 +71,7 @@ def midpoint_percentile(value, peers):
 
 def raw_factors(item):
     info = item['info']
-    financial = item.get('sector') == 'Financial Services'
+    financial = is_financial_sector(item.get('sector'))
     frame = item.get('df')
     close = (pd.to_numeric(frame['Close'], errors='coerce')
              if frame is not None and 'Close' in frame else pd.Series(dtype=float))

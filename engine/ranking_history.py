@@ -15,6 +15,22 @@ def clean(value):
     return value
 
 
+def resolve_model_version(database, preferred=None):
+    """Return preferred when explicitly set; otherwise MODEL_VERSION if recorded, else the latest single version."""
+    from pathlib import Path
+    import sqlite3
+    if preferred is not None:
+        return preferred
+    with sqlite3.connect(Path(database).resolve().as_uri() + '?mode=ro', uri=True) as conn:
+        exists = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ranking_history'").fetchone()
+        if not exists:
+            return MODEL_VERSION
+        if conn.execute('SELECT 1 FROM ranking_history WHERE Model_Version=? LIMIT 1', (MODEL_VERSION,)).fetchone():
+            return MODEL_VERSION
+        row = conn.execute('SELECT Model_Version FROM ranking_history ORDER BY Scan_Date DESC LIMIT 1').fetchone()
+        return row[0] if row else MODEL_VERSION
+
+
 def store_ranking_history(rows, scan_date):
     from data_pipeline.data_pipeline import _get_conn
     with _get_conn() as conn:

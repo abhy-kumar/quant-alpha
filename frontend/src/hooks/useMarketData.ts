@@ -125,7 +125,7 @@ export function useMarketData(selectedTicker: string, setSelectedTicker: (t: str
             deduped.push({ ...item, Ticker: t })
           }
         }
-        const d = deduped.sort((a: any, b: any) => a.Ticker.localeCompare(b.Ticker))
+        const d = deduped.sort((a, b) => a.Ticker.localeCompare(b.Ticker))
         dataRef.current = d
         setData(d)
         setLoadError(null)
@@ -157,9 +157,9 @@ export function useMarketData(selectedTicker: string, setSelectedTicker: (t: str
         setLoading(false)
         return true
       }
-    } catch (e: any) {
-      if (e.response?.status === 401) window.dispatchEvent(new Event('qa-session-expired'))
-      if (!axios.isCancel(e)) setLoadError(e.message || String(e))
+    } catch (e: unknown) {
+      if (axios.isAxiosError(e) && e.response?.status === 401) window.dispatchEvent(new Event('qa-session-expired'))
+      if (!axios.isCancel(e)) setLoadError(e instanceof Error ? e.message : String(e))
     } finally { dataBusyRef.current = false }
     setLoading(false)
     return false
@@ -176,8 +176,9 @@ export function useMarketData(selectedTicker: string, setSelectedTicker: (t: str
       // While closed, check again as soon as the session opens rather than up to five minutes late.
       if (!stopped) liveTimer = setTimeout(poll, closedRef.current ? Math.min(5 * 60_000, msUntilOpen() ?? Infinity) : 30_000)
     }
-    if (!isLoggedIn) setScoreHistory({})
-    fetchData().then(() => { if (!stopped) poll() })
+    const initTimer = setTimeout(() => {
+      if (!stopped) fetchData().then(() => { if (!stopped) poll() })
+    }, 0)
     // Retry remains active even when the initial request fails.
     const dataTimer = setInterval(fetchData, 15 * 60_000)
     const handleActiveState = () => { if (document.visibilityState === 'visible') { fetchData(); fetchLive() } }
@@ -186,6 +187,7 @@ export function useMarketData(selectedTicker: string, setSelectedTicker: (t: str
     return () => {
       stopped = true
       controllerRef.current.abort()
+      clearTimeout(initTimer)
       clearTimeout(liveTimer)
       clearTimeout(flashTimerRef.current)
       clearInterval(dataTimer)
@@ -209,7 +211,7 @@ export function useMarketData(selectedTicker: string, setSelectedTicker: (t: str
     fiiNet,
     diiNet,
     pcr,
-    scoreHistory,
+    scoreHistory: isLoggedIn ? scoreHistory : {},
     flashTickers,
     fetchData,
   }

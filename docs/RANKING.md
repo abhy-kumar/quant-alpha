@@ -1,6 +1,6 @@
 # Ranking model
 
-Version: `ranking-v3.0`. Introduced October 2026.
+Version: `ranking-v3.1`. Updated December 2026 (prior version: `ranking-v3.0`, introduced October 2026).
 
 The objective is reliable relative stock selection at distinct holding horizons.
 The model is an explicit starting specification, not a claim of optimal weights
@@ -23,9 +23,11 @@ score. News sentiment, the legacy earnings surprise proxy, Piotroski proxies,
 universal P/E cutoffs and repeated multiplicative debt penalties are excluded.
 Market regime is context, not an unvalidated switch of the scoring weights.
 
-Quality uses ROE, ROCE, ROA, cash accrual quality and leverage. Financial firms use
+Quality uses ROE, ROCE, ROA, cash accrual quality and leverage. Financial firms
+(sectors `Financial Services`, `Banks`, `Finance`, `Financial Technology (Fintech)`,
+and `Insurance`, shared via `engine.ranking.is_financial_sector`) use
 ROE, ROA and profit margin instead: industrial leverage and operating cash-flow
-rules are inappropriate substitutes for bank balance-sheet analysis. Value uses
+rules are inappropriate substitutes for bank and lender balance-sheet analysis. Value uses
 earnings yield, book yield and free-cash-flow yield; financial firms use the first
 two. Earnings yield comes from earnings per share and the latest price, not a
 month-old P/E. Negative earnings retain their sign.
@@ -216,7 +218,7 @@ historical research tools, not proof of this ranking's performance.
 Evaluate matured outcomes without mixing model versions:
 
 ```powershell
-& .venv/Scripts/python.exe -m engine.ranking_forward_validation --version ranking-v3.0 --output data/ranking-forward-validation.json
+& .venv/Scripts/python.exe -m engine.ranking_forward_validation --version ranking-v3.1 --output data/ranking-forward-validation.json
 ```
 
 This uses the saved recording date and enters at the following session's close,
@@ -229,3 +231,8 @@ weights, eligibility or labels require a new model version.
 Future promotion should require superiority to the fixed baseline after costs,
 reasonable drawdown, stability across market regimes and coverage groups, and
 an untouched test period. The model must remain frozen during each such test.
+
+## Version history
+
+- `ranking-v3.1` (December 2026): Unified financial-sector classification across ranking, data health, data fetching, and snapshot evaluation via `is_financial_sector` (`Financial Services`, `Banks`, `Finance`, `Financial Technology (Fintech)`, `Insurance`). Previously only exact `Financial Services` was treated as financial, which misclassified bank, finance, and fintech-lending listings under industrial leverage and cash-flow rules. Existing `ranking-v3.0` snapshots in `ranking_history` remain immutable and untouched.
+- `ranking-v3.0` (October 2026): Initial five-pillar coverage-aware cross-sectional ranking specification.

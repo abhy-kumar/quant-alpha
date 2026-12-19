@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from utils import log, _safe_float, CacheManager
+from engine.ranking import is_financial_sector
 from config import (
     PERIOD, INTERVAL, MIN_ROWS,
     CACHE_TTL_FUNDAMENTALS, CACHE_TTL_ATH, CACHE_TTL_SECTOR, CACHE_TTL_NEWS
@@ -430,7 +431,7 @@ def fetch_fundamentals(ticker: str) -> dict:
                 _fetch_yfinance_statements(t, info)
             if fetched_new:
                 _fill_share_count(t, info)
-                if info.get('sector') != 'Financial Services':
+                if not is_financial_sector(info.get('sector')):
                     _fill_free_cash_flow(t, info)
         except (ValueError, KeyError, requests.RequestException) as e:
             log.debug(f"yfinance info fetch failed for {ticker}: {e}")
@@ -441,7 +442,7 @@ def fetch_fundamentals(ticker: str) -> dict:
     needs_fundamentals = (
         pd.isna(_safe_float(info.get('trailingPE'))) or
         pd.isna(_safe_float(info.get('returnOnEquity'))) or
-        (info.get('sector') != 'Financial Services' and pd.isna(_safe_float(info.get('roce'))))
+        (not is_financial_sector(info.get('sector')) and pd.isna(_safe_float(info.get('roce'))))
     )
 
     now_ts = time.time()

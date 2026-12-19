@@ -157,7 +157,10 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect, marketData }: Props) 
       .finally(() => { if (!silent) setRunsLoading(false) })
   }, [])
 
-  useEffect(() => { loadRunIndex() }, [loadRunIndex])
+  useEffect(() => {
+    const id = setTimeout(() => { loadRunIndex() }, 0)
+    return () => clearTimeout(id)
+  }, [loadRunIndex])
 
   // Load full data for a selected run
   const loadRunData = useCallback((slug: string) => {

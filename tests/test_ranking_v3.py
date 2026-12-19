@@ -4,7 +4,7 @@ import sqlite3
 import numpy as np
 import pandas as pd
 import pytest
-from engine.ranking import apply_ranking, raw_factors, midpoint_percentile, WEIGHTS
+from engine.ranking import apply_ranking, raw_factors, midpoint_percentile, WEIGHTS, MODEL_VERSION, is_financial_sector
 from engine.ranking_history import store_ranking_history
 from data_pipeline.data_fetcher import _fetch_yoy_financials
 
@@ -46,6 +46,21 @@ def test_financials_not_destroyed_by_industrial_debt_rule():
     after=apply_ranking(rows)
     assert [x['composite_score_long'] for x in before]==[x['composite_score_long'] for x in after]
     assert all(x['quality_penalty']==1 for x in after)
+
+
+@pytest.mark.parametrize('sector',['Financial Services','Banks','Finance','Financial Technology (Fintech)','Insurance'])
+def test_non_generic_financial_sectors_use_financial_rules_and_peer_pool(sector):
+    assert is_financial_sector(sector)
+    assert not is_financial_sector('Technology') and not is_financial_sector(None)
+    rows=cohort(n=12,financial=True)
+    rows[0]['sector']=sector
+    rows[0]['info']['debtToEquity']=5000
+    rows[0]['info']['roce']=None
+    rows[0]['info']['freeCashflow']=None
+    ranked=apply_ranking(rows)
+    assert ranked[0]['ranking_version']==MODEL_VERSION
+    assert ranked[0]['ranking_coverage']['quality']==1.0
+    assert ranked[0]['ranking_coverage']['value']==1.0
 
 
 def test_price_history_windows_and_missing_quotes():
@@ -129,9 +144,12 @@ def test_empty_database_archives_nested_ranking_metadata(tmp_path,monkeypatch):
     from datetime import datetime,timezone
     from engine.scanner import _archive_scan
     monkeypatch.chdir(tmp_path)
-    _archive_scan(pd.DataFrame([{'Ticker':'A.NS','Composite_Score':7.,'Ranking_Factors':{'quality':8.}}]),datetime.now(timezone.utc))
+    _archive_scan(pd.DataFrame([{'Ticker':'A.NS','Composite_Score':7.,'Ranking_Factors':{'quality':8.}}]),datetime(2026,12,16,5,0,tzinfo=timezone.utc))
+    _archive_scan(pd.DataFrame([{'Ticker':'A.NS','Composite_Score':7.5,'Ranking_Factors':{'quality':8.5}}]),datetime(2026,12,16,15,0,tzinfo=timezone.utc))
+    _archive_scan(pd.DataFrame([{'Ticker':'A.NS','Composite_Score':8.,'Ranking_Factors':{'quality':9.}}]),datetime(2026,12,17,15,0,tzinfo=timezone.utc))
     with sqlite3.connect(tmp_path/'data/market_scans.db') as conn:
-        assert conn.execute('SELECT Ranking_Factors FROM historical_scans').fetchone()[0]=='{"quality": 8.0}'
+        rows=conn.execute('SELECT substr(Scan_Date,1,10), Composite_Score, Ranking_Factors FROM historical_scans ORDER BY Scan_Date').fetchall()
+    assert rows==[('2026-12-16',7.5,'{"quality": 8.5}'),('2026-12-17',8.0,'{"quality": 9.0}')]
 
 
 def test_each_horizon_percentile_uses_its_own_eligible_cohort():
@@ -157,7 +175,7 @@ def test_model_history_never_overwrites_the_original_signal(tmp_path,monkeypatch
     from data_pipeline import data_pipeline as pipeline
     path=tmp_path/'history.db'
     monkeypatch.setattr(pipeline,'_get_conn',lambda:sqlite3.connect(path))
-    row={'Ticker':'A.NS','Ranking_Version':'ranking-v3.0','Composite_Score':6}
+    row={'Ticker':'A.NS','Ranking_Version':MODEL_VERSION,'Composite_Score':6}
     store_ranking_history([row],'2026-10-01')
     store_ranking_history([{**row,'Composite_Score':9}],'2026-10-01')
     with sqlite3.connect(path) as c:
@@ -187,7 +205,7 @@ def test_forward_validation_enters_after_recording_day_and_keeps_unmatured_pendi
     dates=pd.bdate_range('2025-01-01',periods=40)
     with sqlite3.connect(path) as conn:
         conn.execute('CREATE TABLE ranking_history (Model_Version TEXT, Scan_Date TEXT, Ticker TEXT, Recorded_At TEXT, Price_Date TEXT, Payload TEXT)')
-        conn.execute('INSERT INTO ranking_history VALUES (?,?,?,?,?,?)',('ranking-v3.0','2025-01-01','A.NS',recorded_at,'2025-01-01',json.dumps({'row':row})))
+        conn.execute('INSERT INTO ranking_history VALUES (?,?,?,?,?,?)',(MODEL_VERSION,'2025-01-01','A.NS',recorded_at,'2025-01-01',json.dumps({'row':row})))
         conn.execute('CREATE TABLE daily_ohlcv (Ticker TEXT, Date TEXT, Close REAL)')
         conn.executemany('INSERT INTO daily_ohlcv VALUES (?,?,?)',[(ticker,str(day.date()),100+i if ticker=='A.NS' else 100)
             for i,day in enumerate(dates) for ticker in ['A.NS','^NSEI']])

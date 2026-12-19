@@ -167,7 +167,11 @@ def forward_returns(panel, horizon):
 
 
 def daily_ic(score, target, valid):
-    return score.where(valid).corrwith(target, axis=1, method='spearman').dropna()
+    masked = score.where(valid)
+    varying = (masked.nunique(axis=1) > 1) & (target.where(valid).nunique(axis=1) > 1)
+    if not varying.any():
+        return pd.Series(dtype=float)
+    return masked.loc[varying].corrwith(target.loc[varying], axis=1, method='spearman').dropna()
 
 
 def newey_west_t(series, lags):
@@ -374,8 +378,8 @@ def fundamental_study(database='data/market_scans.db', version=None):
     that day, so this is free of look-ahead. It only becomes meaningful as
     snapshots accumulate; until then it reports how much history is still needed.
     """
-    from engine.ranking import MODEL_VERSION
-    version = version or MODEL_VERSION
+    from engine.ranking_history import resolve_model_version
+    version = resolve_model_version(database, version)
     with sqlite3.connect(Path(database).resolve().as_uri() + '?mode=ro', uri=True) as conn:
         tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if 'ranking_history' not in tables:

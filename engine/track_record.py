@@ -17,6 +17,7 @@ import pandas as pd
 
 from data_pipeline.price_repair import repair_long
 from engine.ranking import MODEL_VERSION
+from engine.ranking_history import resolve_model_version
 
 HORIZONS = (5, 21, 63)
 LABELS = ('Strong Buy', 'Buy', 'Hold', 'Caution', 'Avoid')
@@ -62,7 +63,8 @@ def _summarise(calls: pd.DataFrame, prices: pd.DataFrame) -> dict:
     return out
 
 
-def build(database='data/market_scans.db', version=MODEL_VERSION) -> dict:
+def build(database='data/market_scans.db', version=None) -> dict:
+    version = resolve_model_version(database, version)
     with sqlite3.connect(Path(database).resolve().as_uri() + '?mode=ro', uri=True) as conn:
         tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         quotes = repair_long(pd.read_sql_query('SELECT Ticker,Date,Open,Close FROM daily_ohlcv', conn))

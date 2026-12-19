@@ -60,7 +60,7 @@ def compute_sector_medians(raw_data: dict, sector_data: dict) -> dict:
 
 def compute_all_scores(rows_intermediate: list, rs_composites: list, nifty_df, sector_medians: dict, regime_score: int) -> list:
     """Compute diagnostics, then rank each equity with the versioned five-pillar model."""
-    from engine.ranking import apply_ranking, midpoint_percentile
+    from engine.ranking import apply_ranking, midpoint_percentile, MODEL_VERSION
     peers = [x['rs_composite'] for x in rows_intermediate if not x.get('is_etf')]
     for item in rows_intermediate:
         item['research'] = (_default_research() if item['is_etf'] else
@@ -74,7 +74,7 @@ def compute_all_scores(rows_intermediate: list, rs_composites: list, nifty_df, s
         # Legacy predictions cannot be calibrated for a newly defined feature set.
         item['ml_alpha_prob'] = np.nan
         item['ml_conviction'] = 'Not calibrated'
-        item['ml_method'] = 'Not calibrated for ranking-v3'
+        item['ml_method'] = f'Not calibrated for {MODEL_VERSION}'
     reference_date = (str(pd.Timestamp(nifty_df.index[-1]).date())
                       if nifty_df is not None and len(nifty_df) else None)
     return apply_ranking(rows_intermediate, reference_date=reference_date,

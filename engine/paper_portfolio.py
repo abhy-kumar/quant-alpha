@@ -22,6 +22,7 @@ import pandas as pd
 
 from data_pipeline.price_repair import repair_long
 from engine.ranking import MODEL_VERSION
+from engine.ranking_history import resolve_model_version
 
 BASKET_SIZE = 20
 SECTOR_CAP = 4
@@ -200,9 +201,13 @@ def rating_changes(snapshots: dict) -> dict | None:
             'upgrade_count': sum(c['steps'] > 0 for c in changes), 'downgrade_count': sum(c['steps'] < 0 for c in changes)}
 
 
-def build(database='data/market_scans.db', version=MODEL_VERSION) -> dict:
-    snapshots = load_snapshots(database, version)
+def build(database='data/market_scans.db', version=None) -> dict:
+    active_version = resolve_model_version(database, version)
+    snapshots = load_snapshots(database, active_version)
     if not snapshots:
         return {'portfolio': None, 'rating_changes': None}
-    result = {'portfolio': simulate(snapshots, _prices(database)), 'rating_changes': rating_changes(snapshots)}
+    portfolio = simulate(snapshots, _prices(database))
+    if portfolio is not None:
+        portfolio['version'] = active_version
+    result = {'portfolio': portfolio, 'rating_changes': rating_changes(snapshots)}
     return json.loads(json.dumps(result, default=float))   # plain Python numbers for publication
