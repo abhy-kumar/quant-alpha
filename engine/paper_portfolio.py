@@ -225,8 +225,26 @@ def build(database='data/market_scans.db', version=None) -> dict:
     snapshots = load_snapshots(database, active_version)
     if not snapshots:
         return {'portfolio': None, 'rating_changes': None}
-    portfolio = simulate(snapshots, _prices(database))
+    prices = _prices(database)
+    portfolio = simulate(snapshots, prices)
+    changes = rating_changes(snapshots)
+    # Before a newly bumped live version has a next-session close to trade on,
+    # keep displaying the latest prior single version (labeled explicitly) without mixing versions.
+    if version is None and portfolio is None:
+        with sqlite3.connect(Path(database).resolve().as_uri() + '?mode=ro', uri=True) as conn:
+            row = conn.execute(
+                'SELECT Model_Version FROM ranking_history WHERE Model_Version != ? ORDER BY Scan_Date DESC LIMIT 1',
+                (active_version,),
+            ).fetchone()
+        if row:
+            prior_version = row[0]
+            prior_snaps = load_snapshots(database, prior_version)
+            prior_portfolio = simulate(prior_snaps, prices)
+            if prior_portfolio is not None:
+                active_version = prior_version
+                portfolio = prior_portfolio
+                changes = rating_changes(prior_snaps)
     if portfolio is not None:
         portfolio['version'] = active_version
-    result = {'portfolio': portfolio, 'rating_changes': rating_changes(snapshots)}
+    result = {'portfolio': portfolio, 'rating_changes': changes}
     return json.loads(json.dumps(result, default=float))   # plain Python numbers for publication
