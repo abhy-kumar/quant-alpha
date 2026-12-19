@@ -1,6 +1,7 @@
 """Immutable daily model snapshots for genuine forward validation."""
 import json
 import math
+import zlib
 from datetime import datetime, timezone
 from engine.ranking import MODEL_VERSION, WEIGHTS
 
@@ -13,6 +14,26 @@ def clean(value):
     if isinstance(value, float) and not math.isfinite(value):
         return None
     return value
+
+
+def encode_payload(obj) -> bytes:
+    """Losslessly compress snapshot JSON with zlib so daily archives stay compact."""
+    raw = json.dumps(clean(obj), allow_nan=False, separators=(',', ':')).encode('utf-8')
+    return zlib.compress(raw, level=9)
+
+
+def decode_payload(payload) -> dict:
+    """Decode either a legacy plain-JSON string or a zlib-compressed snapshot BLOB."""
+    if isinstance(payload, memoryview):
+        payload = payload.tobytes()
+    if isinstance(payload, (bytes, bytearray)):
+        raw = bytes(payload)
+        try:
+            text = zlib.decompress(raw).decode('utf-8')
+        except zlib.error:
+            text = raw.decode('utf-8')
+        return json.loads(text)
+    return json.loads(payload)
 
 
 def resolve_model_version(database, preferred=None):
@@ -40,6 +61,6 @@ def store_ranking_history(rows, scan_date):
             PRIMARY KEY (Model_Version, Scan_Date, Ticker))''')
         stamp = datetime.now(timezone.utc).isoformat()
         records = [(MODEL_VERSION, scan_date, row['Ticker'], stamp, row.get('Ranking_Price_Date'),
-                    json.dumps(clean({'weights': WEIGHTS, 'row': row}), allow_nan=False))
+                    encode_payload({'weights': WEIGHTS, 'row': row}))
                    for row in rows if row.get('Ranking_Version') == MODEL_VERSION]
         conn.executemany('INSERT OR IGNORE INTO ranking_history VALUES (?,?,?,?,?,?)', records)

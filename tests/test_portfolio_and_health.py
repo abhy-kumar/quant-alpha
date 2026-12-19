@@ -177,3 +177,18 @@ def test_live_build_falls_back_to_latest_single_version_without_mixing(tmp_path)
     assert result['rating_changes']['date'] == dates[1]
     # Explicit version requests never fall back to another model version.
     assert paper.build(database, version='ranking-missing') == {'portfolio': None, 'rating_changes': None}
+
+
+def test_portfolio_includes_equal_weight_universe_benchmark_and_health_flags_outliers(tmp_path):
+    database, dates = market(tmp_path)
+    publish(database, dates[0], {'UP.NS': ('Strong Buy', 8), 'FLAT.NS': ('Buy', 6), 'NEW.NS': ('Hold', 5)})
+    result = paper.build(database, version='v-test')
+    portfolio = result['portfolio']
+    assert 'universe_return' in portfolio and 'universe_max_drawdown' in portfolio
+    assert portfolio['chart'][0]['universe'] == 100.0
+    assert portfolio['chart'][-1]['universe'] > portfolio['chart'][0]['universe']
+
+    rows = [stock(0, Ranking_Inputs={**stock(0)['Ranking_Inputs'], 'roe': 11.5, 'margin': 2.3})]
+    report = data_health.build(rows, {'readings': 5, 'missing': []})
+    assert report['status'] == 'ok'
+    assert {(o['ticker'], o['metric']) for o in report['outliers']} == {('S0.NS', 'roe'), ('S0.NS', 'margin')}

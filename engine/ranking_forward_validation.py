@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from engine.ranking import MODEL_VERSION
+from engine.ranking_history import decode_payload
 from data_pipeline.price_repair import repair_long
 from engine.ranking_validation import block_interval
 
@@ -27,7 +28,7 @@ def evaluate(database, version=MODEL_VERSION):
     for horizon, sessions, score_key, label_key in [('short',21,'Composite_Score_Tech','Tactical_Conviction'),('long',63,'Composite_Score_Long','Conviction_Long')]:
         samples=[]; pending=0; missing=0
         for record in snapshots.itertuples():
-            row=json.loads(record.Payload)['row']
+            row=decode_payload(record.Payload)['row']
             if not row.get('Ranking_Eligible',{}).get(horizon):continue
             published=pd.Timestamp(record.Recorded_At).tz_convert('Asia/Kolkata')
             day=published.tz_localize(None).normalize()

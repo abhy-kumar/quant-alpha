@@ -109,6 +109,20 @@ def build(rows: list[dict], regime: dict | None = None, requested: int | None = 
     if earlier_total and total < 0.8 * earlier_total:
         issues.append(f'Stocks scanned fell from {earlier_total} to {total}.')
 
+    outliers = []
+    if total and not inputs.empty and 'Ticker' in stocks:
+        limits = (('roe', 1.0), ('margin', 1.0), ('roce', 100.0), ('leverage', 1000.0))
+        tickers = stocks['Ticker']
+        for metric, cap in limits:
+            if metric not in inputs:
+                continue
+            vals = pd.to_numeric(inputs[metric], errors='coerce')
+            extreme = vals[vals.abs() > cap].reindex(stocks.index).dropna()
+            for idx, val in extreme.items():
+                outliers.append({'ticker': str(tickers.loc[idx]), 'metric': metric, 'value': round(float(val), 4)})
+        outliers.sort(key=lambda item: -abs(item['value']))
+        outliers = outliers[:25]
+
     labels = stocks['Conviction'].value_counts().to_dict() if total and 'Conviction' in stocks else {}
     return {
         'status': 'degraded' if issues else 'ok', 'issues': issues, 'scan_time': scan_time,
@@ -116,5 +130,6 @@ def build(rows: list[dict], regime: dict | None = None, requested: int | None = 
         'inputs': coverage, 'fields': [{'label': label, 'coverage': percent} for label, percent in fields.items()],
         'market_readings': {'available': (regime or {}).get('readings'), 'of': len(READING_NAMES),
                             'missing': [READING_NAMES.get(name, name) for name in missing]},
-        'price_check': price_check, 'ratings': {str(label): int(count) for label, count in labels.items()},
+        'price_check': price_check, 'outliers': outliers,
+        'ratings': {str(label): int(count) for label, count in labels.items()},
     }

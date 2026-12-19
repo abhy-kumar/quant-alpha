@@ -40,6 +40,8 @@ def test_study_detects_a_planted_factor_and_is_publishable(report):
     assert by_id['volume_trend']['h21'] is None and by_id['volume_trend']['verdict'] == 'Not enough history'
     assert all('adds_to_model' in factor for factor in report['factors'] if not factor['in_model'] and factor['h21'])
     assert report['model']['short']['top20']['periods'] > 5
+    assert 'challenger' in report and report['challenger']['challenger_ic_21'] is not None
+    assert 'sector_neutral_ic_21' in by_id['mom12_1']
 
 
 def test_signals_never_use_the_entry_day_or_later():

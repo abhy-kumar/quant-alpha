@@ -29,7 +29,7 @@ export const TrackRecordCard: React.FC<{ record?: TrackRecord | null }> = ({ rec
         icon={Target}
         title="Track Record"
         tooltipId="quant.track"
-        subtitle={source ? `Ratings published ${source.since}${source.until ? ` to ${source.until}` : ' onward'}  prices to ${record.prices_through}` : undefined}
+        subtitle={source ? `${source.version}  Ratings published ${source.since}${source.until ? ` to ${source.until}` : ' onward'}  prices to ${record.prices_through}` : undefined}
         action={
           <div className="flex flex-wrap gap-2">
             {eras.length > 1 && <SegmentedControl label="Model" options={eras} value={era} onChange={key => setEra(key as 'current' | 'previous')} />}

@@ -17,7 +17,7 @@ import pandas as pd
 
 from data_pipeline.price_repair import repair_long
 from engine.ranking import MODEL_VERSION
-from engine.ranking_history import resolve_model_version
+from engine.ranking_history import decode_payload, resolve_model_version
 
 HORIZONS = (5, 21, 63)
 LABELS = ('Strong Buy', 'Buy', 'Hold', 'Caution', 'Avoid')
@@ -84,7 +84,7 @@ def build(database='data/market_scans.db', version=None) -> dict:
     first_current = None
     if not current.empty:
         current['day'] = current.Scan_Date.str[:10]
-        current['label'] = current.Payload.map(lambda text: (json.loads(text).get('row') or {}).get('Conviction'))
+        current['label'] = current.Payload.map(lambda text: (decode_payload(text).get('row') or {}).get('Conviction'))
         first_current = current.day.min()
         result['current'] = {'version': version, 'since': first_current,
                              'horizons': _summarise(current[['day', 'Ticker', 'label']].dropna(), prices)}

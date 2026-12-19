@@ -13,7 +13,8 @@ interface Props { portfolio?: PaperPortfolio | null; isDark: boolean; onSelect: 
 
 export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelect }) => {
   const [showAll, setShowAll] = useState(false)
-  const [chartMode, setChartMode] = useState<'equity' | 'spread'>('equity')
+  const [chartMode, setChartMode] = useState<'equity' | 'spread' | 'universe'>('equity')
+  const hasUniverse = Boolean(portfolio?.chart?.some(pt => pt.universe != null))
 
   const chartData = useMemo(() => {
     if (!portfolio?.chart?.length) return []
@@ -22,6 +23,7 @@ export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelec
       portfolio_pct: Number((pt.portfolio - 100).toFixed(2)),
       nifty_pct: Number((pt.nifty - 100).toFixed(2)),
       spread_pts: Number((pt.portfolio - pt.nifty).toFixed(2)),
+      universe_spread_pts: pt.universe != null ? Number((pt.portfolio - pt.universe).toFixed(2)) : null,
     }))
   }, [portfolio])
 
@@ -41,6 +43,7 @@ export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelec
 
   if (!portfolio) return null
   const gap = portfolio.return - portfolio.nifty_return
+  const univGap = portfolio.universe_return != null ? portfolio.return - portfolio.universe_return : null
   const holdings = showAll ? portfolio.holdings : portfolio.holdings.slice(0, 8)
   const next = portfolio.next_basket
   const cashShare = Math.abs(portfolio.cash_share) < 1e-4 ? 0 : portfolio.cash_share
@@ -49,11 +52,17 @@ export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelec
 
   const tiles: [string, string, string, string?][] = [
     ['Paper portfolio', percent(portfolio.return), `since ${portfolio.inception}`, portfolio.return >= 0 ? 'var(--green)' : 'var(--red)'],
-    ['NIFTY 50', percent(portfolio.nifty_return), 'same period'],
-    ['Against NIFTY', `${gap >= 0 ? '+' : '−'}${Math.abs(gap * 100).toFixed(1)} pts`, gap >= 0 ? 'ahead' : 'behind', gap >= 0 ? 'var(--green)' : 'var(--red)'],
+    ['NIFTY 50', percent(portfolio.nifty_return), portfolio.universe_return != null ? `EW universe ${percent(portfolio.universe_return)}` : 'same period'],
+    ['Against NIFTY', `${gap >= 0 ? '+' : '−'}${Math.abs(gap * 100).toFixed(1)} pts`, univGap != null ? `vs EW ${univGap >= 0 ? '+' : '−'}${Math.abs(univGap * 100).toFixed(1)} pts` : (gap >= 0 ? 'ahead' : 'behind'), gap >= 0 ? 'var(--green)' : 'var(--red)'],
     ['Max drawdown', percent(portfolio.max_drawdown), winRate != null ? `${Math.round(winRate * 100)}% winning held` : `${portfolio.sessions} sessions`, 'var(--red)'],
     ['Next review', portfolio.sessions_to_next_review === 0 ? 'Due' : `${portfolio.sessions_to_next_review} sessions`, `last on ${portfolio.last_review}`],
     ['Cash share', `${(cashShare * 100).toFixed(0)}%`, `${portfolio.holdings.length} stocks held`],
+  ]
+
+  const chartOptions = [
+    { key: 'equity', label: 'Value' },
+    { key: 'spread', label: 'vs NIFTY' },
+    ...(hasUniverse ? [{ key: 'universe', label: 'vs Universe' }] : []),
   ]
 
   return (
@@ -62,16 +71,13 @@ export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelec
         icon={ChartLineUp}
         title="Model Basket"
         tooltipId="quant.basket"
-        subtitle={`${portfolio.holdings.length} stocks held on paper  ${portfolio.sessions} sessions of history`}
+        subtitle={`${portfolio.version ? `${portfolio.version}  ` : ''}${portfolio.holdings.length} stocks held on paper  ${portfolio.sessions} sessions of history`}
         action={
           <SegmentedControl
             label="Basket chart view"
-            options={[
-              { key: 'equity', label: 'Value' },
-              { key: 'spread', label: 'vs NIFTY' },
-            ]}
+            options={chartOptions}
             value={chartMode}
-            onChange={v => setChartMode(v as 'equity' | 'spread')}
+            onChange={v => setChartMode(v as 'equity' | 'spread' | 'universe')}
           />
         }
       />
@@ -103,6 +109,7 @@ export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelec
                 />
                 <ReferenceLine y={100} stroke="var(--border-2)" strokeDasharray="4 4" />
                 <Line type="monotone" dataKey="portfolio" name="Model basket" stroke="var(--brand)" strokeWidth={2} dot={false} isAnimationActive={false} />
+                {hasUniverse && <Line type="monotone" dataKey="universe" name="EW universe" stroke="var(--chart-teal)" strokeWidth={1.5} strokeDasharray="3 3" dot={false} isAnimationActive={false} />}
                 <Line type="monotone" dataKey="nifty" name="NIFTY 50" stroke="var(--text-3)" strokeWidth={1.5} strokeDasharray="5 5" dot={false} isAnimationActive={false} />
               </LineChart>
             ) : (
@@ -114,11 +121,20 @@ export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelec
                   contentStyle={getRechartsTooltipStyle(isDark)}
                   formatter={(value) => {
                     const n = Number(value)
-                    return [`${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(2)} pts`, 'Basket minus NIFTY']
+                    const label = chartMode === 'universe' ? 'Basket minus EW universe' : 'Basket minus NIFTY'
+                    return [`${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(2)} pts`, label]
                   }}
                 />
                 <ReferenceLine y={0} stroke="var(--border-2)" strokeDasharray="4 4" />
-                <Area type="monotone" dataKey="spread_pts" name="Spread vs NIFTY" stroke="var(--brand)" fill="var(--brand-soft)" strokeWidth={2} isAnimationActive={false} />
+                <Area
+                  type="monotone"
+                  dataKey={chartMode === 'universe' ? 'universe_spread_pts' : 'spread_pts'}
+                  name={chartMode === 'universe' ? 'Spread vs EW universe' : 'Spread vs NIFTY'}
+                  stroke={chartMode === 'universe' ? 'var(--chart-teal)' : 'var(--brand)'}
+                  fill={chartMode === 'universe' ? 'var(--chart-teal-soft, var(--brand-soft))' : 'var(--brand-soft)'}
+                  strokeWidth={2}
+                  isAnimationActive={false}
+                />
               </AreaChart>
             )}
           </ResponsiveContainer>

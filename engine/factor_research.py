@@ -158,6 +158,28 @@ def model_scores(ranks):
             for name, (a, b, c) in MODEL_PRICE_WEIGHTS.items()}
 
 
+def challenger_score(ranks):
+    """Fixed evidence-based price challenger tested strictly against the live short blend.
+
+    Replaces noisy 50-day trend with 52-week-high proximity, pairs risk-adjusted momentum
+    with classic 12-1 momentum, and penalizes recent lottery-like single-day spikes.
+    """
+    momentum = .5 * ranks['mom12_1'] + .5 * ranks['risk_adj_mom']
+    trend = .5 * ranks['high52'] + .5 * ranks['trend200']
+    stability = .4 * ranks['low_downside'] + .3 * ranks['no_lottery'] + .3 * ranks['low_vol_1y']
+    a, b, c = MODEL_PRICE_WEIGHTS['short']
+    return (a * momentum + b * trend + c * stability) / (a + b + c)
+
+
+def sector_neutral_target(target, valid, sectors):
+    """Demean forward returns within sectors (>= 5 valid stocks) to isolate stock selection."""
+    sector_series = pd.Series(sectors).reindex(target.columns).fillna('Unknown')
+    masked = target.where(valid)
+    counts = masked.T.groupby(sector_series).transform('count').T
+    means = masked.T.groupby(sector_series).transform('mean').T
+    return (masked - means).where(counts >= 5)
+
+
 # ---------------------------------------------------------------- statistics
 def forward_returns(panel, horizon):
     close, benchmark = panel['close'], panel['benchmark']
@@ -300,13 +322,17 @@ def study(panel, source='database'):
     models = model_scores(ranks)
     targets = {h: forward_returns(panel, h) for h in HORIZONS}
     excess = {h: stock.sub(market, axis=0) for h, (stock, market) in targets.items()}
+    sector_excess = {h: sector_neutral_target(stock, valid, panel['sectors']) for h, (stock, _) in targets.items()}
     base_ic = {h: daily_ic(models['short' if h == 21 else 'long'], excess[h], valid) for h in HORIZONS}
 
     factors = []
     for name, (label, group, in_model, meaning) in FACTORS.items():
         stats = {h: ic_summary(daily_ic(ranks[name], excess[h], valid), h) for h in HORIZONS}
+        sn_21 = ic_summary(daily_ic(ranks[name], sector_excess[21], valid), 21)
         entry = {'id': name, 'label': label, 'group': group, 'in_model': in_model, 'meaning': meaning,
-                 'h21': stats[21], 'h63': stats[63], 'verdict': verdict(stats[21], stats[63])}
+                 'h21': stats[21], 'h63': stats[63],
+                 'sector_neutral_ic_21': sn_21['ic'] if sn_21 else None,
+                 'verdict': verdict(stats[21], stats[63])}
         if not in_model and stats[21]:
             # Would the live short-horizon price score rank better with 20% of this factor blended in?
             blended = daily_ic(.8 * models['short'] + .2 * ranks[name], excess[21], valid)
@@ -333,6 +359,28 @@ def study(panel, source='database'):
                            'positive_share': _round((baskets.basket > 0).mean(), 2),
                            'worst_period': _round(baskets.basket.min(), 4)}}
 
+    # Shadow challenger comparison (strictly chronological second-half out-of-sample check).
+    chal = challenger_score(ranks)
+    chal_ic = daily_ic(chal, excess[21], valid)
+    chal_diff = (chal_ic - base_ic[21]).dropna()
+    chal_mid = chal_diff.index[len(chal_diff) // 2] if len(chal_diff) else None
+    oos_diff = chal_diff[chal_mid:] if chal_mid is not None else chal_diff
+    chal_baskets = top_basket(chal, panel, valid, 21)
+    live_baskets = top_basket(models['short'], panel, valid, 21)
+    challenger = {
+        'label': 'High-52W + Risk-Adj Mom + No-Lottery',
+        'description': 'Replaces 50-day trend with 52-week-high proximity, pairs risk-adjusted momentum with 12-1 momentum, and penalizes recent single-day lottery spikes.',
+        'live_ic_21': _round(base_ic[21].mean()),
+        'challenger_ic_21': _round(chal_ic.mean()),
+        'ic_gain_full': _round(chal_diff.mean(), 4) if len(chal_diff) else None,
+        'ic_gain_oos': _round(oos_diff.mean(), 4) if len(oos_diff) else None,
+        't_stat': _round(newey_west_t(chal_diff, 21), 2),
+        'oos_positive': bool(len(oos_diff) and oos_diff.mean() > 0),
+        'live_top20_net': _round(live_baskets.basket.mean(), 4) if not live_baskets.empty else None,
+        'challenger_top20_net': _round(chal_baskets.basket.mean(), 4) if not chal_baskets.empty else None,
+        'mean_all_stocks': _round(chal_baskets.universe.mean(), 4) if not chal_baskets.empty else None,
+    }
+
     days = valid.index[valid_days]
     return {
         'generated': pd.Timestamp.now(tz='Asia/Kolkata').strftime('%Y-%m-%d %H:%M IST'),
@@ -347,7 +395,7 @@ def study(panel, source='database'):
         'caveats': ['Only stocks tracked today are included, which flatters past results (survivorship bias).',
                     'Fundamental factors are not tested: no point-in-time statement history exists yet.',
                     'This is evidence about ranking, not a forecast of returns.'],
-        'factors': factors, 'model': model,
+        'factors': factors, 'model': model, 'challenger': challenger,
         'regime': regime_study(panel, valid, models['short']),
     }
 
@@ -378,7 +426,7 @@ def fundamental_study(database='data/market_scans.db', version=None):
     that day, so this is free of look-ahead. It only becomes meaningful as
     snapshots accumulate; until then it reports how much history is still needed.
     """
-    from engine.ranking_history import resolve_model_version
+    from engine.ranking_history import decode_payload, resolve_model_version
     version = resolve_model_version(database, version)
     with sqlite3.connect(Path(database).resolve().as_uri() + '?mode=ro', uri=True) as conn:
         tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
@@ -393,7 +441,7 @@ def fundamental_study(database='data/market_scans.db', version=None):
     prices = prices.loc[prices['^NSEI'].notna()]
     records = []
     for scan_date, ticker, payload in rows:
-        row = (json.loads(payload) or {}).get('row') or {}
+        row = (decode_payload(payload) or {}).get('row') or {}
         inputs = row.get('Ranking_Inputs') or {}
         records.append({'day': scan_date[:10], 'Ticker': ticker, 'Sector': row.get('Sector'),
                         **{name: inputs.get(name) for name in FUNDAMENTAL_INPUTS}})

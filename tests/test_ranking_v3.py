@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from engine.ranking import apply_ranking, raw_factors, midpoint_percentile, WEIGHTS, MODEL_VERSION, is_financial_sector
-from engine.ranking_history import store_ranking_history
+from engine.ranking_history import store_ranking_history, decode_payload, encode_payload
 from data_pipeline.data_fetcher import _fetch_yoy_financials
 
 
@@ -180,7 +180,11 @@ def test_model_history_never_overwrites_the_original_signal(tmp_path,monkeypatch
     store_ranking_history([{**row,'Composite_Score':9}],'2026-10-01')
     with sqlite3.connect(path) as c:
         payload=c.execute('SELECT Payload FROM ranking_history').fetchone()[0]
-    assert '"Composite_Score": 6' in payload
+    assert decode_payload(payload)['row']['Composite_Score']==6
+    # Legacy plain-JSON strings still decode identically.
+    assert decode_payload('{"row":{"Composite_Score":7}}')['row']['Composite_Score']==7
+    blob=encode_payload({'row':{'Composite_Score':8}})
+    assert isinstance(blob,bytes) and decode_payload(blob)['row']['Composite_Score']==8
 
 
 def test_liquid_universe_is_not_an_alphabetical_slice(tmp_path,monkeypatch):

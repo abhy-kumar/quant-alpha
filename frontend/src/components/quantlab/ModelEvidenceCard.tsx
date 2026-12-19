@@ -33,6 +33,7 @@ function Row({ factor, scale, windowKey }: { factor: FactorEvidence; scale: numb
         </div>
       </td>
       <td className="py-2 px-2 text-right font-mono whitespace-nowrap">{stats?.ic != null ? `${ic >= 0 ? '+' : '−'}${Math.abs(ic).toFixed(3)}` : 'N/A'}</td>
+      <td className="py-2 px-2 text-right font-mono hidden lg:table-cell">{factor.sector_neutral_ic_21 != null ? `${factor.sector_neutral_ic_21 >= 0 ? '+' : '−'}${Math.abs(factor.sector_neutral_ic_21).toFixed(3)}` : 'N/A'}</td>
       <td className="py-2 px-2 text-right font-mono hidden md:table-cell">{stats?.t != null ? stats.t.toFixed(1) : 'N/A'}</td>
       <td className="py-2 pl-2 text-right">
         <span className="badge" style={style}>{factor.verdict}</span>
@@ -110,6 +111,7 @@ export const ModelEvidenceCard: React.FC<{ research?: FactorResearch | null; fun
                 <th className="pb-2 pr-3">{showCandidates ? 'Candidate factor' : 'Factor used by the model'}</th>
                 <th className="pb-2 px-2 hidden sm:table-cell" aria-label="Strength" />
                 <th className="pb-2 px-2 text-right whitespace-nowrap">Rank corr.</th>
+                <th className="pb-2 px-2 text-right hidden lg:table-cell whitespace-nowrap">In sector</th>
                 <th className="pb-2 px-2 text-right hidden md:table-cell">t</th>
                 <th className="pb-2 pl-2 text-right">Evidence</th>
               </tr>
@@ -134,6 +136,26 @@ export const ModelEvidenceCard: React.FC<{ research?: FactorResearch | null; fun
             {showCandidates ? 'Show model factors' : `Show ${candidates.length} candidates`}
           </button>
         </div>
+
+        {research.challenger && (
+          <div className="rounded-[var(--radius)] p-4 space-y-2" style={{ background: 'var(--surface-2)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="typo-h3">Shadow challenger: {research.challenger.label}</h4>
+              <span className="badge" style={research.challenger.oos_positive && (research.challenger.t_stat ?? 0) >= 2
+                ? { background: 'var(--green-bg)', color: 'var(--green)' }
+                : { background: 'var(--surface)', color: 'var(--text-2)' }}>
+                {research.challenger.oos_positive && (research.challenger.t_stat ?? 0) >= 2 ? 'Beats live OOS' : 'Monitoring'}
+              </span>
+            </div>
+            <p className="typo-caption max-w-[72ch]">{research.challenger.description}</p>
+            <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[12px]" style={{ color: 'var(--text-2)' }}>
+              <span>Live IC <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{research.challenger.live_ic_21 != null ? research.challenger.live_ic_21.toFixed(3) : 'N/A'}</span></span>
+              <span>Challenger IC <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{research.challenger.challenger_ic_21 != null ? research.challenger.challenger_ic_21.toFixed(3) : 'N/A'}</span></span>
+              <span>OOS gain <span className="font-mono font-semibold" style={{ color: (research.challenger.ic_gain_oos ?? 0) > 0 ? 'var(--green)' : 'var(--red)' }}>{research.challenger.ic_gain_oos != null ? `${research.challenger.ic_gain_oos >= 0 ? '+' : '−'}${Math.abs(research.challenger.ic_gain_oos).toFixed(4)}` : 'N/A'}</span> (t = {research.challenger.t_stat != null ? research.challenger.t_stat.toFixed(2) : 'N/A'})</span>
+              <span>Top 20/mo <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{percent(research.challenger.challenger_top20_net)}</span> vs live <span className="font-mono">{percent(research.challenger.live_top20_net)}</span> vs EW <span className="font-mono">{percent(research.challenger.mean_all_stocks)}</span></span>
+            </div>
+          </div>
+        )}
 
         {fundamentals && (
           <div className="rounded-[var(--radius)] p-4" style={{ background: 'var(--surface-2)' }}>

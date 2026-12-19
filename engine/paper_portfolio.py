@@ -22,7 +22,7 @@ import pandas as pd
 
 from data_pipeline.price_repair import repair_long
 from engine.ranking import MODEL_VERSION
-from engine.ranking_history import resolve_model_version
+from engine.ranking_history import decode_payload, resolve_model_version
 
 BASKET_SIZE = 20
 SECTOR_CAP = 4
@@ -42,7 +42,7 @@ def load_snapshots(database='data/market_scans.db', version=MODEL_VERSION) -> di
         rows = conn.execute('SELECT Scan_Date, Ticker, Payload FROM ranking_history WHERE Model_Version=?', (version,)).fetchall()
     records = []
     for scan_date, ticker, payload in rows:
-        row = (json.loads(payload) or {}).get('row') or {}
+        row = (decode_payload(payload) or {}).get('row') or {}
         records.append({'day': scan_date[:10], 'Ticker': ticker, 'Sector': row.get('Sector') or 'Unknown',
                         'score': row.get('Composite_Score'), 'label': row.get('Conviction'),
                         'eligible': bool((row.get('Ranking_Eligible') or {}).get('balanced')),
@@ -89,9 +89,23 @@ def simulate(snapshots: dict, prices: pd.DataFrame) -> dict | None:
     # A held stock with no quote for a session is carried at its last close.
     filled = prices.ffill()
     cash, shares, entries = 100.0, {}, {}
+    univ_level = 100.0
+    univ_members: list[str] = []
     last_review, reviews, chart = None, [], []
     for i in range(start, len(prices)):
         date, row = prices.index[i], filled.iloc[i]
+        # Track an equal-weight benchmark of all eligible non-ETF stocks in the latest published snapshot.
+        if i > start and univ_members:
+            prev_row = filled.iloc[i - 1]
+            ratios = (row.reindex(univ_members) / prev_row.reindex(univ_members)).replace([np.inf, -np.inf], np.nan).dropna()
+            ratios = ratios[ratios > 0]
+            if len(ratios):
+                univ_level *= float(ratios.mean())
+        known_all = snapshot_dates[snapshot_dates < date]
+        if len(known_all):
+            snap_u = snapshots[days[len(known_all) - 1]]
+            univ_members = [t for t in snap_u.loc[snap_u.eligible & (snap_u.Sector != 'ETF'), 'Ticker']
+                            if t in row.index and np.isfinite(row[t]) and row[t] > 0]
         value = cash + sum(count * row[ticker] for ticker, count in shares.items())
         due = last_review is None or i - last_review >= REVIEW_SESSIONS
         if due:
@@ -114,13 +128,14 @@ def simulate(snapshots: dict, prices: pd.DataFrame) -> dict | None:
                 last_review = i
                 reviews.append({'date': str(date.date()), 'ratings_from': days[len(known) - 1], 'holdings': len(shares),
                                 'turnover': round(traded / max(value, 1e-9) / 2, 3)})
-        chart.append({'date': str(date.date()), 'portfolio': value, 'nifty': float(prices['^NSEI'].iloc[i])})
+        chart.append({'date': str(date.date()), 'portfolio': value, 'nifty': float(prices['^NSEI'].iloc[i]), 'universe': univ_level})
     if not chart or last_review is None:
         return None
-    base_value, base_index = chart[0]['portfolio'], chart[0]['nifty']
+    base_value, base_index, base_univ = chart[0]['portfolio'], chart[0]['nifty'], chart[0]['universe']
     for point in chart:
         point['portfolio'] = round(point['portfolio'] / base_value * 100, 2)
         point['nifty'] = round(point['nifty'] / base_index * 100, 2)
+        point['universe'] = round(point['universe'] / base_univ * 100, 2)
     series = pd.Series([p['portfolio'] for p in chart])
     latest_snapshot = snapshots[days[-1]].set_index('Ticker')
     last_row = filled.iloc[-1]
@@ -143,6 +158,8 @@ def simulate(snapshots: dict, prices: pd.DataFrame) -> dict | None:
     vol = float(returns.std(ddof=1) * np.sqrt(252)) if len(returns) > 1 else 0.0
     nifty_series = pd.Series([p['nifty'] for p in chart])
     nifty_mdd = float((nifty_series / nifty_series.cummax() - 1).min())
+    univ_series = pd.Series([p['universe'] for p in chart])
+    univ_mdd = float((univ_series / univ_series.cummax() - 1).min())
     running_max = series.cummax()
     nifty_max = nifty_series.cummax()
     for idx, point in enumerate(chart):
@@ -163,8 +180,10 @@ def simulate(snapshots: dict, prices: pd.DataFrame) -> dict | None:
                   f'{COST * 100:.1f}% cost on each trade.'),
         'inception': chart[0]['date'], 'through': chart[-1]['date'], 'sessions': len(chart),
         'return': round(chart[-1]['portfolio'] / 100 - 1, 4), 'nifty_return': round(chart[-1]['nifty'] / 100 - 1, 4),
+        'universe_return': round(chart[-1]['universe'] / 100 - 1, 4),
         'max_drawdown': round(float((series / series.cummax() - 1).min()), 4),
         'nifty_max_drawdown': round(nifty_mdd, 4),
+        'universe_max_drawdown': round(univ_mdd, 4),
         'annualized_vol': round(vol, 4) if len(returns) > 1 else None,
         'win_rate': win_rate,
         'sector_weights': sector_weights,

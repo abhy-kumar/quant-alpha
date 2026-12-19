@@ -220,10 +220,25 @@ export interface FactorEvidence {
   group: string
   in_model: boolean
   meaning: string
+  sector_neutral_ic_21?: number | null
   h21: FactorStats | null
   h63: FactorStats | null
   verdict: string
   adds_to_model?: { ic_gain: number | null; t: number | null; both_halves: boolean; passes: boolean }
+}
+
+export interface ChallengerSummary {
+  label: string
+  description: string
+  live_ic_21: number | null
+  challenger_ic_21: number | null
+  ic_gain_full: number | null
+  ic_gain_oos: number | null
+  t_stat: number | null
+  oos_positive: boolean
+  live_top20_net: number | null
+  challenger_top20_net: number | null
+  mean_all_stocks: number | null
 }
 
 export interface FactorResearch {
@@ -237,18 +252,22 @@ export interface FactorResearch {
     horizon: number
     top20?: { periods: number; mean_net_return: number; mean_nifty: number; mean_all_stocks: number; beat_nifty_share: number; positive_share: number; worst_period: number } | null
   }>
+  challenger?: ChallengerSummary | null
   regime?: Record<string, { label: string; difference: number | null; t: number | null }>
 }
 
 export interface PaperPortfolio {
+  version?: string
   rules: string
   inception: string
   through: string
   sessions: number
   return: number
   nifty_return: number
+  universe_return?: number
   max_drawdown: number
   nifty_max_drawdown?: number
+  universe_max_drawdown?: number
   annualized_vol?: number | null
   win_rate?: number | null
   sector_weights?: Record<string, number>
@@ -257,7 +276,7 @@ export interface PaperPortfolio {
   cash_share: number
   holdings: { ticker: string; sector: string | null; rating_now: string | null; score_now: number | null; entry_date: string; entry_price: number; price: number; return: number; weight?: number }[]
   next_basket: { ratings_from: string; would_add: string[]; would_drop: string[]; tickers: string[] }
-  chart: { date: string; portfolio: number; nifty: number; drawdown?: number; nifty_drawdown?: number }[]
+  chart: { date: string; portfolio: number; nifty: number; universe?: number; drawdown?: number; nifty_drawdown?: number }[]
 }
 
 export interface RatingChange { ticker: string; sector: string; from: string; to: string; steps: number; score: number | null; score_change: number | null }
@@ -283,6 +302,7 @@ export interface DataHealth {
   fields: { label: string; coverage: number | null }[]
   market_readings: { available: number | null; of: number; missing: string[] }
   price_check: { date: string; compared: number; mismatched: number; worst: { ticker: string; vendor: number; exchange: number; gap: number }[] } | null
+  outliers?: { ticker: string; metric: string; value: number }[]
 }
 
 export interface TrackRecordRow {
