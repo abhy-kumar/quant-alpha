@@ -236,3 +236,34 @@ test('a closed-market answer is never cached past the opening bell', () => {
   assert.deepEqual(closedCacheSeconds(16,0,0,false),{browser:60,edge:300})     // after the close
   assert.deepEqual(closedCacheSeconds(9,14,50,true),{browser:60,edge:300})     // holiday or weekend
 })
+
+test('balanced horizon ranking, explanations, and strategy momentum scaling work accurately', () => {
+  const { eligibleRanked, horizonHistory } = load('src/utils/ranking.ts')
+  const { explainRating } = load('src/utils/explain.ts')
+  const { extractFactorDimensions } = load('src/utils/factors.ts')
+  const rows = [
+    { Ticker: 'BAL.NS', Sector: 'Technology', Composite_Score: 8.2, Composite_Score_Tech: 5.1, Composite_Score_Long: 6.2,
+      Conviction: 'Strong Buy', Tactical_Conviction: 'Hold', Conviction_Long: 'Buy',
+      Ranking_Eligible: { short: true, balanced: true, long: true },
+      Ranking_Percentiles: { short: 52, balanced: 95, long: 78 },
+      Ranking_Coverage: { short: 0.9, balanced: 0.95, long: 0.85 },
+      Ranking_Factors: { quality: 8.5, value: 7.5, momentum: 8.1, trend: 6.0, stability: 7.2 },
+      'ROE_%': 24.5, 'ROCE_%': 28.0, Momentum_12M: 0.42, Vol_60D: 18.2, Red_Flags: [] },
+    { Ticker: 'LOW.NS', Sector: 'Energy', Composite_Score: 4.0, Conviction: 'Caution',
+      Ranking_Eligible: { short: true, balanced: true, long: true } },
+  ]
+  assert.deepEqual(eligibleRanked(rows, 'balanced').map(r => r.Ticker), ['BAL.NS'])
+  assert.match(explainRating(rows[0], 'short').headline, /Rated Hold/)
+  assert.match(explainRating(rows[0], 'long').headline, /Rated Buy/)
+  assert.deepEqual(horizonHistory([{ date: '2026-10-01', model_version: 'ranking-v3.0', composite: 8.2, composite_tech: 5.1, composite_fund: 6.2 }], 'ranking-v3.0', 'balanced').map(r => r.composite), [8.2])
+  const dims = extractFactorDimensions(rows[0])
+  assert.match(dims.find(d => d.key === 'quality').rawDesc, /ROE 24\.5%/)
+  assert.match(dims.find(d => d.key === 'momentum').rawDesc, /12M 42\.0%/)
+  assert.match(dims.find(d => d.key === 'stability').rawDesc, /Vol 18\.2%/)
+
+  // Default momentum preset permits normal leverage instead of filtering to zero-debt only.
+  assert.ok(STRATEGY_PRESETS.momentum.maxDebtEquity >= 1.0)
+  const slow = filterUniverse([{ ...stock, Momentum_6M: 0.0 }], { ...STRATEGY_PRESETS.momentum, maxDebtEquity: 1.5, minMomentumRank: 0 })
+  const fast = filterUniverse([{ ...stock, Momentum_6M: 0.5 }], { ...STRATEGY_PRESETS.momentum, maxDebtEquity: 1.5, minMomentumRank: 0 })
+  assert.ok(fast[0].score - slow[0].score > 0.5)
+})

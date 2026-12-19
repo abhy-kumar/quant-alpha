@@ -13,7 +13,7 @@ export const STRATEGY_PRESETS: Record<string, StrategyRuleConfig> = {
     description: 'Trend and volume filters with an ATR trailing stop.',
     minPiotroski: 5,
     minRoe: 12,
-    maxDebtEquity: 0,
+    maxDebtEquity: 1.5,
     maxPe: 65,
     minMomentumRank: 75,
     minRsi: 45,
@@ -141,7 +141,7 @@ export function filterUniverse(stocks: DashboardData[], config: StrategyRuleConf
     const techScore = s.Tech_Score ?? 5.0
     const fundScore = s.Fund_Score ?? 5.0
     const compositeScore = s.Composite_Score ?? (techScore * 0.5 + fundScore * 0.5)
-    const momBonus = ((s.Momentum_6M ?? 0) / 100) * 1.5
+    const momBonus = (s.Momentum_6M ?? 0) * 1.5
     const qualityBonus = (fScore / 9) * 1.2
 
     let rankScore = compositeScore + momBonus + qualityBonus

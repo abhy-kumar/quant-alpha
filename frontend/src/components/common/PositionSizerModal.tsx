@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { ModalShell } from './ModalShell'
 import type { DashboardData } from '../../types'
 import { formatNum as num } from '../../utils/formatters'
-import { X, Calculator, Lightning, WarningOctagon } from '@phosphor-icons/react'
+import { SegmentedControl } from '../common/shared'
+import { X, Calculator, WarningOctagon } from '@phosphor-icons/react'
 
 interface PositionSizerModalProps {
   asset: DashboardData | null
@@ -16,210 +17,209 @@ export const PositionSizerModal: React.FC<PositionSizerModalProps> = (props) => 
 }
 
 const PositionSizerModalContent: React.FC<Omit<PositionSizerModalProps, 'asset'> & { asset: DashboardData }> = ({ asset, onClose }) => {
-
   const ticker = asset.Ticker.replace('.NS', '')
-  const price = Number(asset.Price) || 100
-  const atr = Number(asset.ATR_Value) || (price * 0.025)
-  const atrStopPct = asset.ATR_Risk_Pct || ((2.0 * atr) / price) * 100
+  const price = Math.max(0.01, Number(asset.Price) || 100)
+  const atr = Number(asset.ATR_Value) || price * 0.025
+  const atrStopPct = asset.ATR_Risk_Pct != null && asset.ATR_Risk_Pct > 0
+    ? Number(asset.ATR_Risk_Pct.toFixed(2))
+    : Number((((2.0 * atr) / price) * 100).toFixed(2))
 
-  const [useAtrMode, setUseAtrMode] = useState<boolean>(true)
-  const [accountCapital, setAccountCapital] = useState<number>(1000000) // ₹10,00,000 default
-  const [maxRiskPct, setMaxRiskPct] = useState<number>(1.5) // 1.5% max risk per trade
-  const [stopLossPct, setStopLossPct] = useState<number>(Number(atrStopPct.toFixed(2)))
-  const [rewardRatio, setRewardRatio] = useState<number>(2.5) // 1:2.5 R:R target
+  const [mode, setMode] = useState<'atr' | 'manual'>('atr')
+  const [accountCapital, setAccountCapital] = useState<number>(1000000)
+  const [maxRiskPct, setMaxRiskPct] = useState<number>(1.5)
+  const [manualStopPct, setManualStopPct] = useState<number>(atrStopPct)
+  const [rewardRatio, setRewardRatio] = useState<number>(2.5)
 
-  useEffect(() => {
-    if (useAtrMode) {
-      setStopLossPct(Number(atrStopPct.toFixed(2)))
-      setRewardRatio(2.5)
-    }
-  }, [useAtrMode, atrStopPct])
+  const effectiveStopPct = mode === 'atr' ? atrStopPct : Math.max(0.5, Math.min(50, manualStopPct))
+  const safeCapital = Math.max(1000, Number.isFinite(accountCapital) ? accountCapital : 1000)
+  const safeRiskPct = Math.max(0.1, Math.min(10, Number.isFinite(maxRiskPct) ? maxRiskPct : 1.5))
+  const safeReward = Math.max(1, Math.min(10, Number.isFinite(rewardRatio) ? rewardRatio : 2.5))
 
-  const maxRiskAmount = (accountCapital * maxRiskPct) / 100
-  const stopLossPrice = asset.ATR_Stop && useAtrMode ? asset.ATR_Stop : Math.max(0.01, price * (1 - stopLossPct / 100))
-  const target1Price = asset.ATR_Target1 && useAtrMode ? asset.ATR_Target1 : price * (1 + (stopLossPct * 1.25) / 100)
-  const target2Price = asset.ATR_Target2 && useAtrMode ? asset.ATR_Target2 : price * (1 + (stopLossPct * rewardRatio) / 100)
-  const chandelierPrice = asset.ATR_Chandelier || (price - 3.0 * atr)
-
+  const maxRiskAmount = (safeCapital * safeRiskPct) / 100
+  const stopLossPrice = mode === 'atr' && asset.ATR_Stop && asset.ATR_Stop < price
+    ? asset.ATR_Stop
+    : Math.max(0.01, price * (1 - effectiveStopPct / 100))
   const riskPerShare = Math.max(0.01, price - stopLossPrice)
-  const recommendedShares = riskPerShare > 0 ? Math.floor(maxRiskAmount / riskPerShare) : 0
-  const totalPositionValue = recommendedShares * price
-  const positionPctOfAccount = accountCapital > 0 ? (totalPositionValue / accountCapital) * 100 : 0
-  const expectedProfitT1 = recommendedShares * 0.5 * (target1Price - price)
-  const expectedProfitT2 = recommendedShares * 0.5 * (target2Price - price)
-  const totalExpectedProfit = expectedProfitT1 + expectedProfitT2
+  const target1Price = mode === 'atr' && asset.ATR_Target1 && asset.ATR_Target1 > price
+    ? asset.ATR_Target1
+    : price + riskPerShare * 1.25
+  // Runner target always respects the user's Risk/Reward input in both modes.
+  const target2Price = price + riskPerShare * safeReward
+  const chandelierPrice = asset.ATR_Chandelier && asset.ATR_Chandelier > 0 ? asset.ATR_Chandelier : Math.max(0.01, price - 3.0 * atr)
 
+  const recommendedShares = Math.floor(maxRiskAmount / riskPerShare)
+  const actualRiskAmount = recommendedShares * riskPerShare
+  const totalPositionValue = recommendedShares * price
+  const positionPctOfAccount = (totalPositionValue / safeCapital) * 100
+  const isConcentrated = positionPctOfAccount > 25
+  const totalExpectedProfit = recommendedShares * 0.5 * (target1Price - price) + recommendedShares * 0.5 * (target2Price - price)
   const redFlags = asset.Red_Flags || []
 
   return (
-    <ModalShell title="Position size" onClose={onClose} className="max-w-3xl p-5 sm:p-6" overlayClassName="">
-        {/* Header */}
-        <div className="flex items-center justify-between pb-4 mb-4" style={{ borderBottom: '1px solid var(--glass-border)' }}>
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl" style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}>
-              <Calculator size={22} weight="regular" />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold" style={{ color: 'var(--text)' }}>
-                Position size
-              </h3>
-              <p className="text-xs" style={{ color: 'var(--text-3)' }}>
-                {ticker}, price: <strong className="font-mono text-[var(--text)]">₹{num(price)}</strong>, ATR(14): <strong className="font-mono text-[var(--brand)]">₹{num(atr)}</strong>
-              </p>
-            </div>
+    <ModalShell title="Position size" onClose={onClose} className="max-w-3xl p-5 sm:p-6">
+      <div className="flex items-center justify-between pb-4 mb-4" style={{ borderBottom: '1px solid var(--border)' }}>
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 rounded-xl" style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}>
+            <Calculator size={22} weight="regular" />
           </div>
-          <button type="button" aria-label="Close dialog"
-            onClick={onClose}
-            className="icon-button"
-            style={{ color: 'var(--text-3)' }}
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        {/* Red Flags Alert if applicable */}
-        {redFlags.length > 0 && (
-          <div className="mb-4 p-3 rounded-xl bg-[var(--amber-bg)] border border-[var(--border)] flex items-start gap-2.5 text-xs text-[var(--amber)]">
-            <WarningOctagon size={20} className="shrink-0 mt-0.5 text-[var(--amber)]" />
-            <div>
-              <div className="font-semibold text-[var(--amber)]">Forensic Disqualifiers Flagged ({redFlags.length})</div>
-              <ul className="list-disc list-inside mt-1 text-[12px] text-[var(--amber)] space-y-0.5">
-                {redFlags.map((flag, idx) => (
-                  <li key={idx}>{flag}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        )}
-
-        {/* Mode Toggle */}
-        <div className="flex items-center justify-between p-2.5 mb-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-          <div className="flex items-center gap-2">
-            <Lightning size={18} weight="fill" className={useAtrMode ? "text-[var(--brand)]" : "text-[var(--text-3)]"} />
-            <span className="text-xs font-semibold text-[var(--text)]">
-              {useAtrMode ? 'ATR Volatility-Adjusted Mode (Recommended)' : 'Fixed Percentage Mode'}
-            </span>
-          </div>
-          <button
-            onClick={() => setUseAtrMode(!useAtrMode)}
-            className="px-2.5 py-1 text-[12px] font-semibold rounded-full transition-all"
-            style={{
-              background: useAtrMode ? 'var(--brand-soft)' : 'var(--surface-3)',
-              color: useAtrMode ? 'var(--brand)' : 'var(--text-3)',
-              border: '1px solid var(--border)'
-            }}
-          >
-            {useAtrMode ? 'Switch to Manual' : 'Use Auto ATR'}
-          </button>
-        </div>
-
-        {/* Inputs */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
           <div>
-            <label className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
-              Total Portfolio Capital (₹)
-            </label>
-            <input
-              type="number"
-              aria-label="Total portfolio capital in rupees" value={accountCapital}
-              onChange={e => setAccountCapital(Math.max(1000, Number(e.target.value)))}
-              className="glass-input w-full font-mono text-xs"
-            />
-          </div>
-
-          <div>
-            <label className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
-              Max Capital Risk per Trade (%)
-            </label>
-            <input
-              type="number"
-              step="0.1"
-              min="0.1"
-              max="10"
-              aria-label="Maximum capital risk per trade in percent" value={maxRiskPct}
-              onChange={e => setMaxRiskPct(Number(e.target.value))}
-              className="glass-input w-full font-mono text-xs"
-            />
-          </div>
-
-          <div>
-            <label className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
-              Stop-Loss Risk ({useAtrMode ? '2.0 × ATR' : '%'})
-            </label>
-            <input
-              type="number"
-              step="0.1"
-              min="0.5"
-              max="35"
-              disabled={useAtrMode}
-              aria-label="Stop loss risk in percent" value={stopLossPct}
-              onChange={e => setStopLossPct(Number(e.target.value))}
-              className={`glass-input w-full font-mono text-xs ${useAtrMode ? 'opacity-70 cursor-not-allowed' : ''}`}
-            />
-          </div>
-
-          <div>
-            <label className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
-              Target Runner Risk/Reward (1 : X)
-            </label>
-            <input
-              type="number"
-              step="0.1"
-              min="1"
-              max="10"
-              aria-label="Target risk reward ratio" value={rewardRatio}
-              onChange={e => setRewardRatio(Number(e.target.value))}
-              className="glass-input w-full font-mono text-xs"
-            />
+            <h3 className="typo-h2">Position size</h3>
+            <p className="typo-caption">
+              {ticker}, price ₹{num(price)}, ATR(14) ₹{num(atr)}
+            </p>
           </div>
         </div>
+        <button type="button" aria-label="Close dialog" onClick={onClose} className="icon-button">
+          <X size={20} />
+        </button>
+      </div>
 
-        {/* Output Calculation Breakdown */}
-        <div className="card p-4 space-y-3">
-          <div className="text-xs font-semibold  tracking-normal text-[var(--brand)] mb-1 flex items-center justify-between">
-            <span>Optimal Trade Execution</span>
-            <span className="text-[12px] text-[var(--green)] font-mono">Est. Profit: +₹{num(totalExpectedProfit)} (Risk: ₹{num(maxRiskAmount)})</span>
+      {redFlags.length > 0 && (
+        <div className="mb-4 p-3 rounded-xl flex items-start gap-2.5 text-xs" style={{ background: 'var(--amber-bg)', border: '1px solid var(--border)', color: 'var(--amber)' }}>
+          <WarningOctagon size={20} className="shrink-0 mt-0.5" />
+          <div>
+            <div className="font-semibold">Ranking risk flags ({redFlags.length})</div>
+            <ul className="list-disc list-inside mt-1 space-y-0.5">
+              {redFlags.map((flag, idx) => <li key={idx}>{flag}</li>)}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span className="typo-caption font-medium" style={{ color: 'var(--text-2)' }}>
+          Stop-loss calculation mode
+        </span>
+        <SegmentedControl
+          label="Stop-loss mode"
+          options={[
+            { key: 'atr', label: 'ATR-14 (auto)' },
+            { key: 'manual', label: 'Manual %' },
+          ]}
+          value={mode}
+          onChange={v => setMode(v as 'atr' | 'manual')}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <label className="block">
+          <span className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
+            Total Portfolio Capital (₹)
+          </span>
+          <input
+            type="number"
+            min="1000"
+            step="1000"
+            aria-label="Total portfolio capital in rupees"
+            value={accountCapital}
+            onChange={e => setAccountCapital(Number(e.target.value))}
+            className="glass-input w-full font-mono text-xs"
+          />
+        </label>
+
+        <label className="block">
+          <span className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
+            Max Capital Risk per Trade (%)
+          </span>
+          <input
+            type="number"
+            step="0.1"
+            min="0.1"
+            max="10"
+            aria-label="Maximum capital risk per trade in percent"
+            value={maxRiskPct}
+            onChange={e => setMaxRiskPct(Number(e.target.value))}
+            className="glass-input w-full font-mono text-xs"
+          />
+        </label>
+
+        <label className="block">
+          <span className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
+            Stop-Loss Distance ({mode === 'atr' ? '2.0 x ATR' : '%'})
+          </span>
+          <input
+            type="number"
+            step="0.1"
+            min="0.5"
+            max="50"
+            disabled={mode === 'atr'}
+            aria-label="Stop loss distance in percent"
+            value={effectiveStopPct}
+            onChange={e => setManualStopPct(Number(e.target.value))}
+            className="glass-input w-full font-mono text-xs disabled:opacity-60"
+          />
+        </label>
+
+        <label className="block">
+          <span className="text-xs font-semibold block mb-1.5" style={{ color: 'var(--text-2)' }}>
+            Target Runner Risk/Reward (1 : X)
+          </span>
+          <input
+            type="number"
+            step="0.1"
+            min="1"
+            max="10"
+            aria-label="Target risk reward ratio"
+            value={rewardRatio}
+            onChange={e => setRewardRatio(Number(e.target.value))}
+            className="glass-input w-full font-mono text-xs"
+          />
+        </label>
+      </div>
+
+      {isConcentrated && (
+        <div className="mb-4 px-3 py-2 rounded-xl text-xs" style={{ background: 'var(--amber-bg)', color: 'var(--amber)' }}>
+          Allocation exceeds 25% of portfolio capital ({positionPctOfAccount.toFixed(1)}%). Consider lowering risk per trade or capping position size.
+        </div>
+      )}
+
+      <div className="card p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="font-semibold" style={{ color: 'var(--brand)' }}>Sized Position Output</span>
+          <span className="font-mono" style={{ color: 'var(--text-2)' }}>
+            Actual risk: ₹{num(actualRiskAmount, 0)} (budget ₹{num(maxRiskAmount, 0)})  Est. blended gain: +₹{num(totalExpectedProfit, 0)}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 text-xs">
+          <div className="p-3 rounded-[var(--radius)]" style={{ background: 'var(--surface-2)' }}>
+            <span className="typo-caption font-semibold">Calculated Shares</span>
+            <div className="text-xl font-semibold font-mono text-[var(--brand)] mt-1">
+              {recommendedShares.toLocaleString('en-IN')} <span className="text-xs font-normal" style={{ color: 'var(--text-3)' }}>shares</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-3 card">
-              <span className="text-[12px] text-[var(--text-3)]  font-semibold">Calculated Shares</span>
-              <div className="text-xl font-semibold font-mono text-[var(--brand)] mt-1">
-                {recommendedShares.toLocaleString('en-IN')} <span className="text-xs font-normal">shares</span>
-              </div>
-            </div>
-
-            <div className="p-3 card">
-              <span className="text-[12px] text-[var(--text-3)]  font-semibold">Total Allocation</span>
-              <div className="text-xl font-semibold font-mono text-[var(--text)] mt-1">
-                ₹{num(totalPositionValue)} <span className="text-xs font-normal text-[var(--text-3)]">({positionPctOfAccount.toFixed(1)}%)</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2" style={{ borderTop: '1px solid var(--border)' }}>
-            <div>
-              <span className="text-[12px] text-[var(--text-3)]">Stop-Loss (2×ATR):</span>
-              <div className="font-mono font-semibold text-[var(--red)] text-sm">₹{num(stopLossPrice)}</div>
-              <span className="text-[12px] text-[var(--text-3)]">(-{stopLossPct.toFixed(1)}%)</span>
-            </div>
-            <div>
-              <span className="text-[12px] text-[var(--text-3)]">Target 1 (50% trim):</span>
-              <div className="font-mono font-semibold text-[var(--green)] text-sm">₹{num(target1Price)}</div>
-              <span className="text-[12px] text-[var(--text-3)]">(+{((target1Price/price - 1)*100).toFixed(1)}%)</span>
-            </div>
-            <div>
-              <span className="text-[12px] text-[var(--text-3)]">Target 2 (Runner):</span>
-              <div className="font-mono font-semibold text-[var(--green)] text-sm">₹{num(target2Price)}</div>
-              <span className="text-[12px] text-[var(--text-3)]">(+{((target2Price/price - 1)*100).toFixed(1)}%)</span>
-            </div>
-            <div>
-              <span className="text-[12px] text-[var(--text-3)]">Chandelier Trailing:</span>
-              <div className="font-mono font-semibold text-[var(--amber)] text-sm">₹{num(chandelierPrice)}</div>
-              <span className="text-[12px] text-[var(--text-3)]">(-3×ATR Trail)</span>
+          <div className="p-3 rounded-[var(--radius)]" style={{ background: 'var(--surface-2)' }}>
+            <span className="typo-caption font-semibold">Total Allocation</span>
+            <div className="text-xl font-semibold font-mono mt-1" style={{ color: isConcentrated ? 'var(--amber)' : 'var(--text)' }}>
+              ₹{Math.round(totalPositionValue).toLocaleString('en-IN')} <span className="text-xs font-normal" style={{ color: 'var(--text-3)' }}>({positionPctOfAccount.toFixed(1)}%)</span>
             </div>
           </div>
         </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-3" style={{ borderTop: '1px solid var(--border)' }}>
+          <div>
+            <span className="typo-caption block">Stop-Loss ({mode === 'atr' ? '2x ATR' : `${effectiveStopPct.toFixed(1)}%`})</span>
+            <div className="font-mono font-semibold text-[var(--red)] text-sm">₹{num(stopLossPrice)}</div>
+            <span className="typo-caption">−{(((price - stopLossPrice) / price) * 100).toFixed(1)}%</span>
+          </div>
+          <div>
+            <span className="typo-caption block">Target 1 (50% trim)</span>
+            <div className="font-mono font-semibold text-[var(--green)] text-sm">₹{num(target1Price)}</div>
+            <span className="typo-caption">+{(((target1Price - price) / price) * 100).toFixed(1)}%</span>
+          </div>
+          <div>
+            <span className="typo-caption block">Target 2 (1:{safeReward.toFixed(1)})</span>
+            <div className="font-mono font-semibold text-[var(--green)] text-sm">₹{num(target2Price)}</div>
+            <span className="typo-caption">+{(((target2Price - price) / price) * 100).toFixed(1)}%</span>
+          </div>
+          <div>
+            <span className="typo-caption block">Chandelier Trail</span>
+            <div className="font-mono font-semibold text-[var(--amber)] text-sm">₹{num(chandelierPrice)}</div>
+            <span className="typo-caption">3x ATR trail</span>
+          </div>
+        </div>
+      </div>
     </ModalShell>
   )
 }

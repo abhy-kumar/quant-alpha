@@ -7,7 +7,7 @@
 import React from 'react'
 import type { StrategyRuleConfig } from '../../types'
 import { STRATEGY_PRESETS } from '../../utils/strategyEngine'
-import { GlassCard, GlassCardHeader, GlassCardContent } from '../common/shared'
+import { GlassCard, GlassCardHeader, GlassCardContent, SegmentedControl } from '../common/shared'
 import { Sliders, Lightning, ShieldCheck, ChartLineUp, ArrowClockwise } from '@phosphor-icons/react'
 
 interface Props {
@@ -272,23 +272,12 @@ export const StrategyBuilderDrawer: React.FC<Props> = ({
                   Top {config.topN} Stocks
                 </span>
               </div>
-              <div className="grid grid-cols-4 gap-1.5">
-                {[5, 10, 15, 20].map(n => (
-                  <button
-                    key={n}
-                    aria-pressed={config.topN === n}
-                    type="button"
-                    onClick={() => onChange({ ...config, topN: n })}
-                    className={`py-1 text-xs font-mono rounded border ${
-                      config.topN === n
-                        ? 'bg-[var(--brand-soft)] text-[var(--brand-light)] border-[var(--brand)] font-semibold'
-                        : 'border-[var(--border)] text-[var(--text-3)] hover:text-[var(--text)]'
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
+              <SegmentedControl
+                label="Portfolio holdings size"
+                options={[5, 10, 15, 20].map(n => ({ key: String(n), label: String(n) }))}
+                value={String(config.topN)}
+                onChange={v => onChange({ ...config, topN: Number(v) })}
+              />
             </div>
 
             {/* Rebalance cadence */}
@@ -299,58 +288,36 @@ export const StrategyBuilderDrawer: React.FC<Props> = ({
                   {config.rebalanceDays === 10 ? 'Bi-Weekly (10d)' : config.rebalanceDays === 20 ? 'Monthly (20d)' : 'Quarterly (60d)'}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { d: 10, label: '10d' },
-                  { d: 20, label: '20d' },
-                  { d: 60, label: '60d' },
-                ].map(r => (
-                  <button
-                    key={r.d}
-                    aria-pressed={config.rebalanceDays === r.d}
-                    type="button"
-                    onClick={() => onChange({ ...config, rebalanceDays: r.d })}
-                    className={`py-1 text-xs font-mono rounded border ${
-                      config.rebalanceDays === r.d
-                        ? 'bg-[var(--brand-soft)] text-[var(--brand-light)] border-[var(--brand)] font-semibold'
-                        : 'border-[var(--border)] text-[var(--text-3)] hover:text-[var(--text)]'
-                    }`}
-                  >
-                    {r.label}
-                  </button>
-                ))}
-              </div>
+              <SegmentedControl
+                label="Rebalancing frequency"
+                options={[
+                  { key: '10', label: '10d' },
+                  { key: '20', label: '20d' },
+                  { key: '60', label: '60d' },
+                ]}
+                value={String(config.rebalanceDays)}
+                onChange={v => onChange({ ...config, rebalanceDays: Number(v) })}
+              />
             </div>
 
             {/* Weighting scheme */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span style={{ color: 'var(--text-2)' }}>Weighting Scheme</span>
-                <span className="font-mono font-semibold" style={{ color: 'var(--brand-light)' }}>
+                <span className="font-mono font-semibold" style={{ color: 'var(--brand)' }}>
                   {config.weightingScheme === 'equal' ? 'Equal Weight' : config.weightingScheme === 'volatility_parity' ? 'Vol Parity' : 'Score Weighted'}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: 'equal', label: 'Equal' },
-                  { id: 'volatility_parity', label: 'Vol Parity' },
-                  { id: 'score_weighted', label: 'Score Wt' },
-                ].map(w => (
-                  <button
-                    key={w.id}
-                    aria-pressed={config.weightingScheme === w.id}
-                    type="button"
-                    onClick={() => onChange({ ...config, weightingScheme: w.id as any })}
-                    className={`py-1 text-xs rounded border ${
-                      config.weightingScheme === w.id
-                        ? 'bg-[var(--brand-soft)] text-[var(--brand-light)] border-[var(--brand)] font-semibold'
-                        : 'border-[var(--border)] text-[var(--text-3)] hover:text-[var(--text)]'
-                    }`}
-                  >
-                    {w.label}
-                  </button>
-                ))}
-              </div>
+              <SegmentedControl
+                label="Weighting scheme"
+                options={[
+                  { key: 'equal', label: 'Equal' },
+                  { key: 'volatility_parity', label: 'Vol Parity' },
+                  { key: 'score_weighted', label: 'Score Wt' },
+                ]}
+                value={config.weightingScheme}
+                onChange={v => onChange({ ...config, weightingScheme: v as StrategyRuleConfig['weightingScheme'] })}
+              />
             </div>
 
             {/* Trailing ATR Stop */}
@@ -368,6 +335,25 @@ export const StrategyBuilderDrawer: React.FC<Props> = ({
                 step="0.5"
                 aria-label="Trailing stop in ATR multiples" value={config.stopLossAtr}
                 onChange={e => onChange({ ...config, stopLossAtr: Number(e.target.value) })}
+                className="w-full accent-[var(--brand)] cursor-pointer"
+              />
+            </div>
+
+            {/* Take Profit */}
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-xs">
+                <span style={{ color: 'var(--text-2)' }}>Take-Profit Target</span>
+                <span className="font-mono font-semibold" style={{ color: config.takeProfitPct > 0 ? 'var(--green)' : 'var(--text-3)' }}>
+                  {config.takeProfitPct > 0 ? `+${config.takeProfitPct}%` : 'Disabled'}
+                </span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="60"
+                step="5"
+                aria-label="Take profit percentage target" value={config.takeProfitPct}
+                onChange={e => onChange({ ...config, takeProfitPct: Number(e.target.value) })}
                 className="w-full accent-[var(--brand)] cursor-pointer"
               />
             </div>

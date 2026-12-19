@@ -136,6 +136,26 @@ def simulate(snapshots: dict, prices: pd.DataFrame) -> dict | None:
     proposed = select_basket(snapshots[days[-1]])
     held = set(shares)
     sessions_since = len(prices) - 1 - last_review
+    cash_share = cash / max(cash + sum(shares[t] * last_row[t] for t in shares), 1e-9)
+    cash_share = 0.0 if abs(cash_share) < 1e-12 else round(float(cash_share), 3)
+    returns = series.pct_change().dropna()
+    vol = float(returns.std(ddof=1) * np.sqrt(252)) if len(returns) > 1 else 0.0
+    nifty_series = pd.Series([p['nifty'] for p in chart])
+    nifty_mdd = float((nifty_series / nifty_series.cummax() - 1).min())
+    running_max = series.cummax()
+    nifty_max = nifty_series.cummax()
+    for idx, point in enumerate(chart):
+        point['drawdown'] = round(float((series.iloc[idx] / running_max.iloc[idx] - 1) * 100), 2)
+        point['nifty_drawdown'] = round(float((nifty_series.iloc[idx] / nifty_max.iloc[idx] - 1) * 100), 2)
+    total_holdings_value = sum(shares[t] * last_row[t] for t in shares)
+    sector_totals: dict[str, float] = {}
+    for holding in holdings:
+        weight = float(shares[holding['ticker']] * last_row[holding['ticker']] / max(cash + total_holdings_value, 1e-9))
+        holding['weight'] = round(weight, 4)
+        sector_key = holding['sector'] or 'Unknown'
+        sector_totals[sector_key] = sector_totals.get(sector_key, 0.0) + weight
+    sector_weights = {k: round(v, 4) for k, v in sorted(sector_totals.items(), key=lambda kv: -kv[1])}
+    win_rate = round(float(sum(h['return'] > 0 for h in holdings) / len(holdings)), 4) if holdings else None
     return {
         'rules': (f'Top {BASKET_SIZE} stocks rated Buy or Strong Buy with no red flags, at most {SECTOR_CAP} per sector, '
                   f'equal weight, reviewed every {REVIEW_SESSIONS} sessions, bought at the close after the rating was published, '
@@ -143,9 +163,13 @@ def simulate(snapshots: dict, prices: pd.DataFrame) -> dict | None:
         'inception': chart[0]['date'], 'through': chart[-1]['date'], 'sessions': len(chart),
         'return': round(chart[-1]['portfolio'] / 100 - 1, 4), 'nifty_return': round(chart[-1]['nifty'] / 100 - 1, 4),
         'max_drawdown': round(float((series / series.cummax() - 1).min()), 4),
+        'nifty_max_drawdown': round(nifty_mdd, 4),
+        'annualized_vol': round(vol, 4) if len(returns) > 1 else None,
+        'win_rate': win_rate,
+        'sector_weights': sector_weights,
         'reviews': reviews, 'last_review': reviews[-1]['date'],
         'sessions_to_next_review': max(0, REVIEW_SESSIONS - sessions_since),
-        'cash_share': round(cash / max(cash + sum(shares[t] * last_row[t] for t in shares), 1e-9), 3),
+        'cash_share': cash_share,
         'holdings': holdings,
         'next_basket': {'ratings_from': days[-1], 'would_add': sorted(set(proposed) - held),
                         'would_drop': sorted(held - set(proposed)), 'tickers': proposed},

@@ -1,5 +1,6 @@
 import { debtEquityRatio } from '../../utils/formatters'
-import { horizonHistory } from '../../utils/ranking'
+import { horizonHistory, HORIZON_WEIGHTS, HORIZON_MIN_COVERAGE, scoreField, convictionField, type Horizon } from '../../utils/ranking'
+import { explainRating } from '../../utils/explain'
 import { ModalShell } from '../common/ModalShell'
 import React, { useState, useMemo, useDeferredValue, useEffect, memo } from 'react'
 import type { DashboardData, ScoreHistoryItem } from '../../types'
@@ -21,11 +22,18 @@ interface Props {
   toggleWatchlist: (ticker: string) => void
   scoreHistory: Record<string, ScoreHistoryItem[]>
   flashTickers?: Record<string, 'up'|'down'>
+  horizon?: Horizon
+  setHorizon?: (h: Horizon) => void
   isLoggedIn?: boolean
   onRequestSignIn?: () => void
 }
 
+const SIGNAL_TOTAL = 9
 const CONVICTION_OPTIONS = ['Strong Buy', 'Buy', 'Hold', 'Caution', 'Avoid', 'Insufficient data']
+
+function isFiniteNum(v: unknown): v is number {
+  return v != null && v !== '' && Number.isFinite(Number(v))
+}
 
 interface RowProps {
   row: DashboardData
@@ -34,6 +42,7 @@ interface RowProps {
   isChecked: boolean
   isWatched: boolean
   isLoggedIn: boolean
+  horizonMode: Horizon
   scoreCol: string
   convCol: string
   scoreHistory: Record<string, ScoreHistoryItem[]>
@@ -49,10 +58,12 @@ interface RowProps {
 
 const ScreenerRow = memo(function ScreenerRow({
   row, isExpanded, flashColor, isChecked, isWatched,
-  isLoggedIn, scoreCol, convCol, scoreHistory,
+  isLoggedIn, horizonMode, scoreCol, convCol, scoreHistory,
   onToggleExpand, onSelect, onToggleCompare, onToggleWatchlist,
   onThesis, onSizer, onRadar, onFactsheet,
 }: RowProps) {
+  const rowExplanation = isExpanded && isLoggedIn ? explainRating(row, horizonMode) : null
+  const neutralCount = row.Bull_Count != null && row.Bear_Count != null ? Math.max(0, SIGNAL_TOTAL - row.Bull_Count - row.Bear_Count) : '-'
   return (
     <React.Fragment>
       <tr
@@ -95,7 +106,7 @@ const ScreenerRow = memo(function ScreenerRow({
         </td>
         {isLoggedIn && <td className={`py-2 px-2 text-right font-medium font-mono ${scoreColor((row as any)[scoreCol])}`}>{num((row as any)[scoreCol])}</td>}
         <td className="py-2 px-2 text-center">
-          <MiniSparkline values={horizonHistory(scoreHistory[row.Ticker] || [], row.Ranking_Version, scoreCol === 'Composite_Score_Long' ? 'long' : 'short').slice(-10).map(s => s.composite)} ticker={row.Ticker} />
+          <MiniSparkline values={horizonHistory(scoreHistory[row.Ticker] || [], row.Ranking_Version, horizonMode).slice(-10).map(s => s.composite)} ticker={row.Ticker} />
         </td>
         <td className={`py-2 px-2 text-right font-medium font-mono hidden md:table-cell ${scoreColor(row.Tech_Score)}`}>{num(row.Tech_Score)}</td>
         <td className={`py-2 px-2 text-right font-medium font-mono hidden lg:table-cell`}>{num(row.Fund_Score)}</td>
@@ -129,13 +140,21 @@ const ScreenerRow = memo(function ScreenerRow({
         </td>
       </tr>
       <tr>
-        <td colSpan={16} style={{ padding: 0, border: 'none' }}>
+        <td colSpan={isLoggedIn ? 17 : 15} style={{ padding: 0, border: 'none' }}>
           <div style={{
-            maxHeight: isExpanded ? 800 : 0,
+            maxHeight: isExpanded ? 920 : 0,
             overflow: 'hidden',
             transition: 'max-height var(--dur-slow) var(--ease-out)',
           }}>
             <div className="p-6" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--glass-border)' }}>
+              {rowExplanation && (
+                <div className="mb-4 p-3 rounded-xl text-xs" style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text-2)' }}>
+                  <span className="font-semibold" style={{ color: 'var(--text)' }}>{rowExplanation.headline}</span>
+                  {rowExplanation.points.length > 0 && (
+                    <span className="ml-1">{rowExplanation.points.join(' ')}</span>
+                  )}
+                </div>
+              )}
               {/* Forensic Red Flags Alert */}
               {row.Red_Flags && row.Red_Flags.length > 0 && (
                 <div className="mb-4 p-2.5 rounded-xl bg-[var(--amber-bg)] border border-[var(--border)] text-xs text-[var(--amber)] flex items-center gap-2">
@@ -218,7 +237,7 @@ const ScreenerRow = memo(function ScreenerRow({
                     <span className="font-medium font-mono" style={{color:'var(--green)'}}>{row.Bull_Count ?? '-'}</span>
                     <span style={{ color: 'var(--text-3)' }}>/</span>
                     <span style={{ color: 'var(--text-3)' }}>Neutral</span>
-                    <span className="font-medium font-mono" style={{color:'var(--text-2)'}}>{row.Bull_Count != null && row.Bear_Count != null ? 15 - row.Bull_Count - row.Bear_Count : '-'}</span>
+                    <span className="font-medium font-mono" style={{color:'var(--text-2)'}}>{neutralCount}</span>
                     <span style={{ color: 'var(--text-3)' }}>/</span>
                     <span style={{ color: 'var(--text-3)' }}>Bear</span>
                     <span className="font-medium font-mono" style={{color:'var(--red)'}}>{row.Bear_Count ?? '-'}</span>
@@ -251,11 +270,25 @@ const ScreenerRow = memo(function ScreenerRow({
   )
 })
 
-export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist, scoreHistory, flashTickers = {}, isLoggedIn = true, onRequestSignIn }: Props) {
+export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist, scoreHistory, flashTickers = {}, horizon, setHorizon, isLoggedIn = true, onRequestSignIn }: Props) {
   const [expandedRow, setExpandedRow] = useState<string | null>(null)
-  const [sortKey, setSortKey] = useState<string>(() => isLoggedIn ? 'Composite_Score_Tech' : 'Ticker')
+  const [localHorizon, setLocalHorizon] = useState<Horizon>('balanced')
+  const horizonMode: Horizon = horizon ?? localHorizon
+  const changeHorizon = (next: Horizon) => {
+    if (setHorizon) setHorizon(next)
+    else setLocalHorizon(next)
+    if (isLoggedIn) {
+      setSortKey(scoreField(next))
+      setSortDir('desc')
+    }
+    setCurrentPage(1)
+  }
+  const [sortKey, setSortKey] = useState<string>(() => isLoggedIn ? scoreField(horizon ?? 'balanced') : 'Ticker')
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>(() => isLoggedIn ? 'desc' : 'asc')
   const [showFilters, setShowFilters] = useState(false)
+  const [watchlistOnly, setWatchlistOnly] = useState(false)
+  const [hideFlagged, setHideFlagged] = useState(false)
+  const [eligibleOnly, setEligibleOnly] = useState(false)
   const [isCompact, setIsCompact] = useState(() => window.matchMedia('(max-width: 639px)').matches)
   useEffect(() => {
     const media = window.matchMedia('(max-width: 639px)')
@@ -265,7 +298,6 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
   }, [])
   const [searchQuery, setSearchQuery] = useState('')
   const deferredSearch = useDeferredValue(searchQuery)
-  const [horizonMode, setHorizonMode] = useState<'short' | 'long'>('short')
   const [compareTickers, setCompareTickers] = useState<string[]>([])
   const [isCompareOpen, setIsCompareOpen] = useState(false)
   const [thesisAsset, setThesisAsset] = useState<DashboardData | null>(null)
@@ -273,19 +305,10 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
   const [radarAsset, setRadarAsset] = useState<DashboardData | null>(null)
   const [factsheetAsset, setFactsheetAsset] = useState<DashboardData | null>(null)
 
-  // Active score and conviction column names driven by the horizon toggle
-  const scoreCol   = horizonMode === 'long' ? 'Composite_Score_Long' : 'Composite_Score_Tech'
-  const convCol    = horizonMode === 'long' ? 'Conviction_Long'      : 'Tactical_Conviction'
-
-  useEffect(() => {
-    if (!isLoggedIn) {
-      setSortKey('Ticker')
-      setSortDir('asc')
-    } else {
-      setSortKey(horizonMode === 'long' ? 'Composite_Score_Long' : 'Composite_Score_Tech')
-      setSortDir('desc')
-    }
-  }, [isLoggedIn, horizonMode])
+  const scoreCol = scoreField(horizonMode)
+  const convCol = convictionField(horizonMode)
+  const effectiveSortKey = !isLoggedIn && (sortKey === scoreCol || sortKey === convCol) ? 'Ticker' : sortKey
+  const effectiveSortDir = !isLoggedIn && (sortKey === scoreCol || sortKey === convCol) ? 'asc' : sortDir
 
   const [minComposite, setMinComposite] = useState(0)
   const [minPiotroski, setMinPiotroski] = useState(0)
@@ -324,7 +347,7 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
   }, [uniqueData])
 
   const handleSort = (key: string) => {
-    if (sortKey === key) setSortDir(d => d === 'asc' ? 'desc' : 'asc')
+    if (effectiveSortKey === key) setSortDir(d => d === 'asc' ? 'desc' : 'asc')
     else {
       setSortKey(key)
       setSortDir(key === 'Ticker' || key === 'Sector' ? 'asc' : 'desc')
@@ -332,40 +355,47 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
   }
 
   const filteredData = useMemo(() => {
-    const stringFields = new Set(['Ticker', 'Sector', 'Conviction', 'Conviction_Long', 'Industry', 'Long_Name', 'ST_Signal'])
+    const stringFields = new Set(['Ticker', 'Sector', 'Conviction', 'Conviction_Long', 'Tactical_Conviction', 'Industry', 'Long_Name', 'ST_Signal'])
+    const watchSet = new Set(watchlist)
     const arr = uniqueData.filter(d => {
+      if (watchlistOnly && !watchSet.has(d.Ticker)) return false
+      if (hideFlagged && d.Red_Flags && d.Red_Flags.length > 0) return false
+      if (eligibleOnly && d.Ranking_Eligible?.[horizonMode] !== true) return false
       if (deferredSearch) {
         const q = deferredSearch.toUpperCase()
-        if (!d.Ticker.replace('.NS','').includes(q) && !(d.Long_Name||'').toUpperCase().includes(q)) return false
+        if (!d.Ticker.replace('.NS', '').includes(q) && !(d.Long_Name || '').toUpperCase().includes(q) && !(d.Sector || '').toUpperCase().includes(q)) return false
       }
-      if (Number(d[scoreCol as keyof DashboardData]) < minComposite) return false
-      if (Number(d.Piotroski_F) < minPiotroski) return false
-      if (minValue > 0 && Number(d.Value_Score) < minValue) return false
-      if (maxBeta < 3 && Number(d.Beta) > maxBeta) return false
+      if (minComposite > 0 && (!isFiniteNum(d[scoreCol as keyof DashboardData]) || Number(d[scoreCol as keyof DashboardData]) < minComposite)) return false
+      if (minPiotroski > 0 && (!isFiniteNum(d.Piotroski_F) || Number(d.Piotroski_F) < minPiotroski)) return false
+      if (minValue > 0 && (!isFiniteNum(d.Value_Score) || Number(d.Value_Score) < minValue)) return false
+      if (maxBeta < 3 && (!isFiniteNum(d.Beta) || Number(d.Beta) > maxBeta)) return false
       if (selectedSectors.length > 0 && !selectedSectors.includes(d.Sector)) return false
-      if (selectedConvictions.length > 0 && !selectedConvictions.includes((d as any)[convCol])) return false
-      if (minMarketCap > 0 && Number(d.Market_Cap_B) < minMarketCap) return false
+      if (selectedConvictions.length > 0 && !selectedConvictions.includes(String((d as unknown as Record<string, unknown>)[convCol] ?? ''))) return false
+      if (minMarketCap > 0 && (!isFiniteNum(d.Market_Cap_B) || Number(d.Market_Cap_B) < minMarketCap)) return false
       if (maxDE < 999 && (debtEquityRatio(d.Debt_to_Equity) ?? Infinity) > maxDE) return false
-      if (minROE > 0 && Number(d['ROE_%']) < minROE) return false
-      if (maxPE < 999 && (Number(d['P/E']) > maxPE || Number(d['P/E']) <= 0)) return false
-      if (minRSI > 0 && Number(d.RSI_Value) < minRSI) return false
-      if (maxRSI < 100 && Number(d.RSI_Value) > maxRSI) return false
+      if (minROE > 0 && (!isFiniteNum(d['ROE_%']) || Number(d['ROE_%']) < minROE)) return false
+      if (maxPE < 999 && (!isFiniteNum(d['P/E']) || Number(d['P/E']) > maxPE || Number(d['P/E']) <= 0)) return false
+      if (minRSI > 0 && (!isFiniteNum(d.RSI_Value) || Number(d.RSI_Value) < minRSI)) return false
+      if (maxRSI < 100 && (!isFiniteNum(d.RSI_Value) || Number(d.RSI_Value) > maxRSI)) return false
       return true
     })
     arr.sort((a, b) => {
-      const av = (a as any)[sortKey]
-      const bv = (b as any)[sortKey]
-      if (stringFields.has(sortKey)) {
-        return sortDir === 'asc' ? String(av || '').localeCompare(String(bv || '')) : String(bv || '').localeCompare(String(av || ''))
+      const av = (a as unknown as Record<string, unknown>)[effectiveSortKey]
+      const bv = (b as unknown as Record<string, unknown>)[effectiveSortKey]
+      if (stringFields.has(effectiveSortKey)) {
+        return effectiveSortDir === 'asc'
+          ? String(av || '').localeCompare(String(bv || ''))
+          : String(bv || '').localeCompare(String(av || ''))
       }
-      return (sortDir === 'asc' ? (Number(av) || 0) - (Number(bv) || 0) : (Number(bv) || 0) - (Number(av) || 0)) || a.Ticker.localeCompare(b.Ticker)
+      const aOk = isFiniteNum(av)
+      const bOk = isFiniteNum(bv)
+      if (!aOk && !bOk) return a.Ticker.localeCompare(b.Ticker)
+      if (!aOk) return 1
+      if (!bOk) return -1
+      return (effectiveSortDir === 'asc' ? Number(av) - Number(bv) : Number(bv) - Number(av)) || a.Ticker.localeCompare(b.Ticker)
     })
     return arr
-  }, [uniqueData, sortKey, sortDir, minComposite, minPiotroski, selectedSectors, selectedConvictions, minMarketCap, maxDE, minROE, maxPE, minRSI, maxRSI, deferredSearch, minValue, maxBeta, scoreCol, convCol])
-
-  useEffect(() => {
-    setCurrentPage(1)
-  }, [deferredSearch, minComposite, minPiotroski, selectedSectors, selectedConvictions, minMarketCap, maxDE, minROE, maxPE, minRSI, maxRSI, minValue, maxBeta, horizonMode, pageSize])
+  }, [uniqueData, watchlist, watchlistOnly, hideFlagged, eligibleOnly, horizonMode, effectiveSortKey, effectiveSortDir, minComposite, minPiotroski, selectedSectors, selectedConvictions, minMarketCap, maxDE, minROE, maxPE, minRSI, maxRSI, deferredSearch, minValue, maxBeta, scoreCol, convCol])
 
   const totalPages = Math.max(1, Math.ceil(filteredData.length / pageSize))
   const validCurrentPage = Math.min(currentPage, totalPages)
@@ -378,7 +408,8 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
   const activeFilterCount = [
     minComposite > 0, minPiotroski > 0, minValue > 0, maxBeta < 3,
     selectedSectors.length > 0, selectedConvictions.length > 0, minMarketCap > 0,
-    maxDE < 999, minROE > 0, maxPE < 999, minRSI > 0, maxRSI < 100, searchQuery.length > 0
+    maxDE < 999, minROE > 0, maxPE < 999, minRSI > 0, maxRSI < 100,
+    searchQuery.length > 0, watchlistOnly, hideFlagged, eligibleOnly,
   ].filter(Boolean).length
 
   const [activePreset, setActivePreset] = useState<string | null>(null)
@@ -388,57 +419,21 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
       clearFilters()
       return
     }
+    setMinComposite(0); setMinPiotroski(0); setMinValue(0); setMaxBeta(3)
+    setSelectedSectors([]); setSelectedConvictions([]); setMinMarketCap(0); setMaxDE(999)
+    setMinROE(0); setMaxPE(999); setMinRSI(0); setMaxRSI(100); setHideFlagged(false); setEligibleOnly(false)
     setActivePreset(presetKey)
+    setCurrentPage(1)
     if (presetKey === 'buffett') {
-      setMinComposite(6.5)
-      setMinPiotroski(7)
-      setMinROE(20)
-      setMaxDE(0.6)
-      setMaxPE(40)
-      setMinValue(0)
-      setMaxBeta(3)
-      setMinRSI(0)
-      setMaxRSI(100)
+      setMinComposite(6.5); setMinPiotroski(7); setMinROE(20); setMaxDE(0.6); setMaxPE(40); setHideFlagged(true)
     } else if (presetKey === 'minervini') {
-      setMinComposite(6.0)
-      setMinPiotroski(5)
-      setMinROE(10)
-      setMaxDE(999)
-      setMaxPE(60)
-      setMinValue(0)
-      setMaxBeta(2.5)
-      setMinRSI(55)
-      setMaxRSI(100)
+      setMinComposite(6.0); setMinPiotroski(5); setMinROE(10); setMaxPE(60); setMaxBeta(2.5); setMinRSI(55)
     } else if (presetKey === 'pead') {
-      setMinComposite(6.5)
-      setMinPiotroski(6)
-      setMinROE(15)
-      setMaxDE(1.5)
-      setMaxPE(35)
-      setMinValue(5.0)
-      setMaxBeta(3)
-      setMinRSI(0)
-      setMaxRSI(100)
+      setMinComposite(6.5); setMinPiotroski(6); setMinROE(15); setMaxDE(1.5); setMaxPE(35); setMinValue(5.0)
     } else if (presetKey === 'defensive') {
-      setMinComposite(5.5)
-      setMinPiotroski(6)
-      setMinROE(12)
-      setMaxDE(0.5)
-      setMaxPE(30)
-      setMinValue(0)
-      setMaxBeta(0.8)
-      setMinRSI(0)
-      setMaxRSI(100)
+      setMinComposite(5.5); setMinPiotroski(6); setMinROE(12); setMaxDE(0.5); setMaxPE(30); setMaxBeta(0.8); setHideFlagged(true)
     } else if (presetKey === 'value') {
-      setMinComposite(6.0)
-      setMinPiotroski(6)
-      setMinROE(12)
-      setMaxDE(0.5)
-      setMaxPE(20)
-      setMinValue(7.0)
-      setMaxBeta(3)
-      setMinRSI(0)
-      setMaxRSI(100)
+      setMinComposite(6.0); setMinPiotroski(6); setMinROE(12); setMaxDE(0.5); setMaxPE(20); setMinValue(7.0)
     }
   }
 
@@ -446,7 +441,19 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
     setMinComposite(0); setMinPiotroski(0); setMinValue(0); setMaxBeta(3)
     setSelectedSectors([]); setSelectedConvictions([]); setMinMarketCap(0); setMaxDE(999)
     setMinROE(0); setMaxPE(999); setMinRSI(0); setMaxRSI(100); setSearchQuery('')
-    setActivePreset(null)
+    setWatchlistOnly(false); setHideFlagged(false); setEligibleOnly(false)
+    setActivePreset(null); setCurrentPage(1)
+  }
+
+  const peersFor = (asset: DashboardData | null) => {
+    if (!asset || !asset.Sector || asset.Sector === 'Unknown') return []
+    return [
+      asset,
+      ...data
+        .filter(d => d.Sector === asset.Sector && d.Ticker !== asset.Ticker)
+        .sort((a, b) => Number(b.Market_Cap_B || 0) - Number(a.Market_Cap_B || 0))
+        .slice(0, 5),
+    ]
   }
 
   const toggleSector = (s: string) => setSelectedSectors(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])
@@ -456,32 +463,24 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
     <div className="space-y-4">
       {/* Algorithm Info + Horizon Toggle */}
       <div className="card p-4" style={{ borderRadius: 'var(--radius-lg)' }}>
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <span className="section-label" style={{ color: 'var(--brand)' }}>Scoring Model</span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <SegmentedControl
+              label="Scoring horizon"
               options={[
-                { key: 'short', label: 'Short-Term' },
-                { key: 'long',  label: 'Long-Term (1M to 6M)' },
+                { key: 'short', label: 'Short-term' },
+                { key: 'balanced', label: 'Balanced' },
+                { key: 'long', label: 'Long-term' },
               ]}
               value={horizonMode}
-              onChange={(v) => {
-                setHorizonMode(v as 'short' | 'long')
-                // Switch default sort to the matching score column if logged in
-                if (isLoggedIn) {
-                  setSortKey(v === 'long' ? 'Composite_Score_Long' : 'Composite_Score_Tech')
-                  setSortDir('desc')
-                }
-              }}
+              onChange={(v) => changeHorizon(v as Horizon)}
             />
-            <span className="text-xs hidden sm:inline" style={{ color: 'var(--text-3)' }}>Quality, value, momentum, trend and stability</span>
+            <span className="text-xs hidden md:inline" style={{ color: 'var(--text-3)' }}>Quality, value, momentum, trend and stability</span>
           </div>
         </div>
         <div className="grid grid-cols-5 gap-3 text-center">
-          {(horizonMode === 'short'
-            ? [['Quality', 15], ['Value', 10], ['Momentum', 35], ['Trend', 25], ['Stability', 15]]
-            : [['Quality', 35], ['Value', 30], ['Momentum', 15], ['Trend', 5], ['Stability', 15]]
-          ).map(([label, weight]) => (
+          {HORIZON_WEIGHTS[horizonMode].map(({ label, weight }) => (
             <div key={label} className="flex flex-col items-center">
               <span className="text-sm font-mono font-medium" style={{ color: 'var(--brand)' }}>{weight}%</span>
               <span className="text-[12px] mt-0.5" style={{ color: 'var(--text-3)' }}>{label}</span>
@@ -489,11 +488,7 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
           ))}
         </div>
         <div className="mt-3 pt-2 flex flex-wrap gap-3 text-[12px]" style={{ borderTop: '1px solid var(--glass-border)', color: 'var(--text-3)' }}>
-          {horizonMode === 'short' ? (
-            <span>Recommendations require at least 70% data coverage.</span>
-          ) : (
-            <span>Recommendations require at least 75% data coverage.</span>
-          )}
+          <span>Recommendations require at least {HORIZON_MIN_COVERAGE[horizonMode]}% data coverage.</span>
         </div>
       </div>
 
@@ -508,13 +503,25 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
         </div>
         <div className="flex items-center gap-2">
           <button
+            type="button"
+            aria-pressed={watchlistOnly}
+            onClick={() => { setWatchlistOnly(v => !v); setCurrentPage(1) }}
+            className="btn-glass text-xs"
+            style={watchlistOnly ? { background: 'var(--brand-soft)', borderColor: 'var(--brand)', color: 'var(--brand)' } : undefined}
+          >
+            <Star size={14} weight={watchlistOnly ? 'fill' : 'regular'} />
+            <span className="hidden sm:inline">Watchlist</span>
+            {watchlist.length > 0 && <span className="font-mono">{watchlist.length}</span>}
+          </button>
+          <button
             onClick={() => {
               const exportData = filteredData.map(d => ({
                 Ticker: d.Ticker,
                 Company: d.Long_Name || d.Ticker,
                 Sector: d.Sector,
-                Score: horizonMode === 'long' ? d.Composite_Score_Long : d.Composite_Score_Tech,
-                Conviction: horizonMode === 'long' ? d.Conviction_Long : d.Conviction,
+                Horizon: horizonMode,
+                Score: d[scoreCol as keyof DashboardData],
+                Conviction: d[convCol as keyof DashboardData],
                 Price: d.Price,
                 Change_Pct: d["1d_Chg_%"],
                 Tech_Score: d.Tech_Score,
@@ -583,7 +590,7 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
               {[
                 { id: 'buffett', label: 'Buffett-Munger Quality', desc: 'ROE > 20%, F-Score >= 7, Low Debt' },
                 { id: 'minervini', label: 'Minervini Stage 2', desc: 'RSI > 55, High Momentum Stage 2' },
-                { id: 'pead', label: 'PEAD Momentum', desc: 'Accelerating growth, SUE & Value' },
+                { id: 'pead', label: 'Quality & Value', desc: 'ROE > 15%, F-Score >= 6, P/E <= 35, Value >= 5' },
                 { id: 'defensive', label: 'Defensive Low-Beta', desc: 'Beta < 0.8, High quality & safety' },
                 { id: 'value', label: 'Deep Value Moats', desc: 'P/E < 20, High Value Score & ROCE' },
               ].map(p => (
@@ -680,13 +687,25 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
               </div>
             </div>
             )}
+            {isLoggedIn && (
+            <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap gap-5 pt-2" style={{ borderTop: '1px solid var(--border)' }}>
+              <label className="inline-flex items-center gap-2 text-xs cursor-pointer" style={{ color: 'var(--text-2)' }}>
+                <input type="checkbox" checked={hideFlagged} onChange={e => { setHideFlagged(e.target.checked); setCurrentPage(1) }} />
+                Hide stocks with risk flags
+              </label>
+              <label className="inline-flex items-center gap-2 text-xs cursor-pointer" style={{ color: 'var(--text-2)' }}>
+                <input type="checkbox" checked={eligibleOnly} onChange={e => { setEligibleOnly(e.target.checked); setCurrentPage(1) }} />
+                Eligible for rating only
+              </label>
+            </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* Mobile Slide-Up Filter Drawer */}
       {showFilters && isCompact && (
-        <ModalShell title="Filters" onClose={() => setShowFilters(false)} className="max-w-md p-5">
+        <ModalShell title="Filters" onClose={() => setShowFilters(false)} className="max-w-md p-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <span className="section-label" style={{ color: 'var(--brand)' }}>Filter Securities</span>
@@ -731,6 +750,36 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
                 <label className="text-xs mb-1.5 block" style={{ color: 'var(--text-2)' }}>Max Beta: <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{maxBeta >= 3 ? 'Any' : maxBeta.toFixed(1)}</span></label>
                 <input aria-label="Maximum beta" type="range" min="0" max="3" step="0.1" value={maxBeta} onChange={e => setMaxBeta(Number(e.target.value) >= 2.9 ? 3 : Number(e.target.value))} className="w-full" />
               </div>
+              <div>
+                <label className="text-xs mb-1.5 block" style={{ color: 'var(--text-2)' }}>Min ROE: <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{minROE > 0 ? `${minROE}%` : 'Any'}</span></label>
+                <input aria-label="Minimum return on equity" type="range" min="0" max="35" step="5" value={minROE} onChange={e => setMinROE(Number(e.target.value))} className="w-full" />
+              </div>
+              <div>
+                <label className="text-xs mb-1.5 block" style={{ color: 'var(--text-2)' }}>Max P/E: <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{maxPE >= 999 ? 'Any' : maxPE}</span></label>
+                <input aria-label="Maximum price to earnings" type="range" min="10" max="100" step="5" value={maxPE >= 999 ? 100 : maxPE} onChange={e => setMaxPE(Number(e.target.value) >= 100 ? 999 : Number(e.target.value))} className="w-full" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs mb-1.5 block" style={{ color: 'var(--text-2)' }}>Min RSI: {minRSI > 0 ? minRSI : 'Any'}</label>
+                  <input aria-label="Minimum RSI" type="range" min="0" max="70" step="5" value={minRSI} onChange={e => setMinRSI(Number(e.target.value))} className="w-full" />
+                </div>
+                <div>
+                  <label className="text-xs mb-1.5 block" style={{ color: 'var(--text-2)' }}>Max RSI: {maxRSI < 100 ? maxRSI : 'Any'}</label>
+                  <input aria-label="Maximum RSI" type="range" min="30" max="100" step="5" value={maxRSI} onChange={e => setMaxRSI(Number(e.target.value))} className="w-full" />
+                </div>
+              </div>
+              {isLoggedIn && (
+                <div className="flex flex-col gap-2">
+                  <label className="inline-flex items-center gap-2 text-xs" style={{ color: 'var(--text-2)' }}>
+                    <input type="checkbox" checked={hideFlagged} onChange={e => setHideFlagged(e.target.checked)} />
+                    Hide stocks with risk flags
+                  </label>
+                  <label className="inline-flex items-center gap-2 text-xs" style={{ color: 'var(--text-2)' }}>
+                    <input type="checkbox" checked={eligibleOnly} onChange={e => setEligibleOnly(e.target.checked)} />
+                    Eligible for rating only
+                  </label>
+                </div>
+              )}
 
               <div>
                 <label className="text-xs mb-2 block font-medium" style={{ color: 'var(--text-2)' }}>Sectors</label>
@@ -792,21 +841,21 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
               <th className="py-2 px-2 text-center w-8" style={{ color: 'var(--text-3)' }}>
                 <span title="Select up to 4 stocks to compare"><Scales size={14} /></span>
               </th>
-              <SortHeader field="Ticker" className="sticky left-0 z-10 bg-[var(--surface-2)]" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}>Ticker</SortHeader>
-              <SortHeader field="Sector" className="hidden md:table-cell" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.sector">Sector</InfoTooltip></SortHeader>
-              <SortHeader field="Price" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.price">Price</InfoTooltip></SortHeader>
-              <SortHeader field="1d_Chg_%" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.1d">1D</InfoTooltip></SortHeader>
-              {isLoggedIn && <SortHeader field={scoreCol} align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.score">{horizonMode === 'long' ? 'Long Score' : 'Score'}</InfoTooltip></SortHeader>}
+              <SortHeader field="Ticker" className="sticky left-0 z-10 bg-[var(--surface-2)]" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}>Ticker</SortHeader>
+              <SortHeader field="Sector" className="hidden md:table-cell" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.sector">Sector</InfoTooltip></SortHeader>
+              <SortHeader field="Price" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.price">Price</InfoTooltip></SortHeader>
+              <SortHeader field="1d_Chg_%" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.1d">1D</InfoTooltip></SortHeader>
+              {isLoggedIn && <SortHeader field={scoreCol} align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.score">{horizonMode === 'long' ? 'Long Score' : horizonMode === 'balanced' ? 'Balanced' : 'Short Score'}</InfoTooltip></SortHeader>}
               <th className="py-2 px-2 typo-table-head text-center"><InfoTooltip id="screener.trend">Trend</InfoTooltip></th>
-              <SortHeader field="Tech_Score" className="hidden md:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.tech">Tech</InfoTooltip></SortHeader>
-              <SortHeader field="Fund_Score" className="hidden lg:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.fund">Fund</InfoTooltip></SortHeader>
-              <SortHeader field="Research_Score" className="hidden lg:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.research">Research</InfoTooltip></SortHeader>
-              <SortHeader field="Piotroski_F" className="hidden lg:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.fscore">F-Score</InfoTooltip></SortHeader>
-              <SortHeader field="Momentum_12M" className="hidden xl:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.12m-mom">12M Mom</InfoTooltip></SortHeader>
-              <SortHeader field="Value_Score" className="hidden xl:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.value">Value</InfoTooltip></SortHeader>
-              <SortHeader field="Beta" className="hidden xl:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.beta">Beta</InfoTooltip></SortHeader>
-              <SortHeader field="P/E" className="hidden xl:table-cell" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.pe">P/E</InfoTooltip></SortHeader>
-              {isLoggedIn && <SortHeader field={convCol} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}><InfoTooltip id="screener.conv">{horizonMode === 'long' ? 'L-Conv' : 'Conv'}</InfoTooltip></SortHeader>}
+              <SortHeader field="Tech_Score" className="hidden md:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.tech">Tech</InfoTooltip></SortHeader>
+              <SortHeader field="Fund_Score" className="hidden lg:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.fund">Fund</InfoTooltip></SortHeader>
+              <SortHeader field="Research_Score" className="hidden lg:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.research">Research</InfoTooltip></SortHeader>
+              <SortHeader field="Piotroski_F" className="hidden lg:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.fscore">F-Score</InfoTooltip></SortHeader>
+              <SortHeader field="Momentum_12M" className="hidden xl:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.12m-mom">12M Mom</InfoTooltip></SortHeader>
+              <SortHeader field="Value_Score" className="hidden xl:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.value">Value</InfoTooltip></SortHeader>
+              <SortHeader field="Beta" className="hidden xl:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.beta">Beta</InfoTooltip></SortHeader>
+              <SortHeader field="P/E" className="hidden xl:table-cell" align="right" sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.pe">P/E</InfoTooltip></SortHeader>
+              {isLoggedIn && <SortHeader field={convCol} sortKey={effectiveSortKey} sortDir={effectiveSortDir} onSort={handleSort}><InfoTooltip id="screener.conv">{horizonMode === 'long' ? 'L-Conv' : horizonMode === 'balanced' ? 'Rating' : 'S-Conv'}</InfoTooltip></SortHeader>}
               <th className="py-2 px-2"></th>
             </tr>
           </thead>
@@ -820,6 +869,7 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
                 isChecked={compareTickers.includes(row.Ticker)}
                 isWatched={watchlist.includes(row.Ticker)}
                 isLoggedIn={isLoggedIn}
+                horizonMode={horizonMode}
                 scoreCol={scoreCol}
                 convCol={convCol}
                 scoreHistory={scoreHistory}
@@ -847,8 +897,8 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
             overflow: 'hidden',
             background: expandedRow === row.Ticker
               ? 'var(--glass-bg-strong)'
-              : flashTickers[row.Ticker] === 'up' ? 'rgba(74, 222, 128, 0.06)'
-              : flashTickers[row.Ticker] === 'down' ? 'rgba(248, 113, 113, 0.06)'
+              : flashTickers[row.Ticker] === 'up' ? 'var(--green-bg)'
+              : flashTickers[row.Ticker] === 'down' ? 'var(--red-bg)'
               : undefined,
             boxShadow: expandedRow === row.Ticker ? 'var(--glass-shadow-lg)' : undefined,
           }}>
@@ -962,9 +1012,9 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
                             key={label as string}
                             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-medium"
                             style={{
-                              background: bullish ? 'rgba(74,222,128,0.10)' : bearish ? 'rgba(248,113,113,0.10)' : 'var(--glass-bg-subtle)',
+                              background: bullish ? 'var(--green-bg)' : bearish ? 'var(--red-bg)' : 'var(--glass-bg-subtle)',
                               color: bullish ? 'var(--green)' : bearish ? 'var(--red)' : 'var(--text-3)',
-                              border: `1px solid ${bullish ? 'rgba(74,222,128,0.18)' : bearish ? 'rgba(248,113,113,0.18)' : 'var(--glass-border)'}`,
+                              border: '1px solid var(--border)',
                             }}
                           >
                             <InfoTooltip id={tooltipId as string}>{label as string}</InfoTooltip>
@@ -1065,17 +1115,21 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
             {totalPages > 1 && (
               <div className="flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={() => setCurrentPage(1)}
                   disabled={validCurrentPage === 1}
-                  className="btn-glass p-1.5 rounded-lg disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="icon-button"
+                  aria-label="First page"
                   title="First Page"
                 >
                   <CaretDoubleLeft size={14} />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                   disabled={validCurrentPage === 1}
-                  className="btn-glass p-1.5 rounded-lg disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="icon-button"
+                  aria-label="Previous page"
                   title="Previous Page"
                 >
                   <CaretLeft size={14} />
@@ -1084,17 +1138,21 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
                   Page <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{validCurrentPage}</span> of <span className="font-mono font-semibold">{totalPages}</span>
                 </span>
                 <button
+                  type="button"
                   onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                   disabled={validCurrentPage === totalPages}
-                  className="btn-glass p-1.5 rounded-lg disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="icon-button"
+                  aria-label="Next page"
                   title="Next Page"
                 >
                   <CaretRight size={14} />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setCurrentPage(totalPages)}
                   disabled={validCurrentPage === totalPages}
-                  className="btn-glass p-1.5 rounded-lg disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="icon-button"
+                  aria-label="Last page"
                   title="Last Page"
                 >
                   <CaretDoubleRight size={14} />
@@ -1134,9 +1192,10 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
               Compare Selected
             </button>
             <button
+              type="button"
               onClick={() => setCompareTickers([])}
-              className="p-1.5 rounded-lg transition-colors text-xs hover:bg-white/10"
-              style={{ color: 'var(--text-3)' }}
+              className="icon-button"
+              aria-label="Clear comparison selection"
               title="Clear selection"
             >
               <X size={16} />
@@ -1160,7 +1219,7 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
         asset={thesisAsset}
         isOpen={thesisAsset !== null}
         onClose={() => setThesisAsset(null)}
-        peerGroup={thesisAsset ? data.filter(d => d.Sector === thesisAsset.Sector).slice(0, 5) : []}
+        peerGroup={peersFor(thesisAsset)}
       />
 
       {/* Position Sizer & Risk Management Calculator Modal */}
@@ -1175,7 +1234,7 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
         asset={radarAsset}
         isOpen={radarAsset !== null}
         onClose={() => setRadarAsset(null)}
-        peerGroup={radarAsset ? data.filter(d => d.Sector === radarAsset.Sector).slice(0, 5) : []}
+        peerGroup={peersFor(radarAsset)}
       />
 
       {/* 1-Click Institutional Equity Factsheet PDF Modal */}
@@ -1183,7 +1242,7 @@ export default function ScreenerTab({ data, onSelect, watchlist, toggleWatchlist
         asset={factsheetAsset}
         isOpen={factsheetAsset !== null}
         onClose={() => setFactsheetAsset(null)}
-        peerGroup={factsheetAsset ? data.filter(d => d.Sector === factsheetAsset.Sector).slice(0, 5) : []}
+        peerGroup={peersFor(factsheetAsset)}
       />
     </div>
   )

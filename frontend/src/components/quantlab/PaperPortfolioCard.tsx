@@ -1,8 +1,8 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { ChartLineUp } from '@phosphor-icons/react'
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
+import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
 import type { PaperPortfolio } from '../../types'
-import { GlassCard, GlassCardHeader, GlassCardContent, GlassCardFooter } from '../common/shared'
+import { GlassCard, GlassCardHeader, GlassCardContent, GlassCardFooter, SegmentedControl } from '../common/shared'
 import { getBadgeClass } from '../../utils/formatters'
 import { getRechartsTooltipStyle } from '../../utils/chartThemes'
 
@@ -13,26 +13,74 @@ interface Props { portfolio?: PaperPortfolio | null; isDark: boolean; onSelect: 
 
 export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelect }) => {
   const [showAll, setShowAll] = useState(false)
+  const [chartMode, setChartMode] = useState<'equity' | 'spread'>('equity')
+
+  const chartData = useMemo(() => {
+    if (!portfolio?.chart?.length) return []
+    return portfolio.chart.map(pt => ({
+      ...pt,
+      portfolio_pct: Number((pt.portfolio - 100).toFixed(2)),
+      nifty_pct: Number((pt.nifty - 100).toFixed(2)),
+      spread_pts: Number((pt.portfolio - pt.nifty).toFixed(2)),
+    }))
+  }, [portfolio])
+
+  const sectorWeights = useMemo(() => {
+    if (!portfolio) return []
+    if (portfolio.sector_weights && Object.keys(portfolio.sector_weights).length) {
+      return Object.entries(portfolio.sector_weights).map(([sector, weight]) => ({ sector, pct: weight * 100 }))
+    }
+    const counts = new Map<string, number>()
+    for (const h of portfolio.holdings) {
+      const s = h.sector || 'Unknown'
+      counts.set(s, (counts.get(s) ?? 0) + 1)
+    }
+    const total = Math.max(1, portfolio.holdings.length)
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([sector, c]) => ({ sector, pct: (c / total) * 100 }))
+  }, [portfolio])
+
   if (!portfolio) return null
   const gap = portfolio.return - portfolio.nifty_return
   const holdings = showAll ? portfolio.holdings : portfolio.holdings.slice(0, 8)
   const next = portfolio.next_basket
+  const cashShare = Math.abs(portfolio.cash_share) < 1e-4 ? 0 : portfolio.cash_share
+  const winners = portfolio.holdings.filter(h => h.return > 0).length
+  const winRate = portfolio.win_rate != null ? portfolio.win_rate : (portfolio.holdings.length ? winners / portfolio.holdings.length : null)
+
   const tiles: [string, string, string, string?][] = [
     ['Paper portfolio', percent(portfolio.return), `since ${portfolio.inception}`, portfolio.return >= 0 ? 'var(--green)' : 'var(--red)'],
     ['NIFTY 50', percent(portfolio.nifty_return), 'same period'],
     ['Against NIFTY', `${gap >= 0 ? '+' : '−'}${Math.abs(gap * 100).toFixed(1)} pts`, gap >= 0 ? 'ahead' : 'behind', gap >= 0 ? 'var(--green)' : 'var(--red)'],
+    ['Max drawdown', percent(portfolio.max_drawdown), winRate != null ? `${Math.round(winRate * 100)}% winning held` : `${portfolio.sessions} sessions`, 'var(--red)'],
     ['Next review', portfolio.sessions_to_next_review === 0 ? 'Due' : `${portfolio.sessions_to_next_review} sessions`, `last on ${portfolio.last_review}`],
+    ['Cash share', `${(cashShare * 100).toFixed(0)}%`, `${portfolio.holdings.length} stocks held`],
   ]
+
   return (
     <GlassCard>
-      <GlassCardHeader icon={ChartLineUp} title="Model Basket" tooltipId="quant.basket"
-        subtitle={`${portfolio.holdings.length} stocks held on paper · ${portfolio.sessions} sessions of history`} />
+      <GlassCardHeader
+        icon={ChartLineUp}
+        title="Model Basket"
+        tooltipId="quant.basket"
+        subtitle={`${portfolio.holdings.length} stocks held on paper  ${portfolio.sessions} sessions of history`}
+        action={
+          <SegmentedControl
+            label="Basket chart view"
+            options={[
+              { key: 'equity', label: 'Value' },
+              { key: 'spread', label: 'vs NIFTY' },
+            ]}
+            value={chartMode}
+            onChange={v => setChartMode(v as 'equity' | 'spread')}
+          />
+        }
+      />
       <GlassCardContent className="p-5 space-y-5">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {tiles.map(([label, value, note, color]) => (
             <div key={label} className="rounded-[var(--radius)] p-3" style={{ background: 'var(--surface-2)' }}>
               <div className="typo-caption">{label}</div>
-              <div className="typo-h2 font-mono mt-0.5" style={color ? { color } : undefined}>{value}</div>
+              <div className="typo-h3 font-mono mt-0.5" style={color ? { color } : undefined}>{value}</div>
               <div className="typo-caption mt-0.5">{note}</div>
             </div>
           ))}
@@ -40,36 +88,81 @@ export const PaperPortfolioCard: React.FC<Props> = ({ portfolio, isDark, onSelec
 
         <div style={{ height: 220 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={portfolio.chart} margin={{ top: 5, right: 12, bottom: 0, left: -12 }}>
-              <CartesianGrid strokeDasharray="2 4" stroke="var(--border)" vertical={false} />
-              <XAxis dataKey="date" stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} tickMargin={8} minTickGap={40} />
-              <YAxis stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} domain={['auto', 'auto']} tickFormatter={value => Number(value).toFixed(0)} />
-              <Tooltip contentStyle={getRechartsTooltipStyle(isDark)} formatter={(value) => Number(value).toFixed(1)} />
-              <ReferenceLine y={100} stroke="var(--border-2)" strokeDasharray="4 4" />
-              <Line type="monotone" dataKey="portfolio" name="Model basket" stroke="var(--brand)" strokeWidth={2} dot={false} isAnimationActive={false} />
-              <Line type="monotone" dataKey="nifty" name="NIFTY 50" stroke="var(--text-3)" strokeWidth={1.5} strokeDasharray="5 5" dot={false} isAnimationActive={false} />
-            </LineChart>
+            {chartMode === 'equity' ? (
+              <LineChart data={chartData} margin={{ top: 5, right: 12, bottom: 0, left: -12 }}>
+                <CartesianGrid strokeDasharray="2 4" stroke="var(--border)" vertical={false} />
+                <XAxis dataKey="date" stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} tickMargin={8} minTickGap={40} />
+                <YAxis stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} domain={['auto', 'auto']} tickFormatter={value => Number(value).toFixed(0)} />
+                <Tooltip
+                  contentStyle={getRechartsTooltipStyle(isDark)}
+                  formatter={(value, name) => {
+                    const n = Number(value)
+                    const delta = n - 100
+                    return [`${n.toFixed(1)} (${delta >= 0 ? '+' : '−'}${Math.abs(delta).toFixed(1)}%)`, name]
+                  }}
+                />
+                <ReferenceLine y={100} stroke="var(--border-2)" strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="portfolio" name="Model basket" stroke="var(--brand)" strokeWidth={2} dot={false} isAnimationActive={false} />
+                <Line type="monotone" dataKey="nifty" name="NIFTY 50" stroke="var(--text-3)" strokeWidth={1.5} strokeDasharray="5 5" dot={false} isAnimationActive={false} />
+              </LineChart>
+            ) : (
+              <AreaChart data={chartData} margin={{ top: 5, right: 12, bottom: 0, left: -12 }}>
+                <CartesianGrid strokeDasharray="2 4" stroke="var(--border)" vertical={false} />
+                <XAxis dataKey="date" stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} tickMargin={8} minTickGap={40} />
+                <YAxis stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} tickFormatter={value => `${Number(value) >= 0 ? '+' : ''}${Number(value).toFixed(0)}`} />
+                <Tooltip
+                  contentStyle={getRechartsTooltipStyle(isDark)}
+                  formatter={(value) => {
+                    const n = Number(value)
+                    return [`${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(2)} pts`, 'Basket minus NIFTY']
+                  }}
+                />
+                <ReferenceLine y={0} stroke="var(--border-2)" strokeDasharray="4 4" />
+                <Area type="monotone" dataKey="spread_pts" name="Spread vs NIFTY" stroke="var(--brand)" fill="var(--brand-soft)" strokeWidth={2} isAnimationActive={false} />
+              </AreaChart>
+            )}
           </ResponsiveContainer>
         </div>
+
+        {sectorWeights.length > 0 && (
+          <div className="space-y-1.5">
+            <div className="typo-caption font-medium" style={{ color: 'var(--text-2)' }}>Sector concentration</div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[12px]" style={{ color: 'var(--text-2)' }}>
+              {sectorWeights.slice(0, 8).map(item => (
+                <span key={item.sector}>
+                  {item.sector} <span className="font-mono font-semibold" style={{ color: 'var(--text)' }}>{item.pct.toFixed(0)}%</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr>
+              <tr style={{ borderBottom: '1px solid var(--border)' }}>
                 <th className="pb-2 text-left">Held now</th>
                 <th className="pb-2 px-2 text-left hidden sm:table-cell">Sector</th>
                 <th className="pb-2 px-2 text-left hidden md:table-cell">Bought</th>
+                <th className="pb-2 px-2 text-right hidden lg:table-cell">Entry / Now</th>
                 <th className="pb-2 px-2 text-right">Since bought</th>
+                <th className="pb-2 px-2 text-right hidden sm:table-cell">Score</th>
                 <th className="pb-2 pl-2 text-right">Rating now</th>
               </tr>
             </thead>
             <tbody>
               {holdings.map(holding => (
-                <tr key={holding.ticker}>
+                <tr key={holding.ticker} style={{ borderBottom: '1px solid var(--border)' }}>
                   <td className="py-1.5"><button type="button" className="ticker-link font-semibold" onClick={() => onSelect(holding.ticker)}>{short(holding.ticker)}</button></td>
                   <td className="py-1.5 px-2 hidden sm:table-cell" style={{ color: 'var(--text-2)' }}>{holding.sector ?? 'N/A'}</td>
                   <td className="py-1.5 px-2 hidden md:table-cell font-mono" style={{ color: 'var(--text-3)' }}>{holding.entry_date}</td>
+                  <td className="py-1.5 px-2 hidden lg:table-cell text-right font-mono" style={{ color: 'var(--text-2)' }}>
+                    ₹{holding.entry_price.toFixed(0)} / ₹{holding.price.toFixed(0)}
+                  </td>
                   <td className="py-1.5 px-2 text-right font-mono font-medium" style={{ color: holding.return >= 0 ? 'var(--green)' : 'var(--red)' }}>{percent(holding.return)}</td>
+                  <td className="py-1.5 px-2 text-right font-mono hidden sm:table-cell" style={{ color: 'var(--text-2)' }}>
+                    {holding.score_now != null ? holding.score_now.toFixed(1) : 'N/A'}
+                  </td>
                   <td className="py-1.5 pl-2 text-right">{holding.rating_now ? <span className={`badge ${getBadgeClass(holding.rating_now)}`}>{holding.rating_now}</span> : 'N/A'}</td>
                 </tr>
               ))}

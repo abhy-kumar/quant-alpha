@@ -4,11 +4,12 @@ import type { FactorICMetric } from '../../types'
 import { GlassCard, GlassCardHeader, GlassCardContent, GlassCardFooter } from '../common/shared'
 
 interface FactorICMonitorCardProps {
-  factorIcs: FactorICMetric[]
+  factorIcs: (FactorICMetric & { sample_dates?: number })[]
 }
 
 export const FactorICMonitorCard: React.FC<FactorICMonitorCardProps> = ({ factorIcs }) => {
   if (!factorIcs || factorIcs.length === 0) return null
+  const scale = Math.max(0.15, ...factorIcs.map(f => Math.abs(f.ic_3m_rolling ?? f.ic_current ?? 0)))
 
   return (
     <GlassCard>
@@ -16,35 +17,45 @@ export const FactorICMonitorCard: React.FC<FactorICMonitorCardProps> = ({ factor
         icon={BookOpen}
         iconColor="var(--brand)"
         title="Factor IC Efficacy Monitor"
-        badge={
-          <span className="text-[12px]  font-mono px-2 py-0.5 rounded-full" style={{ background: 'var(--brand-soft)', color: 'var(--brand-light)' }}>
-            Rolling 3M
-          </span>
-        }
+        badge={<span className="badge badge-buy">Rolling 3M</span>}
       />
-      <GlassCardContent className="p-5 space-y-3">
-        {factorIcs.map((f) => (
-          <div key={f.factor} className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium" style={{ color: 'var(--text)' }}>{f.factor}</span>
-              <span className="font-mono text-[12px]" style={{ color: (f.ic_current ?? 0) >= 0.10 ? 'var(--green)' : 'var(--text-2)' }}>
-                IC: {(f.ic_current ?? 0) >= 0 ? '+' : ''}{f.ic_current?.toFixed(3) ?? 'N/A'} (t={f.t_stat?.toFixed(1) ?? 'N/A'})
-              </span>
+      <GlassCardContent className="p-5 space-y-3.5">
+        {factorIcs.map(f => {
+          const ic = f.ic_3m_rolling ?? null
+          const width = ic != null ? Math.min(50, (Math.abs(ic) / scale) * 50) : 0
+          const positive = (ic ?? 0) >= 0
+          return (
+            <div key={f.factor} className="space-y-1">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium truncate" style={{ color: 'var(--text)' }}>{f.factor}</span>
+                <span className="font-mono text-[12px] shrink-0" style={{ color: ic == null ? 'var(--text-3)' : positive ? 'var(--green)' : 'var(--red)' }}>
+                  {ic == null ? 'N/A' : `${positive ? '+' : '−'}${Math.abs(ic).toFixed(3)}`}
+                  {f.t_stat != null ? ` (t=${f.t_stat.toFixed(1)})` : ''}
+                </span>
+              </div>
+              <div className="relative h-1.5 rounded-full w-full" style={{ background: 'var(--border)' }} aria-hidden="true">
+                {ic != null && (
+                  <div
+                    className="absolute top-0 bottom-0 rounded-full"
+                    style={{
+                      left: positive ? '50%' : `${50 - width}%`,
+                      width: `${width}%`,
+                      background: positive ? 'var(--green)' : 'var(--red)',
+                    }}
+                  />
+                )}
+                <div className="absolute top-[-2px] bottom-[-2px] left-1/2 w-px" style={{ background: 'var(--border-2)' }} />
+              </div>
+              <div className="flex justify-between text-[12px]" style={{ color: 'var(--text-3)' }}>
+                <span>{f.ic_current != null ? `Latest: ${f.ic_current >= 0 ? '+' : '−'}${Math.abs(f.ic_current).toFixed(3)}` : 'No current reading'}</span>
+                {f.sample_dates != null && <span>{f.sample_dates} dates</span>}
+              </div>
             </div>
-            <div className="h-1.5 rounded-full w-full overflow-hidden" style={{ background: 'var(--border)' }}>
-              <div
-                className="h-full rounded-full"
-                style={{
-                  width: `${Math.min(100, Math.max(10, (f.ic_current ?? 0) * 400))}%`,
-                  background: (f.ic_current ?? 0) >= 0.10 ? 'var(--green)' : 'var(--brand)',
-                }}
-              />
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </GlassCardContent>
       <GlassCardFooter className="typo-caption text-center px-4 pb-4 text-[var(--text-3)] border-none">
-        Spearman rank Information Coefficient: corr(Factor_t, Return_t+21d). N/A means insufficient observations. IC alone does not establish significance.
+        Mean 3-month Spearman rank IC vs next 21-session returns. Bars diverge around zero. IC alone does not prove significance.
       </GlassCardFooter>
     </GlassCard>
   )

@@ -235,6 +235,7 @@ def compute_correlation_matrix(price_history):
     
     return {
         "labels": [c.replace('.NS', '') for c in corr_matrix.columns],
+        "tickers": list(corr_matrix.columns),
         "matrix": corr_matrix.values.tolist()
     }
 

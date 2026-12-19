@@ -1,4 +1,5 @@
 import type { DashboardData } from '../types'
+import { type Horizon, HORIZON_MIN_COVERAGE, convictionField, scoreField } from './ranking'
 
 const PILLARS: Record<string, string> = {
   quality: 'quality', value: 'value', momentum: 'momentum', trend: 'trend', stability: 'stability',
@@ -7,19 +8,20 @@ const describe = (score: number) => score >= 8 ? 'very strong' : score >= 6.5 ? 
 
 export interface RatingExplanation { headline: string; points: string[] }
 
-/** Plain-language reasons for the balanced-horizon rating, from the published inputs only. */
-export function explainRating(stock: DashboardData): RatingExplanation | null {
+/** Plain-language reasons for a rating on the requested horizon, from published inputs only. */
+export function explainRating(stock: DashboardData, horizon: Horizon = 'balanced'): RatingExplanation | null {
   const factors = stock.Ranking_Factors
   if (!factors || stock.Sector === 'ETF') return null
-  const rating = stock.Conviction ?? 'Insufficient data'
-  const percentile = stock.Ranking_Percentiles?.balanced
-  const coverage = stock.Ranking_Coverage?.balanced
+  const rating = stock[convictionField(horizon)] ?? 'Insufficient data'
+  const percentile = stock.Ranking_Percentiles?.[horizon]
+  const coverage = stock.Ranking_Coverage?.[horizon]
+  const required = HORIZON_MIN_COVERAGE[horizon]
   const flags = stock.Red_Flags ?? []
   const points: string[] = []
 
-  if (rating === 'Insufficient data' || stock.Ranking_Eligible?.balanced === false) {
-    const reason = coverage != null && coverage < 0.7
-      ? `only ${Math.round(coverage * 100)}% of the inputs are available (70% is needed)`
+  if (rating === 'Insufficient data' || stock.Ranking_Eligible?.[horizon] === false) {
+    const reason = coverage != null && coverage * 100 < required
+      ? `only ${Math.round(coverage * 100)}% of the inputs are available (${required}% is needed)`
       : 'its price is stale or it has under a year of trading history'
     return { headline: `Not rated: ${reason}.`, points }
   }
@@ -40,7 +42,8 @@ export function explainRating(stock: DashboardData): RatingExplanation | null {
   if (flags.length) points.push(`Capped by a red flag: ${flags.join('; ').toLowerCase()}.`)
 
   if (!flags.length && top != null) {
-    const score = typeof stock.Composite_Score === 'number' ? stock.Composite_Score : null
+    const rawScore = stock[scoreField(horizon)]
+    const score = typeof rawScore === 'number' && Number.isFinite(rawScore) ? rawScore : null
     if (rating === 'Buy') points.push(`Strong Buy needs the top 10% and a score of 6.5${score != null ? ` (now ${score.toFixed(1)})` : ''}.`)
     else if (rating === 'Hold') points.push(`Buy needs the top 30% and a score of 5.5${score != null ? ` (now ${score.toFixed(1)})` : ''}.`)
     else if (rating === 'Caution' || rating === 'Avoid') points.push('It would move to Hold by rising out of the bottom 40% of rated stocks.')

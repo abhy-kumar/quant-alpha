@@ -29,7 +29,7 @@ export const TrackRecordCard: React.FC<{ record?: TrackRecord | null }> = ({ rec
         icon={Target}
         title="Track Record"
         tooltipId="quant.track"
-        subtitle={source ? `Ratings published ${source.since}${source.until ? ` to ${source.until}` : ' onward'} · prices to ${record.prices_through}` : undefined}
+        subtitle={source ? `Ratings published ${source.since}${source.until ? ` to ${source.until}` : ' onward'}  prices to ${record.prices_through}` : undefined}
         action={
           <div className="flex flex-wrap gap-2">
             {eras.length > 1 && <SegmentedControl label="Model" options={eras} value={era} onChange={key => setEra(key as 'current' | 'previous')} />}
@@ -46,30 +46,35 @@ export const TrackRecordCard: React.FC<{ record?: TrackRecord | null }> = ({ rec
           <div className="overflow-x-auto">
             <table className="w-full text-[13px]">
               <thead>
-                <tr>
+                <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <th className="pb-2 text-left">Rating when published</th>
                   <th className="pb-2 px-2 text-right">Average return</th>
                   <th className="pb-2 px-2 text-right">NIFTY</th>
+                  <th className="pb-2 px-2 text-right whitespace-nowrap">Excess</th>
                   <th className="pb-2 px-2 text-right whitespace-nowrap">Made money</th>
                   <th className="pb-2 px-2 text-right whitespace-nowrap hidden sm:table-cell">Beat NIFTY</th>
                   <th className="pb-2 pl-2 text-right hidden md:table-cell">Scan dates</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map(row => (
-                  <tr key={row.label} style={row.label === 'All rated stocks' ? { borderTop: '1px solid var(--border)' } : undefined}>
-                    <td className="py-2">
-                      {row.label === 'All rated stocks'
-                        ? <span style={{ color: 'var(--text-2)' }}>{row.label}</span>
-                        : <span className={`badge ${getBadgeClass(row.label)}`}>{row.label}</span>}
-                    </td>
-                    <td className="py-2 px-2 text-right font-mono font-medium" style={{ color: row.mean_return >= 0 ? 'var(--green)' : 'var(--red)' }}>{percent(row.mean_return)}</td>
-                    <td className="py-2 px-2 text-right font-mono" style={{ color: 'var(--text-2)' }}>{percent(row.nifty)}</td>
-                    <td className="py-2 px-2 text-right font-mono">{Math.round(row.positive_share * 100)}%</td>
-                    <td className="py-2 px-2 text-right font-mono hidden sm:table-cell">{Math.round(row.beat_nifty_share * 100)}%</td>
-                    <td className="py-2 pl-2 text-right font-mono hidden md:table-cell" style={{ color: 'var(--text-3)' }}>{row.scan_dates}</td>
-                  </tr>
-                ))}
+                {rows.map(row => {
+                  const excess = row.mean_return - row.nifty
+                  return (
+                    <tr key={row.label} style={row.label === 'All rated stocks' ? { borderTop: '1px solid var(--border-2)' } : { borderBottom: '1px solid var(--border)' }}>
+                      <td className="py-2">
+                        {row.label === 'All rated stocks'
+                          ? <span style={{ color: 'var(--text-2)' }}>{row.label}</span>
+                          : <span className={`badge ${getBadgeClass(row.label)}`}>{row.label}</span>}
+                      </td>
+                      <td className="py-2 px-2 text-right font-mono font-medium" style={{ color: row.mean_return >= 0 ? 'var(--green)' : 'var(--red)' }}>{percent(row.mean_return)}</td>
+                      <td className="py-2 px-2 text-right font-mono" style={{ color: 'var(--text-2)' }}>{percent(row.nifty)}</td>
+                      <td className="py-2 px-2 text-right font-mono font-medium" style={{ color: excess >= 0 ? 'var(--green)' : 'var(--red)' }}>{`${excess >= 0 ? '+' : '−'}${Math.abs(excess * 100).toFixed(1)} pts`}</td>
+                      <td className="py-2 px-2 text-right font-mono">{Math.round(row.positive_share * 100)}%</td>
+                      <td className="py-2 px-2 text-right font-mono hidden sm:table-cell">{Math.round(row.beat_nifty_share * 100)}%</td>
+                      <td className="py-2 pl-2 text-right font-mono hidden md:table-cell" style={{ color: 'var(--text-3)' }}>{row.scan_dates}</td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>

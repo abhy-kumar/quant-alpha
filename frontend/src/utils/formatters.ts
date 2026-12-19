@@ -3,12 +3,13 @@
  * Standard financial and number formatting utilities.
  */
 
-export function formatNum(v: any, decimals = 1): string {
-  if (v == null || isNaN(Number(v))) return '-'
+export function formatNum(v: unknown, decimals = 1): string {
+  if (v == null || v === '' || isNaN(Number(v))) return '-'
   return Number(v).toFixed(decimals)
 }
 
-export function colorCode(v: any, pos = 'text-[var(--green)]', neg = 'text-[var(--red)]', zero = 'text-[var(--text-3)]'): string {
+export function colorCode(v: unknown, pos = 'text-[var(--green)]', neg = 'text-[var(--red)]', zero = 'text-[var(--text-3)]'): string {
+  if (v == null || v === '') return zero
   const n = Number(v)
   if (isNaN(n) || n === 0) return zero
   return n > 0 ? pos : neg

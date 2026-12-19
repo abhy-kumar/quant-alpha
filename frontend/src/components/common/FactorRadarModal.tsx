@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react'
 import { ModalShell } from './ModalShell'
 import type { DashboardData } from '../../types'
-import { FactorRadarChart, extractFactorDimensions } from './FactorRadarChart'
+import { FactorRadarChart } from './FactorRadarChart'
+import { extractFactorDimensions } from '../../utils/factors'
 import { X, ChartLine, TrendUp, WarningOctagon, Info } from '@phosphor-icons/react'
 import { getBadgeClass } from '../../utils/formatters'
 

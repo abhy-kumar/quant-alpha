@@ -142,3 +142,23 @@ def test_telegram_message_leads_with_a_data_warning_when_degraded():
     message = telegram_bot.build_message({'data': [], 'data_health': {'status': 'degraded', 'issues': ['Put-call ratio unavailable.']}})
     assert 'Data warning' in message and 'Put-call ratio unavailable.' in message
     assert 'Data warning' not in telegram_bot.build_message({'data': [], 'data_health': {'status': 'ok', 'issues': []}})
+
+
+def test_portfolio_reports_sector_weights_drawdown_series_and_clean_zero_cash(tmp_path):
+    database, dates = market(tmp_path)
+    publish(database, dates[0], {'UP.NS': ('Strong Buy', 8), 'FLAT.NS': ('Buy', 6)})
+    result = paper.build(database, version='v-test')
+    portfolio = result['portfolio']
+    assert 'sector_weights' in portfolio and sum(portfolio['sector_weights'].values()) > 0
+    assert portfolio['cash_share'] >= 0 and str(portfolio['cash_share']) != '-0.0'
+    assert all('weight' in h and h['weight'] >= 0 for h in portfolio['holdings'])
+    assert 'drawdown' in portfolio['chart'][-1] and 'nifty_drawdown' in portfolio['chart'][-1]
+    assert 'nifty_max_drawdown' in portfolio
+
+
+def test_correlation_matrix_includes_full_tickers():
+    from engine.quant_engine import compute_correlation_matrix
+    prices = pd.DataFrame({'ACE.NS': [100, 102, 101, 104], 'TCS.NS': [200, 198, 205, 207]})
+    corr = compute_correlation_matrix(prices)
+    assert corr['labels'] == ['ACE', 'TCS']
+    assert corr['tickers'] == ['ACE.NS', 'TCS.NS']

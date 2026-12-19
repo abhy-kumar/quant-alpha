@@ -1,14 +1,13 @@
 /**
  * StrategyTearSheet.tsx
- * Comprehensive institutional quantitative performance report.
- * Displays equity curve, drawdown, monthly return heatmap, alpha decay, and trade logs.
+ * Quantitative performance tear sheet for the strategy builder sandbox.
  */
 
 import React, { useState } from 'react'
 import type { StrategyBacktestResult } from '../../types'
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, ReferenceLine, BarChart, Bar, AreaChart, Area } from 'recharts'
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, ReferenceLine, BarChart, Bar, Cell, AreaChart, Area } from 'recharts'
 import { TrendUp, DownloadSimple, ClockCounterClockwise, Lightning, Crosshair } from '@phosphor-icons/react'
-import { GlassCard, GlassCardHeader, GlassCardContent } from '../common/shared'
+import { GlassCard, GlassCardHeader, GlassCardContent, SegmentedControl } from '../common/shared'
 import { getRechartsTooltipStyle } from '../../utils/chartThemes'
 import { exportToCSV } from '../../utils/exportUtils'
 
@@ -17,6 +16,8 @@ interface Props {
   isDark: boolean
   onSelectTicker: (ticker: string) => void
 }
+
+const fmtSignedPct = (val: number, digits = 2) => `${val >= 0 ? '+' : '−'}${Math.abs(val).toFixed(digits)}%`
 
 export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTicker }) => {
   const { stats, chart, monthlyReturns, alphaDecay, trades, config } = result
@@ -27,66 +28,59 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
   }
 
   const tooltipStyle = getRechartsTooltipStyle(isDark)
-
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+  if (chart.length === 0) {
+    return (
+      <GlassCard>
+        <GlassCardContent className="p-8 text-center space-y-2">
+          <p className="typo-h3">Performance unavailable</p>
+          <p className="typo-body">{result.message || 'Recorded price and factor history is required to simulate this strategy.'}</p>
+        </GlassCardContent>
+      </GlassCard>
+    )
+  }
 
   return (
     <div className="space-y-5">
-      {result.message && <p className="text-sm text-[var(--text-2)]">{result.message}</p>}
-      {chart.length === 0 && <p>Performance unavailable until historical coverage is complete.</p>}
+      {result.message && <p className="typo-caption">{result.message}</p>}
+
       {/* KPI Stats Ribbon */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
         {[
-          { label: 'CAGR', val: `${stats.cagr > 0 ? '+' : ''}${stats.cagr}%`, color: stats.cagr >= 15 ? 'var(--green)' : stats.cagr >= 0 ? 'var(--brand)' : 'var(--red)', sub: `Bench: +${stats.benchmarkCagr}%` },
-          { label: 'Sharpe Ratio', val: stats.sharpeRatio.toFixed(2), color: stats.sharpeRatio >= 1.0 ? 'var(--green)' : stats.sharpeRatio >= 0.5 ? 'var(--brand)' : 'var(--red)', sub: `Rf = 6.5%` },
+          { label: 'CAGR', val: fmtSignedPct(stats.cagr), color: stats.cagr >= 15 ? 'var(--green)' : stats.cagr >= 0 ? 'var(--brand)' : 'var(--red)', sub: `Bench: ${fmtSignedPct(stats.benchmarkCagr)}` },
+          { label: 'Sharpe Ratio', val: stats.sharpeRatio.toFixed(2), color: stats.sharpeRatio >= 1.0 ? 'var(--green)' : stats.sharpeRatio >= 0.5 ? 'var(--brand)' : 'var(--red)', sub: 'Rf = 6.5%' },
           { label: 'Sortino Ratio', val: stats.sortinoRatio.toFixed(2), color: stats.sortinoRatio >= 1.2 ? 'var(--green)' : 'var(--brand)', sub: 'Downside risk' },
-          { label: 'Max Drawdown', val: `-${stats.maxDrawdown}%`, color: stats.maxDrawdown <= 15 ? 'var(--green)' : stats.maxDrawdown <= 25 ? 'var(--amber)' : 'var(--red)', sub: 'Peak-to-trough' },
-          { label: 'Win Rate', val: `${stats.winRate}%`, color: stats.winRate >= 60 ? 'var(--green)' : 'var(--text)', sub: `${stats.totalTrades} Trades` },
+          { label: 'Max Drawdown', val: `−${Math.abs(stats.maxDrawdown).toFixed(2)}%`, color: stats.maxDrawdown <= 15 ? 'var(--green)' : stats.maxDrawdown <= 25 ? 'var(--amber)' : 'var(--red)', sub: 'Peak-to-trough' },
+          { label: 'Win Rate', val: `${stats.winRate}%`, color: stats.winRate >= 60 ? 'var(--green)' : 'var(--text)', sub: `${stats.totalTrades} trades` },
           { label: 'Profit Factor', val: `${stats.profitFactor.toFixed(2)}x`, color: stats.profitFactor >= 1.5 ? 'var(--green)' : 'var(--text)', sub: 'Gross W/L' },
-          { label: 'Jensen Alpha', val: `${stats.alpha > 0 ? '+' : ''}${stats.alpha}%`, color: stats.alpha > 0 ? 'var(--green)' : 'var(--red)', sub: `Beta: ${stats.beta}` },
+          { label: 'Jensen Alpha', val: fmtSignedPct(stats.alpha), color: stats.alpha > 0 ? 'var(--green)' : stats.alpha < 0 ? 'var(--red)' : 'var(--text-2)', sub: `Beta: ${stats.beta}` },
           { label: 'Ann. Volatility', val: `${stats.annualVol}%`, color: 'var(--text-2)', sub: 'Daily std dev' },
         ].map(item => (
-          <div key={item.label} className="p-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] space-y-1">
-            <p className="typo-caption text-[var(--text-3)]">{item.label}</p>
-            <p className="typo-stat text-base font-semibold font-mono" style={{ color: item.color }}>
-              {item.val}
-            </p>
-            <p className="text-[12px]" style={{ color: 'var(--text-3)' }}>
-              {item.sub}
-            </p>
+          <div key={item.label} className="p-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] space-y-1">
+            <p className="typo-caption">{item.label}</p>
+            <p className="text-base font-semibold font-mono" style={{ color: item.color }}>{item.val}</p>
+            <p className="typo-caption">{item.sub}</p>
           </div>
         ))}
       </div>
 
-      {/* Main Chart: Cumulative Performance / Underwater Drawdown */}
+      {/* Main Chart */}
       <GlassCard>
         <GlassCardHeader
           icon={TrendUp}
           iconColor="var(--green)"
           title="Simulated Strategy Growth & Benchmark Comparison"
-          badge={
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setChartMode('equity')}
-                className={`px-2 py-0.5 text-xs rounded-full font-medium transition-colors ${
-                  chartMode === 'equity'
-                    ? 'bg-[var(--brand-soft)] text-[var(--brand-light)] font-semibold'
-                    : 'text-[var(--text-3)] hover:text-[var(--text)]'
-                }`}
-              >
-                Equity Curve
-              </button>
-              <button
-                onClick={() => setChartMode('drawdown')}
-                className={`px-2 py-0.5 text-xs rounded-full font-medium transition-colors ${
-                  chartMode === 'drawdown'
-                    ? 'bg-[var(--brand-soft)] text-[var(--brand-light)] font-semibold'
-                    : 'text-[var(--text-3)] hover:text-[var(--text)]'
-                }`}
-              >
-                Drawdown %
-              </button>
-            </div>
+          action={
+            <SegmentedControl
+              label="Chart display mode"
+              options={[
+                { key: 'equity', label: 'Equity curve' },
+                { key: 'drawdown', label: 'Drawdown %' },
+              ]}
+              value={chartMode}
+              onChange={v => setChartMode(v as 'equity' | 'drawdown')}
+            />
           }
         />
         <GlassCardContent className="p-5" style={{ height: 320 }}>
@@ -97,35 +91,34 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
                 <XAxis dataKey="date" stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12, fontFamily: 'var(--font-ui)' }} tickMargin={8} minTickGap={30} />
                 <YAxis stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12, fontFamily: 'var(--font-ui)' }} domain={['auto', 'auto']} tickFormatter={v => typeof v === 'number' ? v.toFixed(0) : v} />
                 <Tooltip contentStyle={tooltipStyle} />
-                <Legend verticalAlign="top" height={28} align="right" wrapperStyle={{ fontSize: '12px', color: 'var(--text-3)' }} />
+                <Legend verticalAlign="top" height={28} align="right" wrapperStyle={{ fontSize: 12, color: 'var(--text-3)' }} />
                 <ReferenceLine y={100} stroke="var(--border)" strokeDasharray="4 4" />
-                <Line type="monotone" dataKey="portfolio" name={`${config.name} (Rebased)`} stroke="var(--green)" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="benchmark" name="NIFTY 50 Benchmark" stroke="var(--text-3)" strokeWidth={1.5} dot={false} strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="portfolio" name={`${config.name} (Rebased)`} stroke="var(--green)" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+                <Line type="monotone" dataKey="benchmark" name="NIFTY 50 Benchmark" stroke="var(--text-3)" strokeWidth={1.5} dot={false} strokeDasharray="4 4" isAnimationActive={false} />
               </LineChart>
             ) : (
               <AreaChart data={chart} margin={{ top: 10, right: 20, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="2 4" stroke="var(--border)" vertical={false} />
                 <XAxis dataKey="date" stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12, fontFamily: 'var(--font-ui)' }} tickMargin={8} minTickGap={30} />
                 <YAxis stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12, fontFamily: 'var(--font-ui)' }} domain={['auto', 0]} tickFormatter={v => `${v}%`} />
-                <Tooltip contentStyle={tooltipStyle} formatter={(val: any) => `${Number(val).toFixed(2)}%`} />
-                <Legend verticalAlign="top" height={28} align="right" wrapperStyle={{ fontSize: '12px', color: 'var(--text-3)' }} />
-                <Area type="monotone" dataKey="drawdown" name="Strategy Drawdown" stroke="var(--red)" fill="rgba(239, 68, 68, 0.2)" strokeWidth={1.5} />
-                <Area type="monotone" dataKey="benchmarkDrawdown" name="NIFTY 50 Drawdown" stroke="var(--text-3)" fill="rgba(156, 163, 175, 0.1)" strokeWidth={1} strokeDasharray="3 3" />
+                <Tooltip contentStyle={tooltipStyle} formatter={(val) => `${Number(val).toFixed(2)}%`} />
+                <Legend verticalAlign="top" height={28} align="right" wrapperStyle={{ fontSize: 12, color: 'var(--text-3)' }} />
+                <Area type="monotone" dataKey="drawdown" name="Strategy Drawdown" stroke="var(--red)" fill="var(--red-bg)" strokeWidth={1.5} isAnimationActive={false} />
+                <Area type="monotone" dataKey="benchmarkDrawdown" name="NIFTY 50 Drawdown" stroke="var(--text-3)" fill="var(--surface-2)" strokeWidth={1} strokeDasharray="3 3" isAnimationActive={false} />
               </AreaChart>
             )}
           </ResponsiveContainer>
         </GlassCardContent>
       </GlassCard>
 
-      {/* Grid: Monthly Returns Calendar Heatmap + Forward Alpha Decay Profile */}
+      {/* Monthly Returns + Alpha Decay */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Monthly Returns Heatmap Matrix */}
         <GlassCard className="lg:col-span-2">
           <GlassCardHeader
             icon={ClockCounterClockwise}
             iconColor="var(--brand)"
             title="Monthly Returns Matrix"
-            badge={<span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-light)]">Walk-Forward</span>}
+            badge={<span className="badge badge-buy">Walk-Forward</span>}
           />
           <GlassCardContent className="p-4 overflow-x-auto scrollbar-none">
             <table className="w-full text-[12px] border-collapse">
@@ -133,9 +126,7 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
                 <tr className="border-b border-[var(--border)]">
                   <th className="py-2 px-2 text-left font-medium" style={{ color: 'var(--text-3)' }}>Year</th>
                   {MONTHS.map(m => (
-                    <th key={m} className="py-2 px-1 text-center font-medium" style={{ color: 'var(--text-3)', width: 38 }}>
-                      {m}
-                    </th>
+                    <th key={m} className="py-2 px-1 text-center font-medium" style={{ color: 'var(--text-3)', width: 42 }}>{m}</th>
                   ))}
                   <th className="py-2 px-2 text-right font-semibold" style={{ color: 'var(--text)' }}>Total</th>
                 </tr>
@@ -143,34 +134,18 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
               <tbody>
                 {monthlyReturns.map(row => (
                   <tr key={row.year} className="border-b border-[var(--border)]">
-                    <td className="py-2 px-2 font-mono font-medium" style={{ color: 'var(--text)' }}>
-                      {row.year}
-                    </td>
+                    <td className="py-2 px-2 font-mono font-medium" style={{ color: 'var(--text)' }}>{row.year}</td>
                     {row.months.map((val, idx) => {
-                      if (val === null) {
-                        return <td key={idx} className="py-2 px-1 text-center text-[var(--text-3)]">-</td>
-                      }
-                      const isPos = val > 0
-                      const isZero = val === 0
-                      const bg = isZero ? 'transparent' : `color-mix(in srgb, var(${isPos ? '--green' : '--red'}) ${Math.min(18, Math.abs(val) * 2)}%, var(--surface))`
-                      const textColor = 'var(--text)'
-
-
+                      if (val === null) return <td key={idx} className="py-2 px-1 text-center text-[var(--text-3)]">-</td>
+                      const bg = val === 0 ? 'transparent' : `color-mix(in srgb, var(${val > 0 ? '--green' : '--red'}) ${Math.min(18, Math.abs(val) * 2)}%, var(--surface))`
                       return (
-                        <td
-                          key={idx}
-                          className="py-2 px-1 text-center font-mono font-medium rounded-sm"
-                          style={{ backgroundColor: bg, color: textColor }}
-                        >
-                          {val > 0 ? `+${val.toFixed(1)}` : val.toFixed(1)}%
+                        <td key={idx} className="py-2 px-1 text-center font-mono font-medium rounded-sm" style={{ backgroundColor: bg, color: 'var(--text)' }}>
+                          {fmtSignedPct(val, 1)}
                         </td>
                       )
                     })}
-                    <td
-                      className="py-2 px-2 text-right font-mono font-semibold"
-                      style={{ color: row.total >= 0 ? 'var(--green)' : 'var(--red)' }}
-                    >
-                      {row.total > 0 ? `+${row.total.toFixed(1)}` : row.total.toFixed(1)}%
+                    <td className="py-2 px-2 text-right font-mono font-semibold" style={{ color: row.total >= 0 ? 'var(--green)' : 'var(--red)' }}>
+                      {fmtSignedPct(row.total, 1)}
                     </td>
                   </tr>
                 ))}
@@ -179,23 +154,27 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
           </GlassCardContent>
         </GlassCard>
 
-        {/* Forward Alpha Decay Profile */}
         <GlassCard>
           <GlassCardHeader
             icon={Lightning}
             iconColor="var(--amber)"
             title="Alpha Decay by Horizon"
-            badge={<span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-light)]">Excess Return</span>}
+            badge={<span className="badge badge-buy">Excess Return</span>}
           />
           <GlassCardContent className="p-4 space-y-4">
             <div style={{ height: 160 }}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={alphaDecay} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <BarChart data={alphaDecay} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="2 4" stroke="var(--border)" vertical={false} />
                   <XAxis dataKey="label" stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} />
-                  <YAxis stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} tickFormatter={v => `+${v}%`} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(val: any) => `+${Number(val).toFixed(2)}% vs Nifty`} />
-                  <Bar dataKey="excessReturnPct" name="Alpha vs Nifty" fill="var(--green)" radius={[4, 4, 0, 0]} barSize={24} />
+                  <YAxis stroke="var(--border)" tick={{ fill: 'var(--text-3)', fontSize: 12 }} tickFormatter={v => `${v}%`} />
+                  <ReferenceLine y={0} stroke="var(--border-2)" />
+                  <Tooltip contentStyle={tooltipStyle} formatter={val => [`${fmtSignedPct(Number(val))} vs NIFTY`, 'Excess return']} />
+                  <Bar dataKey="excessReturnPct" name="Alpha vs NIFTY" radius={[4, 4, 0, 0]} barSize={24} isAnimationActive={false}>
+                    {alphaDecay.map((item, idx) => (
+                      <Cell key={idx} fill={item.excessReturnPct >= 0 ? 'var(--green)' : 'var(--red)'} />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -204,8 +183,10 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
                 <div key={item.label} className="flex justify-between items-center text-xs">
                   <span style={{ color: 'var(--text-2)' }}>{item.label}</span>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-semibold text-[var(--green)]">+{item.excessReturnPct}%</span>
-                    <span className="text-[12px] text-[var(--text-3)] font-mono">({item.winRatePct}% Win)</span>
+                    <span className="font-mono font-semibold" style={{ color: item.excessReturnPct >= 0 ? 'var(--green)' : 'var(--red)' }}>
+                      {fmtSignedPct(item.excessReturnPct)}
+                    </span>
+                    <span className="text-[12px] text-[var(--text-3)] font-mono">({item.winRatePct}% win)</span>
                   </div>
                 </div>
               ))}
@@ -214,19 +195,15 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
         </GlassCard>
       </div>
 
-      {/* Simulated Trade Execution Log */}
+      {/* Trade Log */}
       <GlassCard>
         <GlassCardHeader
           icon={Crosshair}
           iconColor="var(--brand)"
           title="Simulated Rebalancing Trade Log"
-          badge={
-            <button
-              onClick={handleExportTrades}
-              className="btn btn-secondary text-xs px-2.5 py-1 flex items-center gap-1"
-            >
-              <DownloadSimple size={14} />
-              <span>Export CSV</span>
+          action={
+            <button type="button" onClick={handleExportTrades} className="btn-secondary">
+              <DownloadSimple size={14} /> Export CSV
             </button>
           }
         />
@@ -253,13 +230,9 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
                 </tr>
               ) : (
                 trades.map((t, idx) => (
-                  <tr key={idx} className="border-b border-[var(--border)] hover:bg-[var(--surface-2)] transition-colors">
+                  <tr key={idx} className="border-b border-[var(--border)]">
                     <td className="py-2.5 pr-4 font-semibold">
-                      <button
-                        onClick={() => onSelectTicker(t.ticker)}
-                        className="ticker-link"
-                        title={`View ${t.ticker.replace('.NS', '')}`}
-                      >
+                      <button type="button" onClick={() => onSelectTicker(t.ticker)} className="ticker-link" title={`View ${t.ticker.replace('.NS', '')}`}>
                         {t.ticker.replace('.NS', '')}
                       </button>
                     </td>
@@ -268,25 +241,15 @@ export const StrategyTearSheet: React.FC<Props> = ({ result, isDark, onSelectTic
                     <td className="py-2.5 pr-4 text-right font-mono" style={{ color: 'var(--text-2)' }}>₹{t.entryPrice.toFixed(2)}</td>
                     <td className="py-2.5 pr-4 text-right font-mono" style={{ color: 'var(--text)' }}>₹{t.exitPrice.toFixed(2)}</td>
                     <td className="py-2.5 pr-4 text-right font-mono font-semibold" style={{ color: t.returnPct >= 0 ? 'var(--green)' : 'var(--red)' }}>
-                      {t.returnPct >= 0 ? `+${t.returnPct.toFixed(2)}` : t.returnPct.toFixed(2)}%
+                      {fmtSignedPct(t.returnPct)}
                     </td>
                     <td className="py-2.5 pr-4 text-right font-mono text-[12px]" style={{ color: 'var(--text-3)' }}>{t.holdingDays}d</td>
                     <td className="py-2.5 text-right font-medium text-[12px]">
                       <span
-                        className="px-2 py-0.5 rounded-full font-medium"
+                        className="badge"
                         style={{
-                          background:
-                            t.exitReason === 'Take-Profit'
-                              ? 'var(--green-bg)'
-                              : t.exitReason === 'Stop-Loss'
-                              ? 'var(--red-bg)'
-                              : 'var(--brand-soft)',
-                          color:
-                            t.exitReason === 'Take-Profit'
-                              ? 'var(--green)'
-                              : t.exitReason === 'Stop-Loss'
-                              ? 'var(--red)'
-                              : 'var(--brand-light)',
+                          background: t.exitReason === 'Take-Profit' ? 'var(--green-bg)' : t.exitReason === 'Stop-Loss' ? 'var(--red-bg)' : 'var(--brand-soft)',
+                          color: t.exitReason === 'Take-Profit' ? 'var(--green)' : t.exitReason === 'Stop-Loss' ? 'var(--red)' : 'var(--brand)',
                         }}
                       >
                         {t.exitReason}

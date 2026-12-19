@@ -1,4 +1,4 @@
-import { topRanked } from './utils/ranking'
+import { eligibleRanked, type Horizon } from './utils/ranking'
 import React, { useEffect, useLayoutEffect, useRef, useState, useMemo, memo, lazy, Suspense } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { TrendUp, ChartBar, StackSimple, Moon, Sun, WarningCircle, Database, Pulse, SignOut, LockSimple } from '@phosphor-icons/react'
@@ -147,8 +147,10 @@ export default function App() {
   const location = useLocation()
 
   const [selectedTicker, setSelectedTicker] = useState('')
-  const [horizon, setHorizon] = useState<'short'|'long'>('short')
+  const [horizon, setHorizon] = useState<Horizon>('balanced')
   const [isShareOpen, setIsShareOpen] = useState(false)
+  const [basketTickers, setBasketTickers] = useState<string[] | undefined>(undefined)
+  const appliedUrlTickerRef = useRef(false)
 
   const {
     isLoggedIn,
@@ -215,25 +217,47 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (!isLoggedIn) return
+    const controller = new AbortController()
+    fetch('/api/data?resource=quant', { signal: controller.signal })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        const held = d?.portfolio?.holdings
+        if (Array.isArray(held)) setBasketTickers(held.map((h: { ticker: string }) => h.ticker))
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [isLoggedIn, scanUpdated])
+  const activeBasketTickers = isLoggedIn ? basketTickers : undefined
+
+  useEffect(() => {
+    if (appliedUrlTickerRef.current || !data.length) return
     const tickerParam = new URLSearchParams(window.location.search).get('ticker')
-    if (tickerParam && data.length) {
-      setSelectedTicker(tickerParam.toUpperCase() + '.NS')
-      navigate('/')
+    if (!tickerParam) return
+    appliedUrlTickerRef.current = true
+    const clean = tickerParam.trim().toUpperCase()
+    const normalized = clean.includes('.') || clean.startsWith('^') ? clean : `${clean}.NS`
+    if (data.some(d => d.Ticker === normalized)) {
+      queueMicrotask(() => {
+        setSelectedTicker(normalized)
+        navigate('/', { replace: true })
+      })
     }
   }, [data, navigate])
 
-  // Global keyboard shortcuts (1-5 for tab navigation, / to focus search)
+  // Global keyboard shortcuts (1-5 match visible tab order, / focuses search)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
       const target = e.target as HTMLElement
-      const isInput = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT'
+      const isInput = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable
       if (isInput) return
 
-      if (e.key === '1') { e.preventDefault(); navigate(isLoggedIn ? '/signals' : '/') }
-      else if (e.key === '2') { e.preventDefault(); navigate('/screen') }
-      else if (e.key === '3') { e.preventDefault(); navigate('/') }
+      if (e.key === '1') { e.preventDefault(); navigate('/') }
+      else if (e.key === '2' && isLoggedIn) { e.preventDefault(); navigate('/signals') }
+      else if (e.key === '3') { e.preventDefault(); navigate('/screen') }
       else if (e.key === '4') { e.preventDefault(); navigate('/heatmap') }
-      else if (e.key === '5') { e.preventDefault(); navigate(isLoggedIn ? '/quant' : '/') }
+      else if (e.key === '5' && isLoggedIn) { e.preventDefault(); navigate('/quant') }
       else if (e.key === '/') {
         e.preventDefault()
         const searchInput = document.querySelector<HTMLInputElement>('input[placeholder*="Search"]')
@@ -252,9 +276,10 @@ export default function App() {
   const setActiveTab = (id: 'picks'|'fundamentals'|'charting'|'heatmap'|'quantlab') => navigate(TAB_PATHS[id] ?? '/')
 
 
-  const topPicks = useMemo(() => {
-    return topRanked(data, horizon)
+  const rankedPicks = useMemo(() => {
+    return eligibleRanked(data, horizon)
   }, [data, horizon])
+  const topPicks = useMemo(() => rankedPicks.slice(0, 3), [rankedPicks])
 
   const sectorMap = useMemo(() => {
     const m:Record<string,DashboardData[]>={}
@@ -444,19 +469,19 @@ export default function App() {
           <ErrorBoundary>
             <Suspense fallback={<TabSkeleton />}>
               <div className={activeTab === 'charting' ? 'block animate-fade-in' : 'hidden'}>
-                <ChartingTab data={data} selectedTicker={selectedTicker} setSelectedTicker={setSelectedTicker} chartData={chartData} chartLoading={chartLoading} chartPeriod={chartPeriod} setChartPeriod={setChartPeriod} chartInterval={chartInterval} setChartInterval={setChartInterval} isDark={isDark} peerGroup={peerGroup} selectedAsset={selectedAsset} scoreHistory={scoreHistory} horizon={horizon} isLoggedIn={isLoggedIn} onRequestSignIn={() => setShowLogin(true)}/>
+                <ChartingTab data={data} selectedTicker={selectedTicker} setSelectedTicker={setSelectedTicker} chartData={chartData} chartLoading={chartLoading} chartPeriod={chartPeriod} setChartPeriod={setChartPeriod} chartInterval={chartInterval} setChartInterval={setChartInterval} isDark={isDark} peerGroup={peerGroup} selectedAsset={selectedAsset} scoreHistory={scoreHistory} horizon={horizon} setHorizon={setHorizon} isLoggedIn={isLoggedIn} onRequestSignIn={() => setShowLogin(true)}/>
               </div>
               <div className={activeTab === 'picks' ? 'block animate-fade-in' : 'hidden'}>
-                {isLoggedIn && <SignalsTab topPicks={topPicks} allStocks={data} horizon={horizon} setHorizon={setHorizon} onSelect={handleSelect}/>}
+                {isLoggedIn && <SignalsTab topPicks={topPicks} rankedPicks={rankedPicks} allStocks={data} basket={activeBasketTickers} horizon={horizon} setHorizon={setHorizon} onSelect={handleSelect}/>}
               </div>
               <div className={activeTab === 'fundamentals' ? 'block animate-fade-in' : 'hidden'}>
-                <ScreenerTab data={data} onSelect={handleSelect} watchlist={watchlist} toggleWatchlist={toggleWatchlist} scoreHistory={scoreHistory} flashTickers={flashTickers} isLoggedIn={isLoggedIn} onRequestSignIn={() => setShowLogin(true)}/>
+                <ScreenerTab data={data} onSelect={handleSelect} watchlist={watchlist} toggleWatchlist={toggleWatchlist} scoreHistory={scoreHistory} flashTickers={flashTickers} horizon={horizon} setHorizon={setHorizon} isLoggedIn={isLoggedIn} onRequestSignIn={() => setShowLogin(true)}/>
               </div>
               <div className={activeTab === 'heatmap' ? 'block animate-fade-in' : 'hidden'}>
-                <HeatmapTab sectorMap={sectorMap} onSelect={handleSelect} isDark={isDark}/>
+                <HeatmapTab sectorMap={sectorMap} onSelect={handleSelect} isDark={isDark} isLoggedIn={isLoggedIn} horizon={horizon} setHorizon={setHorizon}/>
               </div>
               <div className={activeTab === 'quantlab' ? 'block animate-fade-in' : 'hidden'}>
-                {isLoggedIn && <QuantLabTab isDark={isDark} scanUpdated={scanUpdated} onSelect={handleSelect}/>}
+                {isLoggedIn && <QuantLabTab isDark={isDark} scanUpdated={scanUpdated} onSelect={handleSelect} marketData={data}/>}
               </div>
             </Suspense>
           </ErrorBoundary>

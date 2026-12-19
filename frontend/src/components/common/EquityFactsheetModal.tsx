@@ -29,18 +29,25 @@ export const EquityFactsheetModal: React.FC<Props> = ({ asset, isOpen, onClose, 
   }
 
   const handleCopySummary = async () => {
-    const summary = `ALPHA QUANT RESEARCH FACTSHEET
-----------------------------------------
-Ticker: ${ticker} (${asset.Long_Name || ticker})
-Exchange: NSE India | Sector: ${asset.Sector || 'N/A'}
-LTP: ${cmp} (${chg}) | Market Cap: ${mktCap}
-Composite Score: ${num(asset.Composite_Score)}/10 [${asset.Conviction || 'Hold'}]
-Piotroski F-Score: ${asset.Piotroski_F ?? '-'}/9
-12M Momentum: ${asset.Momentum_12M != null ? `${(asset.Momentum_12M * 100).toFixed(1)}%` : '-'}
-P/E: ${num(asset['P/E'])}x | ROE: ${asset['ROE_%'] ? `${asset['ROE_%']}%` : '-'}
-Technical Trend: ${asset.Sig_Supertrend === 1 ? 'Bullish' : asset.Sig_Supertrend === -1 ? 'Bearish' : 'Neutral'}
-----------------------------------------
-Platform: https://quant-alpha-sage.vercel.app/?ticker=${ticker}`
+    const roeStr = asset['ROE_%'] != null ? `${Number(asset['ROE_%']).toFixed(1)}%` : '-'
+    const deStr = debtEquityRatio(asset.Debt_to_Equity) != null ? debtEquityRatio(asset.Debt_to_Equity)!.toFixed(2) : '-'
+    const covStr = asset.Ranking_Coverage?.balanced != null ? `${Math.round(asset.Ranking_Coverage.balanced * 100)}%` : 'N/A'
+    const pillars = asset.Ranking_Factors
+      ? Object.entries(asset.Ranking_Factors).map(([k, v]) => `${k}: ${v.toFixed(1)}`).join(', ')
+      : ''
+    const summary = [
+      'ALPHA QUANT RESEARCH FACTSHEET',
+      `Ticker: ${ticker} (${asset.Long_Name || ticker})`,
+      `Exchange: NSE India  Sector: ${asset.Sector || 'N/A'}`,
+      `Price: ${cmp} (${chg})  Market Cap: ${mktCap}`,
+      `Ratings: Balanced ${asset.Conviction || 'N/A'} (${num(asset.Composite_Score)}/10), Short ${asset.Tactical_Conviction || 'N/A'} (${num(asset.Composite_Score_Tech)}/10), Long ${asset.Conviction_Long || 'N/A'} (${num(asset.Composite_Score_Long)}/10)`,
+      pillars ? `Pillars: ${pillars}` : '',
+      `Coverage: ${covStr}  Risk flags: ${asset.Red_Flags?.length ? asset.Red_Flags.join('; ') : 'None flagged'}`,
+      `P/E: ${num(asset['P/E'])}x  ROE: ${roeStr}  D/E: ${deStr}  Piotroski: ${asset.Piotroski_F ?? '-'}/9`,
+      `12M Momentum: ${asset.Momentum_12M != null ? `${(asset.Momentum_12M * 100).toFixed(1)}%` : '-'}`,
+      `Technical Trend: ${asset.Sig_Supertrend === 1 ? 'Bullish' : asset.Sig_Supertrend === -1 ? 'Bearish' : 'Neutral'}`,
+      `Dashboard: https://quant-alpha-sage.vercel.app/?ticker=${encodeURIComponent(ticker)}`,
+    ].filter(Boolean).join('\n')
 
     try {
       await navigator.clipboard.writeText(summary)
@@ -92,7 +99,7 @@ Platform: https://quant-alpha-sage.vercel.app/?ticker=${ticker}`
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--glass-border)]">
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="text-[12px] tracking-normal  font-semibold text-[var(--brand)] font-mono">ALPHA QUANT RESEARCH</span>
+                <span className="text-[12px] tracking-normal font-semibold text-[var(--brand)]">ALPHA QUANT RESEARCH</span>
                 <span className="text-[12px] text-[var(--text-3)]">FMS Delhi Quant Club</span>
               </div>
               <h1 className="text-lg sm:text-xl font-semibold mt-0.5" style={{ color: 'var(--text)' }}>

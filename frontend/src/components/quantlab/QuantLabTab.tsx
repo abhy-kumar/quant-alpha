@@ -23,6 +23,7 @@ interface Props {
   isDark: boolean
   scanUpdated?: string
   onSelect: (ticker: string) => void
+  marketData?: DashboardData[]
 }
 
 async function loadStrategyHistory(signal: AbortSignal): Promise<StrategyHistory | null> {
@@ -88,8 +89,10 @@ function computeStats(chart: { date: string; portfolio: number; benchmark: numbe
   }
 }
 
-function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
+function QuantLabTabInner({ isDark, scanUpdated, onSelect, marketData }: Props) {
   const [history, setHistory] = useState<StrategyHistory | null>(null)
+  const [historyLoading, setHistoryLoading] = useState(false)
+  const [showAllArchive, setShowAllArchive] = useState(false)
   const [quantError, setQuantError] = useState('')
   const [quantData, setQuantData] = useState<QuantData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -97,23 +100,22 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
   const [backtestHorizon, setBacktestHorizon] = useState<'1y' | '6m'>('1y')
   const [showHoldings, setShowHoldings] = useState(false)
 
-  // - Strategy Sandbox State -
-  const [activeLabView, setActiveLabView]     = useState<'standard' | 'sandbox'>('standard')
-  const [marketStocks, setMarketStocks]       = useState<DashboardData[]>([])
-  const [strategyConfig, setStrategyConfig]   = useState<StrategyRuleConfig>(STRATEGY_PRESETS.momentum)
-  const [activePreset, setActivePreset]       = useState<string | null>('momentum')
+  // Strategy Sandbox State
+  const [activeLabView, setActiveLabView] = useState<'standard' | 'sandbox'>('standard')
+  const [strategyConfig, setStrategyConfig] = useState<StrategyRuleConfig>(STRATEGY_PRESETS.momentum)
+  const [activePreset, setActivePreset] = useState<string | null>('momentum')
+  const marketStocks = useMemo(() => marketData ?? [], [marketData])
 
-  // - Backtest archive state -
-  const [cachedRuns, setCachedRuns]           = useState<BacktestRunMeta[]>([])
-  const [runsLoading, setRunsLoading]         = useState(false)
-  const [selectedSlug, setSelectedSlug]       = useState<string | null>(null)
+  // Backtest archive state
+  const [cachedRuns, setCachedRuns] = useState<BacktestRunMeta[]>([])
+  const [runsLoading, setRunsLoading] = useState(false)
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
   const [selectedRunData, setSelectedRunData] = useState<BacktestRunFull | null>(null)
-  const [runDataLoading, setRunDataLoading]   = useState(false)
+  const [runDataLoading, setRunDataLoading] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
-    loadStrategyHistory(controller.signal).then(setHistory).catch(() => { if (!controller.signal.aborted) setHistory(null) })
-    fetch('/api/data?resource=quant')
+    fetch('/api/data?resource=quant', { signal: controller.signal })
       .then(r => r.json())
       .then(d => {
         if (d.error) { setQuantError(d.error); setLoading(false); return }
@@ -122,20 +124,26 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
         setLoading(false)
       })
       .catch(e => {
-        console.error('Failed to load quant data', e)
-        setLoading(false)
-      })
-
-    fetch('/api/data?resource=market')
-      .then(r => r.json())
-      .then(d => {
-        if (d?.data && Array.isArray(d.data)) {
-          setMarketStocks(d.data)
+        if (!controller.signal.aborted) {
+          console.error('Failed to load quant data', e)
+          setLoading(false)
         }
       })
-      .catch(() => {})
     return () => controller.abort()
   }, [scanUpdated])
+
+  // Lazy-load ~17 MB strategy_history only when the Strategy Builder sandbox is opened.
+  useEffect(() => {
+    if (activeLabView !== 'sandbox' || history || historyLoading) return
+    const controller = new AbortController()
+    let active = true
+    queueMicrotask(() => { if (active) setHistoryLoading(true) })
+    loadStrategyHistory(controller.signal)
+      .then(result => { if (active) setHistory(result) })
+      .catch(() => { if (active && !controller.signal.aborted) setHistory(null) })
+      .finally(() => { if (active) setHistoryLoading(false) })
+    return () => { active = false; controller.abort() }
+  }, [activeLabView, history, historyLoading])
 
   // Load cached custom backtest index
   const loadRunIndex = useCallback((silent = false) => {
@@ -283,11 +291,11 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
       monthlyData[year][month] = compRet * 100
     })
     
-    return Array.from(yearsSet).sort().reverse().map(year => ({
-      year,
-      months: monthlyData[year] || {},
-      total: Object.values(monthlyData[year] || {}).reduce((acc, r) => acc + r, 0)
-    }))
+    return Array.from(yearsSet).sort().reverse().map(year => {
+      const mMap = monthlyData[year] || {}
+      const compounded = Object.values(mMap).reduce((acc, r) => acc * (1 + r / 100), 1) - 1
+      return { year, months: mMap, total: compounded * 100 }
+    })
   }, [activeBacktest])
 
   // Custom tooltip that also shows holdings for the hovered date
@@ -379,6 +387,9 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
             isDark={isDark}
             onSelectTicker={onSelect}
           />
+          {historyLoading && (
+            <p className="typo-caption text-center py-2">Loading recorded historical prices and factor snapshots for simulation...</p>
+          )}
         </div>
       ) : (
         <>
@@ -656,7 +667,9 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
                           <td className="py-2 pr-3 text-left font-mono font-semibold" style={{ color: 'var(--text)' }}>{r.year}</td>
                           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(m => {
                             const val = r.months[m]
-                            const bg = val == null ? 'transparent' : val > 0 ? `rgba(16, 185, 129, ${Math.min(0.4, Math.abs(val) / 25)})` : `rgba(239, 68, 68, ${Math.min(0.4, Math.abs(val) / 25)})`
+                            const bg = val == null || val === 0
+                              ? 'transparent'
+                              : `color-mix(in srgb, var(${val > 0 ? '--green' : '--red'}) ${Math.min(22, Math.abs(val) * 2)}%, var(--surface))`
                             const color = val == null ? 'var(--text-3)' : val > 0 ? 'var(--green)' : 'var(--red)'
                             return (
                               <td key={m} className="py-2 px-1 font-mono font-medium rounded" style={{ background: bg, color }}>
@@ -813,14 +826,14 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
               </p>
             </div>
           </div>
-          <button
-            onClick={() => loadRunIndex()}
-            className="flex items-center gap-1.5 text-[12px] px-3 py-1.5 rounded-lg transition-all"
-            style={{ background: 'var(--glass-bg-subtle)', border: '1px solid var(--glass-border)', color: 'var(--text-3)', cursor: 'pointer' }}
-          >
-            <ArrowClockwise size={12} className={runsLoading ? 'animate-spin' : ''} />
-            Refresh
-          </button>
+            <button
+              type="button"
+              onClick={() => loadRunIndex()}
+              className="btn-secondary"
+            >
+              <ArrowClockwise size={14} className={runsLoading ? 'animate-spin' : ''} />
+              Refresh
+            </button>
         </div>
 
         {/* Archive table / empty state */}
@@ -845,60 +858,74 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
                 arr.push(run)
                 byDate.set(run.as_of_date, arr)
               }
-              return Array.from(byDate.entries()).map(([date, runs]) => (
-                <div key={date} className="mb-3">
-                  <p className="text-[12px] font-mono font-semibold mb-2 px-1" style={{ color: 'var(--text-3)' }}>
-                    {date}
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {(['short-1y', 'short-6m', 'long-1y', 'long-6m'] as const).map(key => {
-                      const [model, horizon] = key.split('-') as ['short' | 'long', '1y' | '6m']
-                      const run = runs.find(r => r.model === model && r.horizon === horizon)
-                      const slug = `${model}-${horizon}-${date}`
-                      const isSelected = selectedSlug === slug
-                      const modelColor = model === 'short' ? 'var(--brand)' : 'var(--green)'
-                      const modelBg    = model === 'short' ? 'var(--brand-soft)' : 'var(--green-bg)'
-                      const cagr  = run?.stats?.cagr
-                      const sharpe = run?.stats?.sharpe
-                      return (
-                        <button
-                          key={key}
-                          onClick={() => run && (isSelected ? setSelectedSlug(null) : loadRunData(slug))}
-                          disabled={!run}
-                          className="rounded-xl px-3 py-3 text-left transition-all"
-                          style={{
-                            background: isSelected ? 'var(--glass-bg-subtle)' : 'var(--glass-bg)',
-                            border: `1px solid ${isSelected ? 'var(--glass-border-strong)' : 'var(--glass-border)'}`,
-                            cursor: run ? 'pointer' : 'default',
-                            opacity: run ? 1 : 0.35,
-                          }}
-                        >
-                          <div className="flex items-center gap-1.5 mb-2">
-                            <span className="text-[12px] px-1.5 py-0.5 rounded-full font-medium" style={{ background: modelBg, color: modelColor }}>
-                              {model === 'short' ? 'Short' : 'Long'}
-                            </span>
-                            <span className="text-[12px] font-mono font-semibold" style={{ color: 'var(--text-3)' }}>
-                              {horizon.toUpperCase()}
-                            </span>
-                          </div>
-                          {run ? (
-                            <>
-                              <p className="text-sm font-semibold tabular-nums leading-tight" style={{ color: typeof cagr === 'number' && cagr >= 0 ? 'var(--green)' : 'var(--red)' }}>
-                                {typeof cagr === 'number' ? `${cagr >= 0 ? '+' : ''}${cagr.toFixed(1)}%` : 'N/A'}
-                              </p>
-                              <p className="text-[12px] mt-0.5" style={{ color: 'var(--text-3)' }}>
-                                CAGR / Sharpe {typeof sharpe === 'number' ? sharpe.toFixed(2) : 'N/A'}
-                              </p>
-                            </>
-                          ) : (
-                            <p className="text-[12px]" style={{ color: 'var(--text-4)' }}>Pending</p>
-                          )}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              ))
+              const entries = Array.from(byDate.entries())
+              const visibleEntries = showAllArchive ? entries : entries.slice(0, 5)
+              return (
+                <>
+                  {visibleEntries.map(([date, runs]) => (
+                    <div key={date} className="mb-3">
+                      <p className="text-[12px] font-mono font-semibold mb-2 px-1" style={{ color: 'var(--text-3)' }}>
+                        {date}
+                      </p>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {(['short-1y', 'short-6m', 'long-1y', 'long-6m'] as const).map(key => {
+                          const [model, horizon] = key.split('-') as ['short' | 'long', '1y' | '6m']
+                          const run = runs.find(r => r.model === model && r.horizon === horizon)
+                          const slug = `${model}-${horizon}-${date}`
+                          const isSelected = selectedSlug === slug
+                          const modelColor = model === 'short' ? 'var(--brand)' : 'var(--green)'
+                          const modelBg = model === 'short' ? 'var(--brand-soft)' : 'var(--green-bg)'
+                          const cagr = run?.stats?.cagr
+                          const sharpe = run?.stats?.sharpe
+                          return (
+                            <button
+                              type="button"
+                              key={key}
+                              onClick={() => run && (isSelected ? setSelectedSlug(null) : loadRunData(slug))}
+                              disabled={!run}
+                              className="rounded-xl px-3 py-3 text-left transition-all"
+                              style={{
+                                background: isSelected ? 'var(--surface-2)' : 'var(--surface)',
+                                border: `1px solid ${isSelected ? 'var(--brand)' : 'var(--border)'}`,
+                                cursor: run ? 'pointer' : 'default',
+                                opacity: run ? 1 : 0.35,
+                              }}
+                            >
+                              <div className="flex items-center gap-1.5 mb-2">
+                                <span className="badge" style={{ background: modelBg, color: modelColor }}>
+                                  {model === 'short' ? 'Short' : 'Long'}
+                                </span>
+                                <span className="text-[12px] font-mono font-semibold" style={{ color: 'var(--text-3)' }}>
+                                  {horizon.toUpperCase()}
+                                </span>
+                              </div>
+                              {run ? (
+                                <>
+                                  <p className="text-sm font-semibold tabular-nums leading-tight" style={{ color: typeof cagr === 'number' && cagr >= 0 ? 'var(--green)' : 'var(--red)' }}>
+                                    {typeof cagr === 'number' ? `${cagr >= 0 ? '+' : '−'}${Math.abs(cagr).toFixed(1)}%` : 'N/A'}
+                                  </p>
+                                  <p className="text-[12px] mt-0.5" style={{ color: 'var(--text-3)' }}>
+                                    CAGR  Sharpe {typeof sharpe === 'number' ? sharpe.toFixed(2) : 'N/A'}
+                                  </p>
+                                </>
+                              ) : (
+                                <p className="text-[12px]" style={{ color: 'var(--text-4)' }}>Pending</p>
+                              )}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                  {entries.length > 5 && (
+                    <div className="pt-2 flex justify-center">
+                      <button type="button" className="btn-secondary" aria-expanded={showAllArchive} onClick={() => setShowAllArchive(v => !v)}>
+                        {showAllArchive ? 'Show latest 5 dates' : `Show all ${entries.length} dates`}
+                      </button>
+                    </div>
+                  )}
+                </>
+              )
             })()}
           </div>
         )}
@@ -1055,9 +1082,8 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
                   <p className="text-xs font-semibold" style={{ color: 'var(--text)' }}>Why Walk-Forward?</p>
                 </div>
                 <p className="text-[12px] leading-relaxed" style={{ color: 'var(--text-2)' }}>
-                  The scanner has only been running since June 2026, so <code className="text-[12px] px-1 py-0.5 rounded" style={{ background: 'var(--surface-3)', color: 'var(--text)' }}>factor_history</code> has just ~25 scan dates, which is insufficient for long-term backtesting.
-                  Instead, we replay the scoring engine on <strong style={{ color: 'var(--text)' }}>2 full years</strong> of daily OHLCV data
-                  (Jun 2024 → Jul 2026, 519 trading days, 561 tickers), simulating exactly what the model would have said at each historical rebalance date.
+                  The archived <code className="text-[12px] px-1 py-0.5 rounded" style={{ background: 'var(--surface-3)', color: 'var(--text)' }}>factor_history</code> series started in June 2026 ({quantData.fundamental_evidence?.snapshot_dates ?? 'limited'} ranking snapshots collected so far).
+                  To examine longer price-signal behavior, this replay runs across {allChartData.length > 0 ? `${allChartData[0].date} to ${allChartData[allChartData.length - 1].date} (${allChartData.length} sessions)` : 'the stored daily OHLCV history'} across {marketStocks.length || 'the tracked'} NSE tickers.
                 </p>
                 <p className="text-[12px] leading-relaxed mt-2" style={{ color: 'var(--text-2)' }}>
                   This is a <strong style={{ color: 'var(--text)' }}>point-in-time, look-ahead-free</strong> test: at each rebalance date, only data
@@ -1182,7 +1208,7 @@ function QuantLabTabInner({ isDark, scanUpdated, onSelect }: Props) {
               </div>
               <ul className="space-y-1.5">
                 {[
-                  'Full 2-year price history from daily_ohlcv (Jun 2024 to Jul 2026)',
+                  allChartData.length > 0 ? `Price history from ${allChartData[0].date} to ${allChartData[allChartData.length - 1].date} (${allChartData.length} sessions)` : 'Daily OHLCV price history from daily_ohlcv',
                   'Monthly rebalance, equal-weight top-10 portfolio',
                   'Point-in-time scoring without look-ahead bias',
                   'NIFTY 50 as the daily benchmark',

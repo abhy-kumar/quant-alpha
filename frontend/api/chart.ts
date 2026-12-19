@@ -190,7 +190,16 @@ export async function fetchChartData(ticker: string, period = '1mo', interval: Y
     interval,
   })
 
-  const quotes = (result.quotes || []).filter((quote: ChartQuote) => quote && quote.close !== null)
+  const seenDates = new Set<string>()
+  const quotes = (result.quotes || [])
+    .filter((quote: ChartQuote) => quote && quote.date instanceof Date && !Number.isNaN(quote.date.getTime()) && typeof quote.close === 'number' && Number.isFinite(quote.close))
+    .sort((a: ChartQuote, b: ChartQuote) => a.date.getTime() - b.date.getTime())
+    .filter((quote: ChartQuote) => {
+      const key = quote.date.toISOString().split('T')[0]
+      if (seenDates.has(key)) return false
+      seenDates.add(key)
+      return true
+    })
   const closes = quotes.map((quote: ChartQuote) => quote.close as number)
   const highs = quotes.map((quote: ChartQuote) => quote.high ?? quote.close as number)
   const lows = quotes.map((quote: ChartQuote) => quote.low ?? quote.close as number)

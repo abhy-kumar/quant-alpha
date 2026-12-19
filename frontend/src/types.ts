@@ -248,12 +248,16 @@ export interface PaperPortfolio {
   return: number
   nifty_return: number
   max_drawdown: number
+  nifty_max_drawdown?: number
+  annualized_vol?: number | null
+  win_rate?: number | null
+  sector_weights?: Record<string, number>
   last_review: string
   sessions_to_next_review: number
   cash_share: number
-  holdings: { ticker: string; sector: string | null; rating_now: string | null; score_now: number | null; entry_date: string; entry_price: number; price: number; return: number }[]
+  holdings: { ticker: string; sector: string | null; rating_now: string | null; score_now: number | null; entry_date: string; entry_price: number; price: number; return: number; weight?: number }[]
   next_basket: { ratings_from: string; would_add: string[]; would_drop: string[]; tickers: string[] }
-  chart: { date: string; portfolio: number; nifty: number }[]
+  chart: { date: string; portfolio: number; nifty: number; drawdown?: number; nifty_drawdown?: number }[]
 }
 
 export interface RatingChange { ticker: string; sector: string; from: string; to: string; steps: number; score: number | null; score_change: number | null }
@@ -335,6 +339,7 @@ export interface QuantData {
   sector_allocation?: Record<string, number>
   correlation_matrix?: {
     labels: string[]
+    tickers?: string[]
     matrix: number[][]
   }
   // Legacy (factor_history-based, only ~25 data points)

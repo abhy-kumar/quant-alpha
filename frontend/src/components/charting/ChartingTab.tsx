@@ -1,5 +1,6 @@
-import { debtEquityRatio } from '../../utils/formatters'
-import { horizonHistory } from '../../utils/ranking'
+import { debtEquityRatio, getBadgeClass } from '../../utils/formatters'
+import { horizonHistory, horizonConviction, horizonScoreNullable, HORIZON_WEIGHTS, HORIZON_LABEL, type Horizon } from '../../utils/ranking'
+import { explainRating } from '../../utils/explain'
 import { useState, useRef, useEffect, useMemo, useId, memo } from 'react'
 import type { DashboardData, ChartCandle, ScoreHistoryItem } from '../../types'
 import { num, colorCode, scoreColor, scoreBar, SegmentedControl, InfoTooltip, GlassCard, GlassCardHeader, GlassCardContent } from '../common/shared'
@@ -28,10 +29,13 @@ interface Props {
   peerGroup: DashboardData[]
   selectedAsset: DashboardData | null
   scoreHistory: Record<string, ScoreHistoryItem[]>
-  horizon: 'short'|'long'
+  horizon: Horizon
+  setHorizon?: (h: Horizon) => void
   isLoggedIn?: boolean
   onRequestSignIn?: () => void
 }
+
+const SIGNAL_TOTAL = 9
 
 function StockSearch({ data, selectedTicker, onSelect }: { data: DashboardData[]; selectedTicker: string; onSelect: (t: string) => void }) {
   const [query, setQuery] = useState('')
@@ -125,8 +129,18 @@ function StockSearch({ data, selectedTicker, onSelect }: { data: DashboardData[]
               }}
               onMouseEnter={() => setActiveIndex(index)}
             >
-              <span className="font-medium">{d.Ticker.replace('.NS', '')}</span>
-              <span className="text-xs" style={{ color: 'var(--text-3)' }}>{d.Long_Name || d.Sector}</span>
+              <span className="min-w-0 flex-1 pr-2">
+                <span className="font-medium block truncate">{d.Ticker.replace('.NS', '')}</span>
+                <span className="text-[12px] block truncate" style={{ color: 'var(--text-3)' }}>{d.Long_Name || d.Sector}</span>
+              </span>
+              <span className="text-right font-mono shrink-0">
+                <span className="text-[12px] block" style={{ color: 'var(--text)' }}>₹{num(d.Price)}</span>
+                {d['1d_Chg_%'] != null && Number.isFinite(Number(d['1d_Chg_%'])) && (
+                  <span className="text-[12px] block" style={{ color: Number(d['1d_Chg_%']) >= 0 ? 'var(--green)' : 'var(--red)' }}>
+                    {Number(d['1d_Chg_%']) >= 0 ? '+' : '−'}{Math.abs(Number(d['1d_Chg_%'])).toFixed(2)}%
+                  </span>
+                )}
+              </span>
             </button>
           ))}
           </div>
@@ -177,12 +191,23 @@ const InfoBlock = ({ label, value, accent, tooltipId }: { label: string; value: 
 function ChartingTabInner({
   data, selectedTicker, setSelectedTicker, chartData, chartLoading,
   chartPeriod, setChartPeriod, chartInterval, setChartInterval,
-  isDark, peerGroup, selectedAsset, scoreHistory, horizon, isLoggedIn = true, onRequestSignIn
+  isDark, peerGroup, selectedAsset, scoreHistory, horizon, setHorizon, isLoggedIn = true, onRequestSignIn
 }: Props) {
   const rawTickerScores = scoreHistory[selectedTicker] || []
   const tickerScores = horizonHistory(rawTickerScores, selectedAsset?.Ranking_Version, horizon)
   const price = Number(selectedAsset?.Price) || 0
   const ath = selectedAsset?.All_Time_High ? Number(selectedAsset.All_Time_High) : null
+  const ratingExplanation = useMemo(
+    () => (selectedAsset && isLoggedIn ? explainRating(selectedAsset, horizon) : null),
+    [selectedAsset, isLoggedIn, horizon],
+  )
+  const chg1d = selectedAsset?.['1d_Chg_%'] != null && Number.isFinite(Number(selectedAsset['1d_Chg_%'])) ? Number(selectedAsset['1d_Chg_%']) : null
+  const chg1dText = chg1d != null ? `${chg1d >= 0 ? '+' : '−'}${Math.abs(chg1d).toFixed(2)}%` : '-'
+  const chg1dColor = chg1d == null ? undefined : chg1d > 0 ? 'var(--green)' : chg1d < 0 ? 'var(--red)' : undefined
+  const divYieldText = selectedAsset?.['Div_Yield_%'] != null && Number.isFinite(Number(selectedAsset['Div_Yield_%'])) ? `${num(selectedAsset['Div_Yield_%'], 2)}%` : '-'
+  const neutralCount = selectedAsset?.Bull_Count != null && selectedAsset?.Bear_Count != null
+    ? Math.max(0, SIGNAL_TOTAL - selectedAsset.Bull_Count - selectedAsset.Bear_Count)
+    : '-'
 
   const [mobilePanelTab, setMobilePanelTab] = useState<'profile'|'tech'|'research'|'mom'|'fund'|'risk'>('profile')
   const [chartEngine, setChartEngine] = useState<'tradingview' | 'classic'>('tradingview')
@@ -297,8 +322,8 @@ function ChartingTabInner({
                   <InfoBlock label="Price" value={`₹${num(selectedAsset?.Price)}`} tooltipId="chart.price" />
                   <InfoBlock
                     label="1D"
-                    value={selectedAsset?.["1d_Chg_%"] ? `${selectedAsset["1d_Chg_%"] > 0 ? '+' : ''}${selectedAsset["1d_Chg_%"].toFixed(2)}%` : '-'}
-                    accent={selectedAsset?.["1d_Chg_%"] && selectedAsset["1d_Chg_%"] > 0 ? 'var(--green)' : selectedAsset?.["1d_Chg_%"] && selectedAsset["1d_Chg_%"] < 0 ? 'var(--red)' : undefined}
+                    value={chg1dText}
+                    accent={chg1dColor}
                     tooltipId="chart.1d-change"
                   />
                   <InfoBlock label="Mkt Cap" value={selectedAsset?.Market_Cap_B ? `₹${num(selectedAsset?.Market_Cap_B)}B` : '-'} tooltipId="chart.market-cap" />
@@ -326,7 +351,7 @@ function ChartingTabInner({
                     <div className="text-[12px] mb-0.5" style={{ color: 'var(--text-3)' }}><InfoTooltip id="footer.bull-bear">Bull / Neutral / Bear</InfoTooltip></div>
                     <span style={{color:'var(--green)'}}>{selectedAsset?.Bull_Count ?? '-'}</span>
                     <span className="mx-1" style={{color:'var(--text-3)'}}>/</span>
-                    <span style={{color:'var(--text-2)'}}>{selectedAsset?.Bull_Count != null && selectedAsset?.Bear_Count != null ? 15 - selectedAsset.Bull_Count - selectedAsset.Bear_Count : '-'}</span>
+                    <span style={{color:'var(--text-2)'}}>{neutralCount}</span>
                     <span className="mx-1" style={{color:'var(--text-3)'}}>/</span>
                     <span style={{color:'var(--red)'}}>{selectedAsset?.Bear_Count ?? '-'}</span>
                   </div>
@@ -405,8 +430,8 @@ function ChartingTabInner({
               <InfoBlock label="Price" value={`₹${num(selectedAsset?.Price)}`} tooltipId="chart.price" />
               <InfoBlock
                 label="1D Change"
-                value={selectedAsset?.["1d_Chg_%"] ? `${selectedAsset["1d_Chg_%"] > 0 ? '+' : ''}${selectedAsset["1d_Chg_%"].toFixed(2)}%` : '-'}
-                accent={selectedAsset?.["1d_Chg_%"] && selectedAsset["1d_Chg_%"] > 0 ? 'var(--green)' : selectedAsset?.["1d_Chg_%"] && selectedAsset["1d_Chg_%"] < 0 ? 'var(--red)' : undefined}
+                value={chg1dText}
+                accent={chg1dColor}
                 tooltipId="chart.1d-change"
               />
               <InfoBlock label="CEO" value={selectedAsset?.CEO || '-'} tooltipId="chart.ceo" />
@@ -414,7 +439,7 @@ function ChartingTabInner({
               <InfoBlock label="Revenue" value={selectedAsset?.Total_Revenue ? `₹${num(selectedAsset?.Total_Revenue)}B` : '-'} tooltipId="chart.revenue" />
               <InfoBlock label="Profit" value={selectedAsset?.Net_Income ? `₹${num(selectedAsset?.Net_Income)}B` : '-'} tooltipId="chart.profit" />
               <InfoBlock label="EBITDA" value={selectedAsset?.EBITDA ? `₹${num(selectedAsset?.EBITDA)}B` : '-'} tooltipId="chart.ebitda" />
-              <InfoBlock label="Div Yield" value={selectedAsset?.["Div_Yield_%"] ? `${num(selectedAsset?.["Div_Yield_%"])}%` : '-'} tooltipId="chart.div-yield" />
+              <InfoBlock label="Div Yield" value={divYieldText} tooltipId="chart.div-yield" />
               <InfoBlock label="52W High" value={selectedAsset?.["52W_High"] ? `₹${num(selectedAsset?.["52W_High"])}` : '-'} tooltipId="chart.52w-high" />
               <InfoBlock label="52W Low" value={selectedAsset?.["52W_Low"] ? `₹${num(selectedAsset?.["52W_Low"])}` : '-'} tooltipId="chart.52w-low" />
               {ath && price > 0 && (
@@ -441,7 +466,7 @@ function ChartingTabInner({
                 <div className="text-[12px] mb-0.5" style={{ color: 'var(--text-3)' }}><InfoTooltip id="footer.bull-bear">Bull / Neutral / Bear</InfoTooltip></div>
                 <span style={{color:'var(--green)'}}>{selectedAsset?.Bull_Count ?? '-'}</span>
                 <span className="mx-1" style={{color:'var(--text-3)'}}>/</span>
-                <span style={{color:'var(--text-2)'}}>{selectedAsset?.Bull_Count != null && selectedAsset?.Bear_Count != null ? 15 - selectedAsset.Bull_Count - selectedAsset.Bear_Count : '-'}</span>
+                <span style={{color:'var(--text-2)'}}>{neutralCount}</span>
                 <span className="mx-1" style={{color:'var(--text-3)'}}>/</span>
                 <span style={{color:'var(--red)'}}>{selectedAsset?.Bear_Count ?? '-'}</span>
               </div>
@@ -676,26 +701,69 @@ function ChartingTabInner({
           </Panel>
         )}
 
-        {/* Score Breakdown */}
+        {/* Why This Rating + Five-Pillar Breakdown */}
         {selectedAsset && isLoggedIn && (
-        <div className="card p-5" style={{ borderRadius: 'var(--radius-xl)' }}>
-            <h3 className="text-sm font-semibold mb-4" style={{ color: 'var(--text)' }}>Score Breakdown</h3>
-            <div className="space-y-2.5">
-              {scoreBar('Composite', selectedAsset.Composite_Score ?? 0, 0, 10, undefined, 'chart.score.composite')}
-              {scoreBar('Tech', selectedAsset.Tech_Score ?? 0, 0, 10, undefined, 'chart.score.tech')}
-              {scoreBar('Fund', selectedAsset.Fund_Score ?? 0, 0, 10, undefined, 'chart.score.fund')}
-              {scoreBar('Research', selectedAsset.Research_Score ?? 0, 0, 10, undefined, 'chart.score.research')}
-              <div className="pt-2 space-y-2.5" style={{ borderTop: '1px solid var(--border)' }}>
-                {scoreBar('Piotroski', selectedAsset.Piotroski_F ?? 0, 0, 9, undefined, 'chart.score.piotroski')}
-                {scoreBar('Gross Profit', selectedAsset.Gross_Profit_Score ?? 0, 0, 10, undefined, 'chart.score.gross-profit')}
-                {scoreBar('Earnings Q', selectedAsset.Earnings_Quality ?? 0, 0, 10, undefined, 'chart.score.earnings-quality')}
-                {scoreBar('Value', selectedAsset.Value_Score ?? 0, 0, 10, undefined, 'chart.score.value')}
-                {scoreBar('Investment', selectedAsset.Investment_Score ?? 0, 0, 10, undefined, 'chart.score.investment')}
-                {scoreBar('SUE', selectedAsset.SUE_Score ?? 0, 0, 10, undefined, 'chart.score.sue')}
-                {scoreBar('Volatility', selectedAsset.Vol_60D ?? 0, 0, 60, undefined, 'chart.score.volatility')}
+        <GlassCard>
+          <GlassCardHeader
+            icon={Lightning}
+            title="Why this rating"
+            subtitle={ratingExplanation ? ratingExplanation.headline : `${HORIZON_LABEL[horizon]} ranking model`}
+            badge={
+              <span className={`badge ${getBadgeClass(horizonConviction(selectedAsset, horizon))}`}>
+                {horizonConviction(selectedAsset, horizon)}
+              </span>
+            }
+            action={setHorizon ? (
+              <SegmentedControl
+                label="Rating horizon"
+                options={[
+                  { key: 'short', label: 'Short' },
+                  { key: 'balanced', label: 'Balanced' },
+                  { key: 'long', label: 'Long' },
+                ]}
+                value={horizon}
+                onChange={v => setHorizon(v as Horizon)}
+              />
+            ) : undefined}
+          />
+          <GlassCardContent className="p-5 space-y-4">
+            {ratingExplanation && ratingExplanation.points.length > 0 && (
+              <ul className="space-y-1.5 text-[13px] list-disc pl-5" style={{ color: 'var(--text-2)' }}>
+                {ratingExplanation.points.map(point => <li key={point}>{point}</li>)}
+              </ul>
+            )}
+
+            {selectedAsset.Ranking_Factors && (
+              <div className="space-y-2.5 pt-2" style={{ borderTop: ratingExplanation?.points.length ? '1px solid var(--border)' : undefined }}>
+                <div className="flex items-center justify-between text-[12px]" style={{ color: 'var(--text-3)' }}>
+                  <span className="font-semibold" style={{ color: 'var(--text-2)' }}>{HORIZON_LABEL[horizon]} score pillars</span>
+                  <span className="font-mono">
+                    {horizonScoreNullable(selectedAsset, horizon)?.toFixed(1) ?? 'N/A'}/10
+                    {selectedAsset.Ranking_Coverage?.[horizon] != null ? `  ${Math.round(selectedAsset.Ranking_Coverage[horizon] * 100)}% coverage` : ''}
+                  </span>
+                </div>
+                {HORIZON_WEIGHTS[horizon].map(({ label, weight }) => {
+                  const key = label.toLowerCase()
+                  const val = selectedAsset.Ranking_Factors?.[key]
+                  return typeof val === 'number' && Number.isFinite(val)
+                    ? <div key={key}>{scoreBar(`${label} (${weight}%)`, val, 0, 10)}</div>
+                    : null
+                })}
               </div>
+            )}
+
+            <div className="pt-3 space-y-2" style={{ borderTop: '1px solid var(--border)' }}>
+              <span className="block typo-caption font-semibold" style={{ color: 'var(--text-2)' }}>Additional diagnostics</span>
+              {scoreBar('Piotroski', selectedAsset.Piotroski_F ?? 0, 0, 9, undefined, 'chart.score.piotroski')}
+              {scoreBar('Gross Profit', selectedAsset.Gross_Profit_Score ?? 0, 0, 10, undefined, 'chart.score.gross-profit')}
+              {scoreBar('Earnings Q', selectedAsset.Earnings_Quality ?? 0, 0, 10, undefined, 'chart.score.earnings-quality')}
+              {scoreBar('Value (diag)', selectedAsset.Value_Score ?? 0, 0, 10, undefined, 'chart.score.value')}
+              {scoreBar('Investment', selectedAsset.Investment_Score ?? 0, 0, 10, undefined, 'chart.score.investment')}
+              {scoreBar('SUE', selectedAsset.SUE_Score ?? 0, 0, 10, undefined, 'chart.score.sue')}
+              {scoreBar('Volatility', selectedAsset.Vol_60D ?? 0, 0, 60, undefined, 'chart.score.volatility')}
             </div>
-          </div>
+          </GlassCardContent>
+        </GlassCard>
         )}
 
         {/* Peer Comparison */}
@@ -735,20 +803,24 @@ function ChartingTabInner({
                     onMouseEnter={e => { if (row.Ticker !== selectedTicker) e.currentTarget.style.background = 'var(--glass-bg-subtle)' }}
                     onMouseLeave={e => { if (row.Ticker !== selectedTicker) e.currentTarget.style.background = 'transparent' }}
                   >
-                    <td className="py-3 px-4 text-sm font-medium" style={{ color: 'var(--text)' }}>{row.Ticker.replace('.NS', '')}</td>
+                    <td className="py-3 px-4 text-sm font-medium">
+                      <button type="button" className="ticker-link font-semibold" onClick={e => { e.stopPropagation(); setSelectedTicker(row.Ticker) }}>
+                        {row.Ticker.replace('.NS', '')}
+                      </button>
+                    </td>
                     <td className="py-3 px-4 text-right text-sm hidden sm:table-cell" style={{ color: 'var(--text-2)' }}>{num(row.Market_Cap_B)}B</td>
-                    <td className={`py-3 px-4 text-right text-sm font-medium ${scoreColor(row.Composite_Score)}`}>{num(row.Composite_Score)}</td>
+                    <td className={`py-3 px-4 text-right text-sm font-medium ${scoreColor(horizonScoreNullable(row, horizon))}`}>{num(horizonScoreNullable(row, horizon))}</td>
                     <td className={`py-3 px-4 text-right text-sm font-medium hidden md:table-cell ${scoreColor(row.Tech_Score)}`}>{num(row.Tech_Score)}</td>
                     <td className={`py-3 px-4 text-right text-sm font-medium hidden lg:table-cell`}>{num(row.Fund_Score)}</td>
                     <td className={`py-3 px-4 text-right text-sm font-medium hidden lg:table-cell`}>{num(row.Research_Score)}</td>
                     <td className="py-3 px-4 text-right text-sm hidden xl:table-cell" style={{ color: 'var(--text-2)' }}>{num(row['P/E'])}</td>
                     <td className={`py-3 px-4 text-right text-sm font-medium hidden xl:table-cell`}>{row.Piotroski_F ?? '-'}</td>
-                    <td className={`py-3 px-4 text-right text-sm font-medium hidden xl:table-cell ${Number(row.Value_Score) >= 7 ? 'text-green' : Number(row.Value_Score) < 4 ? 'text-red' : ''}`}>{num(row.Value_Score)}</td>
-                    <td className={`py-3 px-4 text-right text-sm font-medium hidden xl:table-cell ${row.Beta != null && row.Beta < 0.8 ? 'text-green' : row.Beta != null && row.Beta > 1.2 ? 'text-red' : ''}`}>{row.Beta != null ? row.Beta.toFixed(2) : '-'}</td>
-                    {isLoggedIn && <td className="py-3 px-4 text-right text-sm font-medium" style={{ color: 'var(--text)' }}>{row.Conviction || '-'}</td>}
+                    <td className={`py-3 px-4 text-right text-sm font-medium hidden xl:table-cell ${Number(row.Value_Score) >= 7 ? 'text-[var(--green)]' : Number(row.Value_Score) < 4 ? 'text-[var(--red)]' : ''}`}>{num(row.Value_Score)}</td>
+                    <td className={`py-3 px-4 text-right text-sm font-medium hidden xl:table-cell ${row.Beta != null && row.Beta < 0.8 ? 'text-[var(--green)]' : row.Beta != null && row.Beta > 1.2 ? 'text-[var(--red)]' : ''}`}>{row.Beta != null ? row.Beta.toFixed(2) : '-'}</td>
+                    {isLoggedIn && <td className="py-3 px-4 text-right text-sm font-medium"><span className={`badge ${getBadgeClass(horizonConviction(row, horizon))}`}>{horizonConviction(row, horizon)}</span></td>}
                   </tr>
                 )) : (
-                  <tr><td colSpan={11} className="py-4 text-center text-sm" style={{ color: 'var(--text-3)' }}>No peers in {selectedAsset?.Sector}</td></tr>
+                  <tr><td colSpan={isLoggedIn ? 11 : 10} className="py-4 text-center text-sm" style={{ color: 'var(--text-3)' }}>No peers in {selectedAsset?.Sector}</td></tr>
                 )}
               </tbody>
             </table>
