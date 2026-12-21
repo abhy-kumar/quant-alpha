@@ -77,10 +77,10 @@ A paper portfolio follows the ratings as published. A track record shows what ea
 | :-- | :-- | :-: |
 | **Charts** | Daily and weekly prices, indicators, company profile, live quotes | |
 | **Screener** | Every tracked stock with filters, comparison and a watchlist | Scores |
-| **Heatmap** | Scores by sector | |
+| **Heatmap** | Scores and 1-day moves by sector, across three horizons | |
 | **Signals** | The highest-rated stocks, and your own holdings against today's ratings | Yes |
-| **Quant Lab** | Model basket, rating changes, track record, model evidence, backtests | Yes |
-| **Data health** | Which sources answered and how complete each input is | |
+| **Quant Lab** | Model basket, rating changes, track record, model evidence, strategy builder, backtests | Yes |
+| **Data health** | Which sources answered, how complete each input is and extreme values | |
 
 <br>
 
@@ -124,7 +124,7 @@ Each input is turned into a percentile against other stocks, grouped into five p
 
 The weights are round on purpose: with the history available, finer weights cannot be told apart from noise. Banks and other financial companies use measures that suit their accounts. Any change to inputs, weights or rules creates a new model version, and old ratings are never rewritten.
 
-Full specification: [docs/RANKING.md](docs/RANKING.md)
+Full specification: [docs/RANKING.md](docs/RANKING.md) (`ranking-v3.1`).
 
 <br>
 
@@ -134,10 +134,10 @@ Quant Lab is built so the model can be judged by results.
 
 | | |
 | :-- | :-- |
-| **Model basket** | The 20 highest-rated stocks, at most four per sector, held on paper and reviewed monthly. It follows the ratings exactly as published, so it is a record and not a backtest. |
-| **Track record** | What stocks did after each rating, over one week, one month and three months, beside NIFTY. |
-| **Model evidence** | How well each input ranked stocks by their next-month return, on up to ten years of prices, plus 14 candidate inputs. A candidate is promoted only if it helps in both halves of the history. |
-| **Data health** | Every scan reports how complete each input is, whether each source answered, and how many closing prices agree with the NSE daily file. |
+| **Model basket** | The 20 highest-rated stocks, at most four per sector, held on paper and reviewed monthly beside NIFTY 50 and an equal-weight universe benchmark. It follows one model version at a time as published, so it is a record and not a backtest. |
+| **Track record** | What stocks did after each rating, over one week, one month and three months, beside NIFTY and labeled by model version. |
+| **Model evidence** | How well each input ranked stocks by their next-month return (overall and within sectors) on up to ten years of prices, plus 14 candidate inputs and a shadow challenger tested out-of-sample. A candidate is promoted only if it helps in both halves of the history. |
+| **Data health** | Every scan reports how complete each input is, whether each source answered, how many closing prices agree with the NSE daily file, and any extreme accounting ratios. |
 
 > [!IMPORTANT]
 > Ratings rank stocks against each other. When the whole market falls, most highly rated stocks fall too. About half of individual picks lose money over a month even when a basket of twenty does well, so the edge shows up across many stocks and not in two or three.
@@ -173,7 +173,7 @@ flowchart LR
     G -.-> I["Telegram alert"]
 ```
 
-A scheduled GitHub Actions job runs the scan on weekdays at about 4:07, 9:37, 12:37, 16:11 and 22:07 IST, commits the results, and Vercel redeploys. A Saturday job fetches ten years of prices for the evidence, fills in matured outcomes and refreshes the backtests.
+A scheduled GitHub Actions job runs the scan on weekdays at about 4:07, 9:37, 12:37, 16:11 and 22:07 IST, commits the results, and Vercel redeploys. A Saturday job fetches ten years of prices for the evidence, fills in matured outcomes and refreshes the backtests. Either job can also be run manually from GitHub Actions.
 
 <br>
 
@@ -226,6 +226,8 @@ npm run dev
 
 `split` refuses to run when your local database is older than the pieces on disk, because that would overwrite newer data with a stale copy. Pass `--force` only if replacing them is what you intend. Never commit the joined database or its WAL files.
 
+`historical_scans` keeps one latest snapshot per stock per day, and `ranking_history` payloads are stored with lossless `zlib` compression so daily archives stay compact.
+
 </details>
 
 <details>
@@ -265,7 +267,7 @@ Sessions are signed, HttpOnly, SameSite=Strict cookies that expire after eight h
 <summary><b>Automation and alerts</b></summary>
 <br>
 
-- `.github/workflows/daily_scan.yml` runs the weekday scans and the Saturday refresh. Scans never overlap, and data commits retry with a rebase if a push fails.
+- `.github/workflows/daily_scan.yml` runs the weekday scans and the Saturday refresh, and accepts a manual `job` input (`scan` or `weekend_update`). Scans never overlap, application caches use a daily key, and data commits retry with a rebase if a push fails.
 - A Telegram summary is sent after publication when the `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` secrets are set. It leads with a data warning when a scan ran with gaps.
 - `.github/workflows/checks.yml` runs the Python and frontend tests, lint and build on every push, and checks that research data is absent from the static build.
 - The NSE holiday calendar for 2026 lives in `engine/market_calendar.py` and `frontend/server/market_calendar.json`. Update both for later years.
@@ -279,9 +281,9 @@ Sessions are signed, HttpOnly, SameSite=Strict cookies that expire after eight h
 | Path | Responsibility |
 | :-- | :-- |
 | `data_pipeline/` | Price and fundamentals ingestion, price repair, SQLite storage, outcomes |
-| `engine/ranking.py` | The rating model |
-| `engine/paper_portfolio.py`, `engine/track_record.py` | Model basket, rating changes and results |
-| `engine/factor_research.py` | Evidence for each input and candidate |
+| `engine/ranking.py`, `engine/ranking_history.py` | The rating model and compressed snapshot history |
+| `engine/paper_portfolio.py`, `engine/track_record.py` | Model basket, equal-weight benchmark, rating changes and results |
+| `engine/factor_research.py` | Evidence for each input, within-sector checks, candidates and shadow challenger |
 | `engine/data_health.py` | Per-scan data health report and price cross-check |
 | `engine/` (other) | Scanning, indicators, portfolios, backtests |
 | `frontend/api/`, `frontend/server/` | Data, chart, quote and login endpoints; sessions |
