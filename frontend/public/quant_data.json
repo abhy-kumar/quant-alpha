@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19 09:48:48",
+  "last_updated": "2026-12-21 01:53:00",
   "model_portfolios": {
     "max_sharpe": {
       "SHREEJISPG.NS": 0.35036496350364965,
@@ -34,7 +34,7 @@
     }
   },
   "factor_exposures": {
-    "Value": 42.9,
+    "Value": 43.3,
     "Momentum": 84.7,
     "Quality": 66.0,
     "Low_Volatility": 74.1
@@ -195,8 +195,8 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.059,
-      "ic_3m_rolling": 0.04,
+      "ic_current": 0.076,
+      "ic_3m_rolling": 0.041,
       "t_stat": null,
       "sample_dates": 35,
       "status": "Observed positive IC"
@@ -235,7 +235,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.095,
+      "ic_current": 0.096,
       "ic_3m_rolling": 0.051,
       "t_stat": null,
       "sample_dates": 35,
@@ -1424,7 +1424,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3221,
+        "portfolio": 100.3222,
         "benchmark": 100.6614
       },
       {
@@ -2612,7 +2612,7 @@
       },
       {
         "date": "2026-06-22",
-        "portfolio": 133.9809,
+        "portfolio": 133.981,
         "benchmark": 93.5744
       },
       {
@@ -2632,7 +2632,7 @@
       },
       {
         "date": "2026-06-29",
-        "portfolio": 133.4595,
+        "portfolio": 133.4596,
         "benchmark": 92.9663
       },
       {
@@ -2932,7 +2932,7 @@
       },
       {
         "date": "2026-09-22",
-        "portfolio": 164.9685,
+        "portfolio": 164.9686,
         "benchmark": 90.5699
       },
       {
@@ -3197,7 +3197,7 @@
       },
       {
         "date": "2026-12-10",
-        "portfolio": 166.2831,
+        "portfolio": 166.2832,
         "benchmark": 99.8503
       },
       {
@@ -5369,7 +5369,7 @@
       },
       {
         "date": "2026-08-31",
-        "portfolio": 120.5358,
+        "portfolio": 120.5359,
         "benchmark": 93.4871
       },
       {
@@ -5569,7 +5569,7 @@
       },
       {
         "date": "2026-10-29",
-        "portfolio": 118.2883,
+        "portfolio": 118.2884,
         "benchmark": 89.0471
       },
       {
@@ -8259,7 +8259,7 @@
   },
   "fundamental_evidence": {
     "version": "ranking-v3.1",
-    "snapshot_dates": 1,
+    "snapshot_dates": 2,
     "matured_dates": 0,
     "dates_required": 252,
     "enough_history": false,
