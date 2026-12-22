@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22 15:04:23",
+  "last_updated": "2026-12-22 17:47:34",
   "model_portfolios": {
     "max_sharpe": {
       "DIVISLAB.NS": 0.33856614338566143,
@@ -33,9 +33,9 @@
   },
   "factor_exposures": {
     "Value": 44.9,
-    "Momentum": 84.2,
+    "Momentum": 84.3,
     "Quality": 67.0,
-    "Low_Volatility": 70.0
+    "Low_Volatility": 70.1
   },
   "efficient_frontier": [
     {
@@ -193,7 +193,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.048,
+      "ic_current": 0.046,
       "ic_3m_rolling": 0.04,
       "t_stat": null,
       "sample_dates": 35,
@@ -201,15 +201,15 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.259,
-      "ic_3m_rolling": 0.117,
+      "ic_current": 0.252,
+      "ic_3m_rolling": 0.116,
       "t_stat": null,
       "sample_dates": 35,
       "status": "Observed positive IC"
     },
     {
       "factor": "Low Volatility",
-      "ic_current": -0.074,
+      "ic_current": -0.067,
       "ic_3m_rolling": 0.003,
       "t_stat": null,
       "sample_dates": 35,
@@ -217,7 +217,7 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": 0.019,
+      "ic_current": 0.022,
       "ic_3m_rolling": 0.039,
       "t_stat": null,
       "sample_dates": 35,
@@ -225,7 +225,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.385,
+      "ic_current": -0.386,
       "ic_3m_rolling": -0.099,
       "t_stat": null,
       "sample_dates": 35,
@@ -233,7 +233,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.09,
+      "ic_current": 0.087,
       "ic_3m_rolling": 0.054,
       "t_stat": null,
       "sample_dates": 35,
@@ -4607,7 +4607,7 @@
       },
       {
         "date": "2026-01-13",
-        "portfolio": 101.8785,
+        "portfolio": 101.8784,
         "benchmark": 98.792
       },
       {
@@ -4937,7 +4937,7 @@
       },
       {
         "date": "2026-04-24",
-        "portfolio": 106.8575,
+        "portfolio": 106.8574,
         "benchmark": 91.7495
       },
       {
@@ -5067,7 +5067,7 @@
       },
       {
         "date": "2026-06-03",
-        "portfolio": 113.0087,
+        "portfolio": 113.0086,
         "benchmark": 89.8593
       },
       {
@@ -5097,7 +5097,7 @@
       },
       {
         "date": "2026-06-11",
-        "portfolio": 106.0514,
+        "portfolio": 106.0513,
         "benchmark": 88.9225
       },
       {
@@ -5367,7 +5367,7 @@
       },
       {
         "date": "2026-08-27",
-        "portfolio": 116.6486,
+        "portfolio": 116.6485,
         "benchmark": 92.4901
       },
       {
@@ -5397,7 +5397,7 @@
       },
       {
         "date": "2026-09-04",
-        "portfolio": 114.356,
+        "portfolio": 114.3559,
         "benchmark": 91.7486
       },
       {
@@ -5637,7 +5637,7 @@
       },
       {
         "date": "2026-11-17",
-        "portfolio": 116.7192,
+        "portfolio": 116.7191,
         "benchmark": 97.4678
       },
       {
@@ -7733,6 +7733,15 @@
         "score_change": 0.28
       },
       {
+        "ticker": "TRITURBINE.NS",
+        "sector": "Electrical Equipment",
+        "from": "Avoid",
+        "to": "Caution",
+        "steps": 1,
+        "score": 4.19,
+        "score_change": 0.19
+      },
+      {
         "ticker": "FORTIS.NS",
         "sector": "Healthcare",
         "from": "Avoid",
@@ -7960,7 +7969,7 @@
         "score_change": -0.14
       }
     ],
-    "upgrade_count": 21,
+    "upgrade_count": 22,
     "downgrade_count": 24
   },
   "fundamental_evidence": {
