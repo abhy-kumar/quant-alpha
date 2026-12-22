@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-21 23:19:58",
+  "last_updated": "2026-12-22 03:49:57",
   "model_portfolios": {
     "max_sharpe": {
       "SHREEJISPG.NS": 0.3568643135686431,
@@ -1427,7 +1427,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3221,
+        "portfolio": 100.3222,
         "benchmark": 100.6614
       },
       {
@@ -2350,7 +2350,7 @@
       },
       {
         "date": "2026-04-02",
-        "portfolio": 120.2331,
+        "portfolio": 120.2332,
         "benchmark": 87.7003
       },
       {
@@ -2415,7 +2415,7 @@
       },
       {
         "date": "2026-04-23",
-        "portfolio": 141.9514,
+        "portfolio": 141.9515,
         "benchmark": 93.3375
       },
       {
@@ -2915,7 +2915,7 @@
       },
       {
         "date": "2026-09-16",
-        "portfolio": 166.0371,
+        "portfolio": 166.0372,
         "benchmark": 89.6483
       },
       {
@@ -2930,7 +2930,7 @@
       },
       {
         "date": "2026-09-21",
-        "portfolio": 176.7487,
+        "portfolio": 176.7488,
         "benchmark": 90.4078
       },
       {
@@ -3050,7 +3050,7 @@
       },
       {
         "date": "2026-10-27",
-        "portfolio": 161.305,
+        "portfolio": 161.3051,
         "benchmark": 87.8418
       },
       {
@@ -4008,7 +4008,7 @@
       },
       {
         "date": "2026-10-06",
-        "portfolio": 103.8687,
+        "portfolio": 103.8686,
         "benchmark": 94.8486
       },
       {
@@ -4612,7 +4612,7 @@
       },
       {
         "date": "2026-01-16",
-        "portfolio": 104.902,
+        "portfolio": 104.9019,
         "benchmark": 99.2115
       },
       {
@@ -4642,7 +4642,7 @@
       },
       {
         "date": "2026-01-27",
-        "portfolio": 109.4598,
+        "portfolio": 109.4597,
         "benchmark": 97.2078
       },
       {
@@ -5672,7 +5672,7 @@
       },
       {
         "date": "2026-11-30",
-        "portfolio": 122.8351,
+        "portfolio": 122.835,
         "benchmark": 100.973
       },
       {
@@ -7007,7 +7007,7 @@
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 13.390000343322754,
+    "vix": 13.619999885559082,
     "breadth": 27.5
   },
   "track_record": {
@@ -7244,8 +7244,8 @@
       "Financial Services": 0.2,
       "Industrials": 0.15,
       "Services": 0.1,
-      "Textiles & Apparels": 0.05,
       "Commodities": 0.05,
+      "Textiles & Apparels": 0.05,
       "Fast Moving Consumer Goods": 0.05
     },
     "reviews": [
@@ -7260,17 +7260,6 @@
     "sessions_to_next_review": 21,
     "cash_share": 0.0,
     "holdings": [
-      {
-        "ticker": "KPRMILL.NS",
-        "sector": "Textiles & Apparels",
-        "rating_now": "Buy",
-        "score_now": 6.4,
-        "entry_date": "2026-12-21",
-        "entry_price": 1238.3,
-        "price": 1238.3,
-        "return": 0.0,
-        "weight": 0.05
-      },
       {
         "ticker": "ALIVUS.NS",
         "sector": "Healthcare",
@@ -7338,6 +7327,17 @@
         "weight": 0.05
       },
       {
+        "ticker": "ACE.NS",
+        "sector": "Industrials",
+        "rating_now": "Strong Buy",
+        "score_now": 6.92,
+        "entry_date": "2026-12-21",
+        "entry_price": 1318.2,
+        "price": 1318.2,
+        "return": 0.0,
+        "weight": 0.05
+      },
+      {
         "ticker": "ENGINERSIN.NS",
         "sector": "Industrials",
         "rating_now": "Strong Buy",
@@ -7393,6 +7393,17 @@
         "weight": 0.05
       },
       {
+        "ticker": "IGIL.NS",
+        "sector": "Services",
+        "rating_now": "Strong Buy",
+        "score_now": 6.85,
+        "entry_date": "2026-12-21",
+        "entry_price": 460.85,
+        "price": 460.85,
+        "return": 0.0,
+        "weight": 0.05
+      },
+      {
         "ticker": "EICHERMOT.NS",
         "sector": "Consumer Discretionary",
         "rating_now": "Strong Buy",
@@ -7437,17 +7448,6 @@
         "weight": 0.05
       },
       {
-        "ticker": "ACE.NS",
-        "sector": "Industrials",
-        "rating_now": "Strong Buy",
-        "score_now": 6.92,
-        "entry_date": "2026-12-21",
-        "entry_price": 1318.2,
-        "price": 1318.2,
-        "return": 0.0,
-        "weight": 0.05
-      },
-      {
         "ticker": "PVRINOX.NS",
         "sector": "Consumer Discretionary",
         "rating_now": "Strong Buy",
@@ -7459,13 +7459,13 @@
         "weight": 0.05
       },
       {
-        "ticker": "IGIL.NS",
-        "sector": "Services",
-        "rating_now": "Strong Buy",
-        "score_now": 6.85,
+        "ticker": "KPRMILL.NS",
+        "sector": "Textiles & Apparels",
+        "rating_now": "Buy",
+        "score_now": 6.4,
         "entry_date": "2026-12-21",
-        "entry_price": 460.85,
-        "price": 460.85,
+        "entry_price": 1238.3,
+        "price": 1238.3,
         "return": 0.0,
         "weight": 0.05
       },
