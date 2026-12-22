@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22 11:24:46",
+  "last_updated": "2026-12-22 15:04:23",
   "model_portfolios": {
     "max_sharpe": {
       "DIVISLAB.NS": 0.33856614338566143,
@@ -32,10 +32,10 @@
     }
   },
   "factor_exposures": {
-    "Value": 45.1,
-    "Momentum": 84.1,
-    "Quality": 66.9,
-    "Low_Volatility": 69.8
+    "Value": 44.9,
+    "Momentum": 84.2,
+    "Quality": 67.0,
+    "Low_Volatility": 70.0
   },
   "efficient_frontier": [
     {
@@ -193,7 +193,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.043,
+      "ic_current": 0.048,
       "ic_3m_rolling": 0.04,
       "t_stat": null,
       "sample_dates": 35,
@@ -201,7 +201,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.264,
+      "ic_current": 0.259,
       "ic_3m_rolling": 0.117,
       "t_stat": null,
       "sample_dates": 35,
@@ -209,7 +209,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": -0.075,
+      "ic_current": -0.074,
       "ic_3m_rolling": 0.003,
       "t_stat": null,
       "sample_dates": 35,
@@ -217,7 +217,7 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": 0.017,
+      "ic_current": 0.019,
       "ic_3m_rolling": 0.039,
       "t_stat": null,
       "sample_dates": 35,
@@ -225,7 +225,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.387,
+      "ic_current": -0.385,
       "ic_3m_rolling": -0.099,
       "t_stat": null,
       "sample_dates": 35,
@@ -233,7 +233,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.087,
+      "ic_current": 0.09,
       "ic_3m_rolling": 0.054,
       "t_stat": null,
       "sample_dates": 35,
@@ -1432,7 +1432,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3221,
+        "portfolio": 100.3222,
         "benchmark": 100.6614
       },
       {
@@ -2805,7 +2805,7 @@
       },
       {
         "date": "2026-08-13",
-        "portfolio": 180.6889,
+        "portfolio": 180.689,
         "benchmark": 93.6611
       },
       {
@@ -3040,7 +3040,7 @@
       },
       {
         "date": "2026-10-22",
-        "portfolio": 178.5733,
+        "portfolio": 178.5734,
         "benchmark": 87.1029
       },
       {
@@ -3105,7 +3105,7 @@
       },
       {
         "date": "2026-11-11",
-        "portfolio": 178.9052,
+        "portfolio": 178.9053,
         "benchmark": 96.9597
       },
       {
@@ -3205,7 +3205,7 @@
       },
       {
         "date": "2026-12-10",
-        "portfolio": 191.7386,
+        "portfolio": 191.7387,
         "benchmark": 98.7427
       },
       {
@@ -3968,7 +3968,7 @@
       },
       {
         "date": "2026-09-22",
-        "portfolio": 105.027,
+        "portfolio": 105.0271,
         "benchmark": 96.7892
       },
       {
@@ -4048,7 +4048,7 @@
       },
       {
         "date": "2026-10-15",
-        "portfolio": 98.8479,
+        "portfolio": 98.848,
         "benchmark": 95.4132
       },
       {
@@ -4937,7 +4937,7 @@
       },
       {
         "date": "2026-04-24",
-        "portfolio": 106.8574,
+        "portfolio": 106.8575,
         "benchmark": 91.7495
       },
       {
@@ -5637,7 +5637,7 @@
       },
       {
         "date": "2026-11-17",
-        "portfolio": 116.7191,
+        "portfolio": 116.7192,
         "benchmark": 97.4678
       },
       {
@@ -5768,8 +5768,8 @@
         "tickers": [
           "LAURUSLABS.NS",
           "MARUTI.NS",
-          "RBLBANK.NS",
           "ANANDRATHI.NS",
+          "RBLBANK.NS",
           "ABCAPITAL.NS",
           "GOLDETF.NS",
           "PAYTM.NS",
@@ -5780,8 +5780,8 @@
         "weights": {
           "LAURUSLABS.NS": 0.1,
           "MARUTI.NS": 0.1,
-          "RBLBANK.NS": 0.1,
           "ANANDRATHI.NS": 0.1,
+          "RBLBANK.NS": 0.1,
           "ABCAPITAL.NS": 0.1,
           "GOLDETF.NS": 0.1,
           "PAYTM.NS": 0.1,
@@ -5946,8 +5946,8 @@
           "CCL.NS",
           "NATIONALUM.NS",
           "MON100.NS",
-          "POWERINDIA.NS",
           "MWL.NS",
+          "POWERINDIA.NS",
           "LAURUSLABS.NS",
           "MCX.NS"
         ],
@@ -5958,8 +5958,8 @@
           "CCL.NS": 0.1,
           "NATIONALUM.NS": 0.1,
           "MON100.NS": 0.1,
-          "POWERINDIA.NS": 0.1,
           "MWL.NS": 0.1,
+          "POWERINDIA.NS": 0.1,
           "LAURUSLABS.NS": 0.1,
           "MCX.NS": 0.1
         },
@@ -7018,7 +7018,7 @@
     ],
     "nifty_trend": "bullish",
     "vix": 13.3774995803833,
-    "breadth": 27.5
+    "breadth": 24.5
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
@@ -7100,7 +7100,7 @@
             {
               "label": "All rated stocks",
               "scan_dates": 81,
-              "stocks_per_date": 386.2,
+              "stocks_per_date": 386.3,
               "mean_return": -0.002,
               "nifty": -0.0026,
               "positive_share": 0.44,
@@ -7188,7 +7188,7 @@
             {
               "label": "Buy",
               "scan_dates": 52,
-              "stocks_per_date": 65.6,
+              "stocks_per_date": 65.7,
               "mean_return": -0.0208,
               "nifty": 0.0083,
               "positive_share": 0.36,
