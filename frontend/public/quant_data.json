@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22 21:48:26",
+  "last_updated": "2026-12-23 02:59:33",
   "model_portfolios": {
     "max_sharpe": {
       "SHREEJISPG.NS": 0.3311668833116688,
@@ -194,7 +194,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.049,
+      "ic_current": 0.051,
       "ic_3m_rolling": 0.04,
       "t_stat": null,
       "sample_dates": 35,
@@ -210,7 +210,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": -0.072,
+      "ic_current": -0.083,
       "ic_3m_rolling": 0.003,
       "t_stat": null,
       "sample_dates": 35,
@@ -218,15 +218,15 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": 0.019,
-      "ic_3m_rolling": 0.039,
+      "ic_current": 0.025,
+      "ic_3m_rolling": 0.04,
       "t_stat": null,
       "sample_dates": 35,
       "status": "Observed positive IC"
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.392,
+      "ic_current": -0.386,
       "ic_3m_rolling": -0.099,
       "t_stat": null,
       "sample_dates": 35,
@@ -234,7 +234,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.088,
+      "ic_current": 0.089,
       "ic_3m_rolling": 0.054,
       "t_stat": null,
       "sample_dates": 35,
@@ -800,7 +800,7 @@
       },
       {
         "date": "2026-11-13",
-        "portfolio": 102.1235,
+        "portfolio": 102.1236,
         "benchmark": 106.4404
       },
       {
@@ -2806,7 +2806,7 @@
       },
       {
         "date": "2026-08-13",
-        "portfolio": 180.689,
+        "portfolio": 180.6889,
         "benchmark": 93.6611
       },
       {
@@ -3041,7 +3041,7 @@
       },
       {
         "date": "2026-10-22",
-        "portfolio": 178.5734,
+        "portfolio": 178.5733,
         "benchmark": 87.1029
       },
       {
@@ -3106,7 +3106,7 @@
       },
       {
         "date": "2026-11-11",
-        "portfolio": 178.9053,
+        "portfolio": 178.9052,
         "benchmark": 96.9597
       },
       {
@@ -3206,7 +3206,7 @@
       },
       {
         "date": "2026-12-10",
-        "portfolio": 191.7387,
+        "portfolio": 191.7386,
         "benchmark": 98.7427
       },
       {
@@ -3969,7 +3969,7 @@
       },
       {
         "date": "2026-09-22",
-        "portfolio": 105.0271,
+        "portfolio": 105.027,
         "benchmark": 96.7892
       },
       {
@@ -4049,7 +4049,7 @@
       },
       {
         "date": "2026-10-15",
-        "portfolio": 98.848,
+        "portfolio": 98.8479,
         "benchmark": 95.4132
       },
       {
@@ -5068,7 +5068,7 @@
       },
       {
         "date": "2026-06-03",
-        "portfolio": 113.0086,
+        "portfolio": 113.0087,
         "benchmark": 89.8593
       },
       {
@@ -5098,7 +5098,7 @@
       },
       {
         "date": "2026-06-11",
-        "portfolio": 106.0513,
+        "portfolio": 106.0514,
         "benchmark": 88.9225
       },
       {
@@ -5398,7 +5398,7 @@
       },
       {
         "date": "2026-09-04",
-        "portfolio": 114.3559,
+        "portfolio": 114.356,
         "benchmark": 91.7486
       },
       {
@@ -7181,7 +7181,7 @@
               "label": "Strong Buy",
               "scan_dates": 31,
               "stocks_per_date": 20.6,
-              "mean_return": -0.0087,
+              "mean_return": -0.0084,
               "nifty": -0.0247,
               "positive_share": 0.34,
               "beat_nifty_share": 0.44
@@ -7190,7 +7190,7 @@
               "label": "Buy",
               "scan_dates": 52,
               "stocks_per_date": 65.7,
-              "mean_return": -0.0208,
+              "mean_return": -0.0201,
               "nifty": 0.0083,
               "positive_share": 0.36,
               "beat_nifty_share": 0.39
@@ -7199,7 +7199,7 @@
               "label": "Hold",
               "scan_dates": 52,
               "stocks_per_date": 91.0,
-              "mean_return": -0.0198,
+              "mean_return": -0.0197,
               "nifty": 0.0083,
               "positive_share": 0.38,
               "beat_nifty_share": 0.4
@@ -7226,7 +7226,7 @@
               "label": "All rated stocks",
               "scan_dates": 52,
               "stocks_per_date": 319.8,
-              "mean_return": -0.0263,
+              "mean_return": -0.0261,
               "nifty": 0.0083,
               "positive_share": 0.36,
               "beat_nifty_share": 0.38
@@ -7465,8 +7465,8 @@
         "rating_now": "Strong Buy",
         "score_now": 6.69,
         "entry_date": "2026-12-21",
-        "entry_price": 56600.0,
-        "price": 54735.0,
+        "entry_price": 2830.0,
+        "price": 2736.75,
         "return": -0.033,
         "weight": 0.0487
       },
