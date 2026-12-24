@@ -6,18 +6,18 @@
       "as_of_date": "2026-12-24",
       "model": "long",
       "horizon": "6m",
-      "created_at": "2026-12-24 11:27:10",
+      "created_at": "2026-12-24 14:54:32",
       "data_start": "2026-06-24",
       "data_end": "2026-12-24",
       "n_chart_pts": 126,
       "stats": {
-        "total_return": 16.81,
-        "cagr": 36.36,
-        "volatility": 15.12,
-        "sharpe": 1.72,
+        "total_return": 15.1,
+        "cagr": 32.4,
+        "volatility": 15.0,
+        "sharpe": 1.53,
         "max_drawdown": -7.29,
-        "info_ratio": 1.25,
-        "win_rate": 56.0
+        "info_ratio": 1.08,
+        "win_rate": 55.2
       }
     },
     {
@@ -26,17 +26,17 @@
       "as_of_date": "2026-12-24",
       "model": "long",
       "horizon": "1y",
-      "created_at": "2026-12-24 11:26:56",
+      "created_at": "2026-12-24 14:54:13",
       "data_start": "2025-12-16",
       "data_end": "2026-12-24",
       "n_chart_pts": 252,
       "stats": {
-        "total_return": 31.29,
-        "cagr": 30.55,
-        "volatility": 19.33,
-        "sharpe": 1.17,
-        "max_drawdown": -15.18,
-        "info_ratio": 1.95,
+        "total_return": 32.97,
+        "cagr": 32.18,
+        "volatility": 18.88,
+        "sharpe": 1.27,
+        "max_drawdown": -13.77,
+        "info_ratio": 2.04,
         "win_rate": 59.8
       }
     },
@@ -46,7 +46,7 @@
       "as_of_date": "2026-12-24",
       "model": "short",
       "horizon": "6m",
-      "created_at": "2026-12-24 11:26:36",
+      "created_at": "2026-12-24 14:53:46",
       "data_start": "2026-06-24",
       "data_end": "2026-12-24",
       "n_chart_pts": 126,
@@ -66,18 +66,18 @@
       "as_of_date": "2026-12-24",
       "model": "short",
       "horizon": "1y",
-      "created_at": "2026-12-24 11:25:58",
+      "created_at": "2026-12-24 14:52:53",
       "data_start": "2025-12-16",
       "data_end": "2026-12-24",
       "n_chart_pts": 252,
       "stats": {
-        "total_return": 59.31,
-        "cagr": 57.78,
-        "volatility": 41.55,
-        "sharpe": 1.18,
+        "total_return": 62.73,
+        "cagr": 61.09,
+        "volatility": 41.51,
+        "sharpe": 1.24,
         "max_drawdown": -31.41,
-        "info_ratio": 1.44,
-        "win_rate": 59.4
+        "info_ratio": 1.49,
+        "win_rate": 59.0
       }
     },
     {
@@ -2801,5 +2801,5 @@
       }
     }
   ],
-  "exported_at": "2026-12-24 11:27:19"
+  "exported_at": "2026-12-24 14:54:42"
 }
