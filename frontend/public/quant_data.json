@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24 21:34:21",
+  "last_updated": "2026-12-25 02:52:28",
   "model_portfolios": {
     "max_sharpe": {
       "BANCOINDIA.NS": 0.4839,
@@ -192,50 +192,50 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.043,
+      "ic_current": 0.056,
       "ic_3m_rolling": 0.038,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.241,
-      "ic_3m_rolling": 0.111,
+      "ic_current": 0.245,
+      "ic_3m_rolling": 0.115,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "Low Volatility",
-      "ic_current": -0.028,
-      "ic_3m_rolling": 0.013,
+      "ic_current": -0.122,
+      "ic_3m_rolling": 0.009,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.007,
-      "ic_3m_rolling": 0.047,
+      "ic_current": -0.009,
+      "ic_3m_rolling": 0.046,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.368,
-      "ic_3m_rolling": -0.108,
+      "ic_current": -0.351,
+      "ic_3m_rolling": -0.115,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed nonpositive IC"
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.089,
-      "ic_3m_rolling": 0.063,
+      "ic_current": 0.081,
+      "ic_3m_rolling": 0.064,
       "t_stat": null,
-      "sample_dates": 33,
+      "sample_dates": 34,
       "status": "Observed positive IC"
     }
   ],
@@ -5051,7 +5051,7 @@
       },
       {
         "date": "2026-05-26",
-        "portfolio": 114.8836,
+        "portfolio": 114.8837,
         "benchmark": 92.4733
       },
       {
@@ -5106,7 +5106,7 @@
       },
       {
         "date": "2026-06-11",
-        "portfolio": 105.2182,
+        "portfolio": 105.2183,
         "benchmark": 89.565
       },
       {
@@ -5191,7 +5191,7 @@
       },
       {
         "date": "2026-07-07",
-        "portfolio": 110.8613,
+        "portfolio": 110.8614,
         "benchmark": 94.3488
       },
       {
@@ -5406,7 +5406,7 @@
       },
       {
         "date": "2026-09-04",
-        "portfolio": 118.5768,
+        "portfolio": 118.5769,
         "benchmark": 92.4115
       },
       {
@@ -5471,7 +5471,7 @@
       },
       {
         "date": "2026-09-24",
-        "portfolio": 122.4847,
+        "portfolio": 122.4848,
         "benchmark": 89.1841
       },
       {
@@ -7030,14 +7030,14 @@
     "horizon": "6m"
   },
   "market_regime": {
-    "score": 2,
+    "score": -1,
     "scale": [
       -5,
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 13.069999694824219,
-    "breadth": null
+    "vix": 12.65999984741211,
+    "breadth": 36.9
   },
   "track_record": {
     "method": "Bought at the next session's close after each scan and held for the stated number of sessions. Price returns before costs. Neighbouring scans overlap, so treat the number of independent periods, not scan dates, as the sample size.",
@@ -7120,7 +7120,7 @@
               "label": "All rated stocks",
               "scan_dates": 83,
               "stocks_per_date": 389.2,
-              "mean_return": -0.0022,
+              "mean_return": -0.0023,
               "nifty": -0.0028,
               "positive_share": 0.44,
               "beat_nifty_share": 0.47
