@@ -6,7 +6,7 @@
       "as_of_date": "2026-12-24",
       "model": "long",
       "horizon": "6m",
-      "created_at": "2026-12-25 21:51:09",
+      "created_at": "2026-12-26 10:45:35",
       "data_start": "2026-06-24",
       "data_end": "2026-12-24",
       "n_chart_pts": 126,
@@ -26,7 +26,7 @@
       "as_of_date": "2026-12-24",
       "model": "long",
       "horizon": "1y",
-      "created_at": "2026-12-25 21:50:55",
+      "created_at": "2026-12-26 10:45:09",
       "data_start": "2025-12-16",
       "data_end": "2026-12-24",
       "n_chart_pts": 252,
@@ -46,7 +46,7 @@
       "as_of_date": "2026-12-24",
       "model": "short",
       "horizon": "6m",
-      "created_at": "2026-12-25 21:50:33",
+      "created_at": "2026-12-26 10:44:31",
       "data_start": "2026-06-24",
       "data_end": "2026-12-24",
       "n_chart_pts": 126,
@@ -66,7 +66,87 @@
       "as_of_date": "2026-12-24",
       "model": "short",
       "horizon": "1y",
-      "created_at": "2026-12-25 21:49:54",
+      "created_at": "2026-12-26 10:43:21",
+      "data_start": "2025-12-16",
+      "data_end": "2026-12-24",
+      "n_chart_pts": 252,
+      "stats": {
+        "total_return": 62.73,
+        "cagr": 61.09,
+        "volatility": 41.51,
+        "sharpe": 1.24,
+        "max_drawdown": -31.41,
+        "info_ratio": 1.49,
+        "win_rate": 59.0
+      }
+    },
+    {
+      "slug": "long-6m-2026-12-26",
+      "version": 4,
+      "as_of_date": "2026-12-26",
+      "model": "long",
+      "horizon": "6m",
+      "created_at": "2026-12-26 10:41:21",
+      "data_start": "2026-06-24",
+      "data_end": "2026-12-24",
+      "n_chart_pts": 126,
+      "stats": {
+        "total_return": 15.1,
+        "cagr": 32.4,
+        "volatility": 15.0,
+        "sharpe": 1.53,
+        "max_drawdown": -7.29,
+        "info_ratio": 1.08,
+        "win_rate": 55.2
+      }
+    },
+    {
+      "slug": "long-1y-2026-12-26",
+      "version": 4,
+      "as_of_date": "2026-12-26",
+      "model": "long",
+      "horizon": "1y",
+      "created_at": "2026-12-26 10:40:54",
+      "data_start": "2025-12-16",
+      "data_end": "2026-12-24",
+      "n_chart_pts": 252,
+      "stats": {
+        "total_return": 32.97,
+        "cagr": 32.18,
+        "volatility": 18.88,
+        "sharpe": 1.27,
+        "max_drawdown": -13.77,
+        "info_ratio": 2.04,
+        "win_rate": 59.8
+      }
+    },
+    {
+      "slug": "short-6m-2026-12-26",
+      "version": 4,
+      "as_of_date": "2026-12-26",
+      "model": "short",
+      "horizon": "6m",
+      "created_at": "2026-12-26 10:40:15",
+      "data_start": "2026-06-24",
+      "data_end": "2026-12-24",
+      "n_chart_pts": 126,
+      "stats": {
+        "total_return": -7.18,
+        "cagr": -13.81,
+        "volatility": 24.11,
+        "sharpe": -0.77,
+        "max_drawdown": -19.59,
+        "info_ratio": -0.92,
+        "win_rate": 53.6
+      }
+    },
+    {
+      "slug": "short-1y-2026-12-26",
+      "version": 4,
+      "as_of_date": "2026-12-26",
+      "model": "short",
+      "horizon": "1y",
+      "created_at": "2026-12-26 10:39:06",
       "data_start": "2025-12-16",
       "data_end": "2026-12-24",
       "n_chart_pts": 252,
@@ -2801,5 +2881,5 @@
       }
     }
   ],
-  "exported_at": "2026-12-25 21:51:19"
+  "exported_at": "2026-12-26 10:45:49"
 }
