@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-26 10:45:37",
+  "last_updated": "2026-12-28 02:40:03",
   "model_portfolios": {
     "max_sharpe": {
       "SHREEJISPG.NS": 0.38286171382861717,
@@ -34,7 +34,7 @@
     }
   },
   "factor_exposures": {
-    "Value": 43.1,
+    "Value": 43.0,
     "Momentum": 83.9,
     "Quality": 69.1,
     "Low_Volatility": 66.1
@@ -801,7 +801,7 @@
       },
       {
         "date": "2026-11-13",
-        "portfolio": 102.1235,
+        "portfolio": 102.1236,
         "benchmark": 106.4404
       },
       {
@@ -4739,7 +4739,7 @@
       },
       {
         "date": "2026-02-18",
-        "portfolio": 105.683,
+        "portfolio": 105.6831,
         "benchmark": 99.8424
       },
       {
@@ -5024,7 +5024,7 @@
       },
       {
         "date": "2026-05-18",
-        "portfolio": 111.4195,
+        "portfolio": 111.4196,
         "benchmark": 91.4534
       },
       {
@@ -5054,7 +5054,7 @@
       },
       {
         "date": "2026-05-26",
-        "portfolio": 114.8836,
+        "portfolio": 114.8837,
         "benchmark": 92.4733
       },
       {
@@ -5194,7 +5194,7 @@
       },
       {
         "date": "2026-07-07",
-        "portfolio": 110.8613,
+        "portfolio": 110.8614,
         "benchmark": 94.3488
       },
       {
@@ -5354,7 +5354,7 @@
       },
       {
         "date": "2026-08-20",
-        "portfolio": 117.9541,
+        "portfolio": 117.9542,
         "benchmark": 93.7036
       },
       {
@@ -5584,7 +5584,7 @@
       },
       {
         "date": "2026-10-28",
-        "portfolio": 121.436,
+        "portfolio": 121.4361,
         "benchmark": 87.7756
       },
       {
@@ -7515,7 +7515,7 @@
       }
     ],
     "next_basket": {
-      "ratings_from": "2026-12-26",
+      "ratings_from": "2026-12-28",
       "would_add": [
         "ARIS.NS",
         "HEROMOTOCO.NS",
@@ -7590,8 +7590,8 @@
     "version": "ranking-v3.1"
   },
   "rating_changes": {
-    "date": "2026-12-26",
-    "compared_with": "2026-12-25",
+    "date": "2026-12-28",
+    "compared_with": "2026-12-26",
     "upgrades": [],
     "downgrades": [],
     "upgrade_count": 0,
@@ -7599,7 +7599,7 @@
   },
   "fundamental_evidence": {
     "version": "ranking-v3.1",
-    "snapshot_dates": 7,
+    "snapshot_dates": 8,
     "matured_dates": 0,
     "dates_required": 252,
     "enough_history": false,
