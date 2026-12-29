@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-28 21:12:27",
+  "last_updated": "2026-12-29 00:52:13",
   "model_portfolios": {
     "max_sharpe": {
-      "DIVISLAB.NS": 0.4463,
-      "FORCEMOT.NS": 0.2318,
-      "GLAND.NS": 0.1593,
-      "EICHERMOT.NS": 0.1055,
-      "NEULANDLAB.NS": 0.0571
+      "DIVISLAB.NS": 0.4462553744625537,
+      "FORCEMOT.NS": 0.23177682231776822,
+      "GLAND.NS": 0.15928407159284072,
+      "EICHERMOT.NS": 0.1055894410558944,
+      "NEULANDLAB.NS": 0.0570942905709429
     },
     "min_volatility": {
       "EICHERMOT.NS": 0.24367563243675633,
@@ -30,9 +30,9 @@
     }
   },
   "factor_exposures": {
-    "Value": 47.6,
+    "Value": 47.4,
     "Momentum": 84.4,
-    "Quality": 66.9,
+    "Quality": 67.0,
     "Low_Volatility": 64.5
   },
   "efficient_frontier": [
@@ -2848,7 +2848,7 @@
       },
       {
         "date": "2026-08-21",
-        "portfolio": 133.0066,
+        "portfolio": 133.0067,
         "benchmark": 93.9325
       },
       {
