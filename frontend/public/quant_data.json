@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-29 22:44:34",
+  "last_updated": "2026-12-30 03:22:48",
   "model_portfolios": {
     "max_sharpe": {
       "DIVISLAB.NS": 0.4141,
@@ -32,7 +32,7 @@
     }
   },
   "factor_exposures": {
-    "Value": 43.7,
+    "Value": 43.6,
     "Momentum": 85.7,
     "Quality": 68.7,
     "Low_Volatility": 59.4
@@ -193,7 +193,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.093,
+      "ic_current": 0.096,
       "ic_3m_rolling": 0.034,
       "t_stat": null,
       "sample_dates": 34,
@@ -209,15 +209,15 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.022,
-      "ic_3m_rolling": 0.026,
+      "ic_current": 0.01,
+      "ic_3m_rolling": 0.025,
       "t_stat": null,
       "sample_dates": 34,
       "status": "Observed positive IC"
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.025,
+      "ic_current": -0.02,
       "ic_3m_rolling": 0.052,
       "t_stat": null,
       "sample_dates": 34,
@@ -225,7 +225,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.323,
+      "ic_current": -0.319,
       "ic_3m_rolling": -0.126,
       "t_stat": null,
       "sample_dates": 34,
@@ -2410,7 +2410,7 @@
       },
       {
         "date": "2026-04-15",
-        "portfolio": 113.5951,
+        "portfolio": 113.5952,
         "benchmark": 93.8632
       },
       {
@@ -2995,7 +2995,7 @@
       },
       {
         "date": "2026-10-01",
-        "portfolio": 133.2093,
+        "portfolio": 133.2094,
         "benchmark": 86.8544
       },
       {
@@ -3225,7 +3225,7 @@
       },
       {
         "date": "2026-12-10",
-        "portfolio": 133.3841,
+        "portfolio": 133.3842,
         "benchmark": 99.6277
       },
       {
@@ -7057,7 +7057,7 @@
       5
     ],
     "nifty_trend": "bullish",
-    "vix": 12.949999809265137,
+    "vix": 13.100000381469727,
     "breadth": 35.6
   },
   "track_record": {
@@ -7121,8 +7121,8 @@
             {
               "label": "All rated stocks",
               "scan_dates": 1,
-              "stocks_per_date": 483.0,
-              "mean_return": -0.0213,
+              "stocks_per_date": 485.0,
+              "mean_return": -0.0214,
               "nifty": -0.0113,
               "positive_share": 0.31,
               "beat_nifty_share": 0.45
@@ -7198,7 +7198,7 @@
             {
               "label": "All rated stocks",
               "scan_dates": 85,
-              "stocks_per_date": 391.8,
+              "stocks_per_date": 391.9,
               "mean_return": -0.0028,
               "nifty": -0.003,
               "positive_share": 0.44,
@@ -7260,7 +7260,7 @@
             {
               "label": "All rated stocks",
               "scan_dates": 69,
-              "stocks_per_date": 366.1,
+              "stocks_per_date": 366.2,
               "mean_return": -0.0122,
               "nifty": -0.0098,
               "positive_share": 0.4,
@@ -7304,8 +7304,8 @@
             {
               "label": "Caution",
               "scan_dates": 56,
-              "stocks_per_date": 74.8,
-              "mean_return": -0.0263,
+              "stocks_per_date": 74.9,
+              "mean_return": -0.0262,
               "nifty": 0.014,
               "positive_share": 0.38,
               "beat_nifty_share": 0.38
@@ -7323,7 +7323,7 @@
               "label": "All rated stocks",
               "scan_dates": 56,
               "stocks_per_date": 332.3,
-              "mean_return": -0.0279,
+              "mean_return": -0.0278,
               "nifty": 0.014,
               "positive_share": 0.36,
               "beat_nifty_share": 0.37
