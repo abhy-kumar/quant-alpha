@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30 11:51:45",
+  "last_updated": "2026-12-30 15:09:38",
   "model_portfolios": {
     "max_sharpe": {
       "DIVISLAB.NS": 0.4146,
@@ -32,10 +32,10 @@
     }
   },
   "factor_exposures": {
-    "Value": 43.5,
-    "Momentum": 85.7,
-    "Quality": 68.7,
-    "Low_Volatility": 59.4
+    "Value": 43.6,
+    "Momentum": 85.4,
+    "Quality": 68.4,
+    "Low_Volatility": 59.5
   },
   "efficient_frontier": [
     {
@@ -193,7 +193,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.122,
+      "ic_current": 0.124,
       "ic_3m_rolling": 0.034,
       "t_stat": null,
       "sample_dates": 32,
@@ -201,7 +201,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.328,
+      "ic_current": 0.327,
       "ic_3m_rolling": 0.113,
       "t_stat": null,
       "sample_dates": 32,
@@ -209,7 +209,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.049,
+      "ic_current": 0.05,
       "ic_3m_rolling": 0.041,
       "t_stat": null,
       "sample_dates": 32,
@@ -217,24 +217,24 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.068,
-      "ic_3m_rolling": 0.056,
+      "ic_current": -0.061,
+      "ic_3m_rolling": 0.057,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed positive IC"
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.297,
-      "ic_3m_rolling": -0.135,
+      "ic_current": -0.3,
+      "ic_3m_rolling": -0.136,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed nonpositive IC"
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.195,
-      "ic_3m_rolling": 0.083,
+      "ic_current": 0.194,
+      "ic_3m_rolling": 0.082,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed positive IC"
@@ -1457,7 +1457,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3222,
+        "portfolio": 100.3221,
         "benchmark": 100.6614
       },
       {
@@ -2600,7 +2600,7 @@
       },
       {
         "date": "2026-06-09",
-        "portfolio": 95.8107,
+        "portfolio": 95.8106,
         "benchmark": 89.5084
       },
       {
@@ -2970,7 +2970,7 @@
       },
       {
         "date": "2026-09-23",
-        "portfolio": 106.5882,
+        "portfolio": 106.5881,
         "benchmark": 90.2967
       },
       {
@@ -7061,7 +7061,7 @@
     "horizon": "6m"
   },
   "market_regime": {
-    "score": 1,
+    "score": 0,
     "scale": [
       -5,
       5
