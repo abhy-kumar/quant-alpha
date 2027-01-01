@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-01 15:51:48",
+  "last_updated": "2027-01-01 18:38:39",
   "model_portfolios": {
     "max_sharpe": {
       "NAVINFLUOR.NS": 0.5829417058294171,
@@ -191,7 +191,7 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.108,
+      "ic_current": 0.112,
       "ic_3m_rolling": 0.038,
       "t_stat": null,
       "sample_dates": 32,
@@ -199,7 +199,7 @@
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.293,
+      "ic_current": 0.301,
       "ic_3m_rolling": 0.121,
       "t_stat": null,
       "sample_dates": 32,
@@ -207,7 +207,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.115,
+      "ic_current": 0.11,
       "ic_3m_rolling": 0.056,
       "t_stat": null,
       "sample_dates": 32,
@@ -215,7 +215,7 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": 0.004,
+      "ic_current": -0.001,
       "ic_3m_rolling": 0.059,
       "t_stat": null,
       "sample_dates": 32,
@@ -223,7 +223,7 @@
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.237,
+      "ic_current": -0.244,
       "ic_3m_rolling": -0.147,
       "t_stat": null,
       "sample_dates": 32,
@@ -231,7 +231,7 @@
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.202,
+      "ic_current": 0.204,
       "ic_3m_rolling": 0.099,
       "t_stat": null,
       "sample_dates": 32,
@@ -2703,7 +2703,7 @@
       },
       {
         "date": "2026-07-07",
-        "portfolio": 96.0283,
+        "portfolio": 96.0284,
         "benchmark": 93.2061
       },
       {
@@ -5020,7 +5020,7 @@
       },
       {
         "date": "2026-05-11",
-        "portfolio": 100.2207,
+        "portfolio": 100.2206,
         "benchmark": 90.9795
       },
       {
@@ -5475,7 +5475,7 @@
       },
       {
         "date": "2026-09-18",
-        "portfolio": 106.0698,
+        "portfolio": 106.0697,
         "benchmark": 89.1862
       },
       {
