@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-01 12:39:05",
+  "last_updated": "2027-01-01 15:51:48",
   "model_portfolios": {
     "max_sharpe": {
       "NAVINFLUOR.NS": 0.5829417058294171,
@@ -31,9 +31,9 @@
   },
   "factor_exposures": {
     "Value": 59.2,
-    "Momentum": 83.2,
-    "Quality": 68.3,
-    "Low_Volatility": 65.7
+    "Momentum": 82.9,
+    "Quality": 68.2,
+    "Low_Volatility": 66.2
   },
   "efficient_frontier": [
     {
@@ -191,15 +191,15 @@
   "factor_ic_monitor": [
     {
       "factor": "Piotroski F-Score",
-      "ic_current": 0.109,
-      "ic_3m_rolling": 0.039,
+      "ic_current": 0.108,
+      "ic_3m_rolling": 0.038,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed positive IC"
     },
     {
       "factor": "6M Momentum",
-      "ic_current": 0.285,
+      "ic_current": 0.293,
       "ic_3m_rolling": 0.121,
       "t_stat": null,
       "sample_dates": 32,
@@ -207,7 +207,7 @@
     },
     {
       "factor": "Low Volatility",
-      "ic_current": 0.12,
+      "ic_current": 0.115,
       "ic_3m_rolling": 0.056,
       "t_stat": null,
       "sample_dates": 32,
@@ -215,24 +215,24 @@
     },
     {
       "factor": "Quality (ROE)",
-      "ic_current": -0.012,
-      "ic_3m_rolling": 0.058,
+      "ic_current": 0.004,
+      "ic_3m_rolling": 0.059,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed positive IC"
     },
     {
       "factor": "Value (Earnings Yield)",
-      "ic_current": -0.229,
-      "ic_3m_rolling": -0.146,
+      "ic_current": -0.237,
+      "ic_3m_rolling": -0.147,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed nonpositive IC"
     },
     {
       "factor": "Composite Multi-Factor",
-      "ic_current": 0.193,
-      "ic_3m_rolling": 0.098,
+      "ic_current": 0.202,
+      "ic_3m_rolling": 0.099,
       "t_stat": null,
       "sample_dates": 32,
       "status": "Observed positive IC"
@@ -1465,7 +1465,7 @@
       },
       {
         "date": "2026-09-07",
-        "portfolio": 100.3221,
+        "portfolio": 100.3222,
         "benchmark": 100.6614
       },
       {
@@ -2703,7 +2703,7 @@
       },
       {
         "date": "2026-07-07",
-        "portfolio": 96.0284,
+        "portfolio": 96.0283,
         "benchmark": 93.2061
       },
       {
@@ -4995,7 +4995,7 @@
       },
       {
         "date": "2026-05-04",
-        "portfolio": 102.129,
+        "portfolio": 102.1291,
         "benchmark": 92.1388
       },
       {
@@ -5475,7 +5475,7 @@
       },
       {
         "date": "2026-09-18",
-        "portfolio": 106.0697,
+        "portfolio": 106.0698,
         "benchmark": 89.1862
       },
       {
@@ -7079,7 +7079,7 @@
     "horizon": "6m"
   },
   "market_regime": {
-    "score": 4,
+    "score": 2,
     "scale": [
       -5,
       5
@@ -7634,7 +7634,7 @@
         "DIVISLAB.NS",
         "HAL.NS",
         "LALPATHLAB.NS",
-        "LENSKART.NS",
+        "LUMAXTECH.NS",
         "PETRONET.NS",
         "SONACOMS.NS",
         "SYNCOMF.NS"
@@ -7671,7 +7671,7 @@
         "COALINDIA.NS",
         "BEL.NS",
         "SONACOMS.NS",
-        "LENSKART.NS"
+        "LUMAXTECH.NS"
       ]
     },
     "chart": [
